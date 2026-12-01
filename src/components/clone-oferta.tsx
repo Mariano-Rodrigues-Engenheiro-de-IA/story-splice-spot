@@ -52,7 +52,7 @@ export function useVeioDaWiven() {
  *  `esperando`: o quadro fica escondido (carregado, mas sem altura) e aparece só o `textoPular`, que mostra os botões na hora
  *  (na Wiven o Não mora dentro do quadro, junto do Sim: não dá para deixar só ele à vista). */
 export function BotoesWiven({ evento, esperando = false, textoPular, aoPular }: { evento: string; esperando?: boolean; textoPular?: string; aoPular?: () => void }) {
-  const { funilId, alturaBotoes } = siteConfig.clone.wiven;
+  const { funilId, alturaBotoes, escala, larguraMinima } = siteConfig.clone.wiven;
   useEffect(() => {
     eventoProprio(`${evento}_Wiven`);
     if (document.querySelector(`script[src="${SCRIPT_WIVEN}"]`)) return;
@@ -60,9 +60,19 @@ export function BotoesWiven({ evento, esperando = false, textoPular, aoPular }: 
     s.src = SCRIPT_WIVEN;
     document.body.appendChild(s);
   }, [evento]);
+  // a frase da recusa não quebra de linha dentro do quadro: se ele ficar mais estreito que ela, aparece barra de rolagem.
+  // Por isso a ampliação se ajusta à largura da tela (no celular estreito amplia menos, e a frase continua inteira).
+  const caixa = useRef<HTMLDivElement>(null);
+  const [amplia, setAmplia] = useState(1);
+  useEffect(() => {
+    const medir = () => { const l = caixa.current?.clientWidth ?? 0; if (l) setAmplia(Math.max(1, Math.min(escala, l / larguraMinima))); };
+    medir();
+    window.addEventListener('resize', medir);
+    return () => window.removeEventListener('resize', medir);
+  }, [escala, larguraMinima]);
   const quadro = `<iframe id="product-funnel-${funilId}" src="https://checkout.wiven.com.br/ext/funnel/${funilId}" title="Sim ou não para o Modo Clone" width="100%" height="${alturaBotoes}" frameborder="0" allowtransparency="true" allow="payment *"></iframe>`;
   return <div className={`clone-wiven${esperando ? ' esperando' : ''}`}>
-    <div className="clone-wiven-quadro" dangerouslySetInnerHTML={{ __html: quadro }} />
+    <div ref={caixa} className="clone-wiven-quadro" style={{ '--wiven-escala': amplia, '--wiven-altura': `${alturaBotoes}px` } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: quadro }} />
     {esperando && textoPular && <button type="button" className="clone-nao" onClick={aoPular}>{textoPular}</button>}
   </div>;
 }

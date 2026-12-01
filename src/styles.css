@@ -2366,8 +2366,10 @@ html:has(.geral) { scroll-padding-top: 0; }
    transparente; `color-scheme: normal` evita o fundo branco que o navegador põe quando a página é escura e o quadro não.
    Enquanto o recado não chega no ponto, o quadro fica carregado mas sem altura, e aparece só o "pular". */
 .clone-wiven { display: flex; flex-direction: column; width: min(100%, 420px); margin: 16px auto 0; }
-.clone-wiven-quadro { overflow: hidden; }
-.clone-wiven-quadro iframe { display: block; width: 100%; border: 0; background: transparent; color-scheme: normal; }
+/* o botão da Wiven vem pequeno e o painel dela não muda o tamanho: o quadro inteiro é ampliado (--wiven-escala). Por dentro
+   ele fica mais estreito e mais baixo na mesma proporção, para depois de ampliado ocupar a largura da coluna. */
+.clone-wiven-quadro { overflow: hidden; width: min(100vw, 420px); margin-inline: calc((100% - min(100vw, 420px)) / 2); height: calc(var(--wiven-altura, 150px) * var(--wiven-escala, 1)); }
+.clone-wiven-quadro iframe { display: block; width: calc(100% / var(--wiven-escala, 1)); height: var(--wiven-altura, 150px); border: 0; background: transparent; color-scheme: normal; transform: scale(var(--wiven-escala, 1)); transform-origin: 0 0; }
 .clone-wiven.esperando .clone-wiven-quadro { height: 0; visibility: hidden; }
 .clone-wiven:not(.esperando) .clone-wiven-quadro { animation: clone-entra .6s cubic-bezier(.2, .8, .2, 1) both; }
 .clone-wiven .clone-nao { margin-top: 0; }

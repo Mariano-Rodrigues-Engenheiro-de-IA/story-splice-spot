@@ -72,8 +72,13 @@ export const siteConfig = {
      *  Configurações → Script de integração). Quem compra pelo checkout da Wiven chega nestas mesmas páginas com
      *  OCB_FUNNEL_ID no endereço: aí os botões são os da Wiven (um quadro com o Sim e o Não, que ela mesma desenha; o texto
      *  e a cor de cada um se mudam no painel dela, em "Personalizar botões" de cada etapa). Sem isso no endereço, vale a Kiwify.
-     *  `alturaBotoes`: altura do quadro, em px (cabe o botão e a recusa). Vazio em `funilId` = só Kiwify. */
-    wiven: { funilId: 'cmx4nu0e9070101ojajwcokgu' as string, alturaBotoes: 150 },
+     *  Medido em 1/12 (px de tela, sem ampliar): o botão "Sim, quero o Modo Clone por R$ 97" tem 269 x 37 e a recusa usa
+     *  letra de ~12 px (~6 px por letra) e NÃO quebra de linha: frase mais larga que o quadro vira barra de rolagem. Por
+     *  isso a recusa na Wiven tem de ser curta (até ~42 letras); a frase inteira da Kiwify (62 letras, 369 px) não cabe
+     *  em celular nenhum. `escala` amplia o quadro inteiro (1,2 deixa o botão com 323 x 44, perto do Sim desta página).
+     *  `larguraMinima`: largura de que o conteúdo precisa antes de ampliar; em tela mais estreita a ampliação diminui.
+     *  `alturaBotoes`: altura do quadro antes de ampliar (botão + recusa ≈ 85). Vazio em `funilId` = só Kiwify. */
+    wiven: { funilId: 'cmx4nu0e9070101ojajwcokgu' as string, alturaBotoes: 96, escala: 1.2, larguraMinima: 300 },
     /** /clone (16/11): a página de vendas do Modo Clone, vendido sozinho (link da bio do @mariano_creator e anúncios).
      *  `checkoutUrl`: o link de checkout normal do produto Modo Clone na Kiwify (pay.kiwify.com.br/...). Vazio = o botão
      *  de compra desce até a oferta. 25/11: R$ 147 e 12x de R$ 15,20 (conferidos no checkout aberto); aluno paga R$ 97 no pós-compra e na área de membros (a parcela tem de ser a
