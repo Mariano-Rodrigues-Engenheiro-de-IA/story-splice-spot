@@ -3073,3 +3073,23 @@ html:has(.geral) { scroll-padding-top: 0; }
 :is(.pro2, .geral) .recebe-arte-catalogo img { width: 18.5%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 9px; border: 1px solid oklch(1 0 0 / .12); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .9); }
 :is(.pro2, .geral) .recebe-arte-catalogo img:nth-child(odd) { transform: translateY(9px); }
 :is(.pro2, .geral) .recebe-arte-catalogo img:nth-child(even) { transform: translateY(-9px); }
+
+/* /termos e /privacidade (1/12/2026): páginas de texto do rodapé. Coluna estreita, letra de leitura (16 px), nada animado. */
+.legal-pagina { min-height: 100vh; background: var(--background); color: var(--foreground); }
+.legal-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(720px, calc(100% - 48px)); margin-inline: auto; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.legal-voltar { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted-foreground); }
+.legal-voltar svg { width: 16px; height: 16px; }
+.legal-voltar:hover { color: var(--foreground); }
+.legal { width: min(720px, calc(100% - 48px)); margin-inline: auto; padding: 34px 0 60px; }
+.legal h1 { font-size: clamp(30px, 8vw, 44px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.legal-data { margin-top: 10px; font-size: 13px; color: var(--muted-foreground); }
+.legal-intro { margin-top: 20px; font-size: 17px; line-height: 1.65; }
+.legal-secao { margin-top: 34px; }
+.legal-secao h2 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.legal-secao p, .legal-secao li { font-size: 16px; line-height: 1.7; color: var(--muted-foreground); }
+.legal-secao p { margin-top: 10px; }
+.legal-secao ul { margin-top: 10px; padding-left: 20px; list-style: disc; display: grid; gap: 6px; }
+.legal-secao strong { color: var(--foreground); }
+.legal a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.legal-pagina .footer .container { width: min(720px, calc(100% - 48px)); }
+.legal-pagina .footer p { margin-top: 0; }

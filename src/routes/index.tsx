@@ -254,7 +254,7 @@ const faqItems = [
   ['Quanto custa a assinatura da IA?', 'A partir de US$ 20 por mês, pagos direto à OpenAI ou à Anthropic. Não está incluída no valor do Modo Editor.'],
   ['É um curso de edição?', 'Não. Você não precisa aprender a editar: quem edita é a IA. As videoaulas curtas só mostram, tela por tela, como instalar o Modo Editor, montar o pedido e editar o seu primeiro vídeo.'],
   ['O que é o Catálogo de Estilos?', 'Uma página com os estilos de edição que o Modo Editor já sabe fazer, cada um com vídeo de exemplo. Você escolhe o estilo, toca em Usar e o pedido já sai pronto pra você colar na IA.'],
-  ['Como funciona o primeiro vídeo guiado?', 'Depois de instalar, você me chama no WhatsApp, manda a sua gravação e eu te oriento no que pedir pra IA, até o primeiro vídeo sair pronto. No curso tem uma aula explicando o passo a passo.'],
+  ['Como funciona o primeiro vídeo guiado?', 'Depois de instalar, você me chama no WhatsApp, manda a sua gravação e eu te oriento no que pedir pra IA, até o primeiro vídeo sair pronto.'],
   ['Serve pra anúncio e pra conteúdo?', 'Serve. Reels, anúncio, aula, depoimento: se é um vídeo falado, você manda a gravação e pede a edição.'],
   ['Preciso de computador?', 'Para editar, sim: Mac ou Windows. O celular serve para gravar.'],
   ['Como recebo o acesso?', 'O login da área de membros chega no seu e-mail assim que o pagamento é aprovado. No PIX e no cartão é na hora.'],

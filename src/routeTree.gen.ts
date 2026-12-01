@@ -14,8 +14,10 @@ import { Route as CloneRouteImport } from './routes/clone'
 import { Route as EsteticaRouteImport } from './routes/estetica'
 import { Route as LinksRouteImport } from './routes/links'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProRouteImport } from './routes/pro'
 import { Route as Pro2RouteImport } from './routes/pro2'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as UltimaChanceRouteImport } from './routes/ultima-chance'
 import { Route as CatalogoIndexRouteImport } from './routes/catalogo.index'
 
@@ -44,6 +46,11 @@ const ObrigadoRoute = ObrigadoRouteImport.update({
   path: '/obrigado',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProRoute = ProRouteImport.update({
   id: '/pro',
   path: '/pro',
@@ -52,6 +59,11 @@ const ProRoute = ProRouteImport.update({
 const Pro2Route = Pro2RouteImport.update({
   id: '/pro2',
   path: '/pro2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UltimaChanceRoute = UltimaChanceRouteImport.update({
@@ -71,8 +83,10 @@ export interface FileRoutesByFullPath {
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
   '/obrigado': typeof ObrigadoRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/pro': typeof ProRoute
   '/pro2': typeof Pro2Route
+  '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
@@ -82,8 +96,10 @@ export interface FileRoutesByTo {
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
   '/obrigado': typeof ObrigadoRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/pro': typeof ProRoute
   '/pro2': typeof Pro2Route
+  '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
   '/catalogo': typeof CatalogoIndexRoute
 }
@@ -94,8 +110,10 @@ export interface FileRoutesById {
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
   '/obrigado': typeof ObrigadoRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/pro': typeof ProRoute
   '/pro2': typeof Pro2Route
+  '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
@@ -107,8 +125,10 @@ export interface FileRouteTypes {
     | '/estetica'
     | '/links'
     | '/obrigado'
+    | '/privacidade'
     | '/pro'
     | '/pro2'
+    | '/termos'
     | '/ultima-chance'
     | '/catalogo/'
   fileRoutesByTo: FileRoutesByTo
@@ -118,8 +138,10 @@ export interface FileRouteTypes {
     | '/estetica'
     | '/links'
     | '/obrigado'
+    | '/privacidade'
     | '/pro'
     | '/pro2'
+    | '/termos'
     | '/ultima-chance'
     | '/catalogo'
   id:
@@ -129,8 +151,10 @@ export interface FileRouteTypes {
     | '/estetica'
     | '/links'
     | '/obrigado'
+    | '/privacidade'
     | '/pro'
     | '/pro2'
+    | '/termos'
     | '/ultima-chance'
     | '/catalogo/'
   fileRoutesById: FileRoutesById
@@ -141,8 +165,10 @@ export interface RootRouteChildren {
   EsteticaRoute: typeof EsteticaRoute
   LinksRoute: typeof LinksRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   ProRoute: typeof ProRoute
   Pro2Route: typeof Pro2Route
+  TermosRoute: typeof TermosRoute
   UltimaChanceRoute: typeof UltimaChanceRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
 }
@@ -184,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ObrigadoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pro': {
       id: '/pro'
       path: '/pro'
@@ -196,6 +229,13 @@ declare module '@tanstack/react-router' {
       path: '/pro2'
       fullPath: '/pro2'
       preLoaderRoute: typeof Pro2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ultima-chance': {
@@ -221,8 +261,10 @@ const rootRouteChildren: RootRouteChildren = {
   EsteticaRoute: EsteticaRoute,
   LinksRoute: LinksRoute,
   ObrigadoRoute: ObrigadoRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   ProRoute: ProRoute,
   Pro2Route: Pro2Route,
+  TermosRoute: TermosRoute,
   UltimaChanceRoute: UltimaChanceRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,
 }

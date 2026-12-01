@@ -310,7 +310,7 @@ export function WhatYouGet({ suporte = false }: { suporte?: boolean } = {}) {
           <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">
             {['documentario', 'motion-3d-c14', 'ilustracao-3d-c09', 'google-flow', 'troca-de-fundo-c10'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
           </div>
-          <div className="recebe-texto"><h3>Catálogo de Estilos</h3><p>Mais de 10 estilos de edição, cada um com vídeo de exemplo: ilustração 3D, motion, documentário, troca de fundo, aula e mais. Você escolhe o estilo, toca em <b>Usar</b> e a IA edita o seu vídeo naquele estilo.</p></div>
+          <div className="recebe-texto"><h3>Catálogo de Estilos</h3><p>Mais de 10 estilos de edição, cada um com vídeo de exemplo: ilustração 3D, motion, documentário, troca de fundo, aula e mais. Você escolhe o estilo, toca em <b>Usar</b> e o pedido já sai pronto: é só colar na sua IA e ela edita o seu vídeo naquele estilo.</p></div>
         </article>
         <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-modulos" aria-hidden="true">

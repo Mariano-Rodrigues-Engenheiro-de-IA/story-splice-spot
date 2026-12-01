@@ -147,8 +147,8 @@ export const siteConfig = {
   /** WhatsApp de dúvidas (DDI + DDD + número, só dígitos). Vazio = sem botão flutuante. */
   whatsapp: '5561983012868',
   legal: {
-    termsUrl: '#',
-    privacyUrl: '#',
+    termsUrl: '/termos',
+    privacyUrl: '/privacidade',
     supportUrl: 'https://api.whatsapp.com/send?phone=5561983012868&text=Oi!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Modo%20Editor.',
   },
 };
