@@ -3061,3 +3061,15 @@ html:has(.geral) { scroll-padding-top: 0; }
 }
 /* "Pergunte ao clone" no computador: a dica e a lista ficam juntas na 2ª coluna (a dica estava empurrando a lista para baixo do vídeo) */
 @media (min-width: 560px) { .clone-pergunte-video { grid-row: 1 / span 2; } .clone-pergunte-dica { grid-column: 2; align-self: end; } .clone-pergunte-lista { grid-column: 2; align-self: start; } }
+
+/* 30/11/2026: sem Black Friday. O cabeçalho fica só com a marca, no escuro e no meio. */
+.geral .barra-black.barra-marca { justify-content: center; background: transparent; color: #fff; border-bottom: 1px solid oklch(1 0 0 / .07); }
+.geral .barra-black.barra-marca .brand-dot { border-color: oklch(.13 .01 300); }
+/* título novo (promessa): duas linhas mais compridas que as antigas, cada uma sem quebrar no celular */
+.geral .hero h1.hero-mudou.hero-promessa > span { font-size: clamp(20px, 6.3vw, 50px); }
+.geral .hero h1.hero-mudou.hero-promessa > em { font-size: clamp(21px, 6.8vw, 54px); }
+/* "O que você vai receber": cartão do Catálogo de Estilos, com cinco capas de estilos lado a lado */
+:is(.pro2, .geral) .recebe-arte-catalogo { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; }
+:is(.pro2, .geral) .recebe-arte-catalogo img { width: 18.5%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 9px; border: 1px solid oklch(1 0 0 / .12); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .9); }
+:is(.pro2, .geral) .recebe-arte-catalogo img:nth-child(odd) { transform: translateY(9px); }
+:is(.pro2, .geral) .recebe-arte-catalogo img:nth-child(even) { transform: translateY(-9px); }

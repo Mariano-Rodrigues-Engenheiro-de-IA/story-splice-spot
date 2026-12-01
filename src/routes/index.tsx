@@ -7,7 +7,7 @@ import { Clip } from '@/components/clip';
 import { VslPlayer } from '@/components/vsl-player';
 import { NumberTicker } from '@/components/number-ticker';
 import { Creator, ForWho, ModeSwitch, WhatYouGet, useReveal } from '@/components/landing-extras';
-import { ComoFunciona, EditorIA, Esteira, Faixas, IATrabalhando, LinhaAjustada, LinhaDoPreco, Mudou, ProvaSocial, QualIA2, VideoVivo } from '@/components/pro2';
+import { ComoFunciona, EditorIA, Esteira, IATrabalhando, LinhaAjustada, LinhaDoPreco, Mudou, ProvaSocial, QualIA2, VideoVivo } from '@/components/pro2';
 import { siteConfig } from '@/lib/site-config';
 import { LogoChatGPT, LogoClaude } from '@/components/marcas-ia';
 import { Odometro } from '@/components/odometro';
@@ -15,10 +15,10 @@ import { cliqueComprar, evento, eventoProprio, linkCheckout } from '@/lib/pixel'
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'Modo Editor — A produção de conteúdo mudou de vez.' },
-    { name: 'description', content: 'Agora a IA edita o seu vídeo como um profissional: mostra na tela o que você explica, monta o antes e depois e troca o fundo por um estúdio. R$ 97, pagamento único e 7 dias de garantia.' },
-    { property: 'og:title', content: 'A produção de conteúdo mudou de vez.' },
-    { property: 'og:description', content: 'A IA edita o seu vídeo como um profissional. Conheça o Modo Editor: R$ 97, pagamento único.' },
+    { title: 'Modo Editor — Transforme a sua IA numa editora de vídeo profissional.' },
+    { name: 'description', content: 'O Modo Editor coloca um editor de vídeo dentro do ChatGPT ou do Claude que você já usa: corta, legenda e ilustra o que você explica, em mais de 10 estilos, com trilha e efeitos sonoros. R$ 97, pagamento único e 7 dias de garantia.' },
+    { property: 'og:title', content: 'Transforme a sua IA numa editora de vídeo profissional.' },
+    { property: 'og:description', content: 'Um editor de vídeo dentro do ChatGPT ou do Claude que você já usa. Modo Editor: R$ 97, pagamento único.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
@@ -242,18 +242,19 @@ function SpinningSeal() {
 }
 function Offer() {
   return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>Pagamento único. Vídeos sem limite. 7 dias de garantia.</p></div>
-    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-price" id="preco"><p className="preco-rotulo">{siteConfig.precoDe ? 'Preço de Black Friday' : 'Pagamento único'}</p>{siteConfig.precoDe > 0 && <p className="preco-de">de <s className="preco-riscado">R$ {siteConfig.precoDe}<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M3 33 C 30 27, 62 16, 97 6" pathLength={100} /></svg></s></p>}<div className="price"><sup>R$</sup><Odometro valor={siteConfig.price} de={siteConfig.precoDe || siteConfig.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{siteConfig.installmentValue > 0 ? <>ou <strong>12x de {brlCents(siteConfig.installmentValue)}</strong> no cartão</> : 'no PIX, ou parcelado no cartão'}</LinhaDoPreco><PurchaseButton label="Quero o Modo Editor" className="offer-button" destino="checkout" /><LinhaAjustada alvo=".offer-button" className="p2-selos" min={11} max={16}><b><Infinito aria-hidden="true" /> Acesso vitalício</b><b><CheckCircle2 aria-hidden="true" /> Pagamento único</b></LinhaAjustada></div></div>
+    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-price" id="preco"><p className="preco-rotulo">{siteConfig.precoDe ? 'Preço promocional' : siteConfig.priceAfterLaunch > siteConfig.price ? 'Preço de lançamento' : 'Pagamento único'}</p>{siteConfig.precoDe > 0 && <p className="preco-de">de <s className="preco-riscado">R$ {siteConfig.precoDe}<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M3 33 C 30 27, 62 16, 97 6" pathLength={100} /></svg></s></p>}<div className="price"><sup>R$</sup><Odometro valor={siteConfig.price} de={siteConfig.precoDe || siteConfig.priceAfterLaunch || siteConfig.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{siteConfig.installmentValue > 0 ? <>ou <strong>12x de {brlCents(siteConfig.installmentValue)}</strong> no cartão</> : 'no PIX, ou parcelado no cartão'}</LinhaDoPreco>{!siteConfig.precoDe && siteConfig.priceAfterLaunch > siteConfig.price && <p className="preco-depois">Depois do lançamento: <b>R$ {siteConfig.priceAfterLaunch}</b></p>}<PurchaseButton label="Quero o Modo Editor" className="offer-button" destino="checkout" /><LinhaAjustada alvo=".offer-button" className="p2-selos" min={11} max={16}><b><Infinito aria-hidden="true" /> Acesso vitalício</b><b><CheckCircle2 aria-hidden="true" /> Pagamento único</b></LinhaAjustada></div></div>
       <div className="guarantee"><SpinningSeal /><div><strong>Garantia de 7 dias</strong><p>Testou e não era pra você? Peça o reembolso dentro de 7 dias e receba tudo de volta.</p></div></div></div>
-    <Faixas sempre /></section>;
+    </section>;
 }
 const faqItems = [
-  ['O que exatamente eu estou comprando?', 'O Modo Editor, um treinamento pronto pro seu ChatGPT ou Claude, mais as videoaulas pra instalar e editar o primeiro vídeo e o Gerador de Pedido. Depois disso, a sua IA edita os seus vídeos: você grava, manda e pede em português.'],
+  ['O que exatamente eu estou comprando?', 'O Modo Editor, um treinamento pronto pro seu ChatGPT ou Claude, mais as videoaulas pra instalar e editar o primeiro vídeo, o Catálogo de Estilos e o primeiro vídeo guiado comigo no WhatsApp. Depois disso, a sua IA edita os seus vídeos: você grava, manda e pede em português.'],
   ['Preciso saber editar vídeo?', 'Não. Você descreve o que quer em português e a IA faz a edição. Quem nunca abriu um editor consegue usar.'],
   ['Posso mesmo sair enquanto a IA edita?', 'Pode. Depois que você manda a gravação e o pedido, a edição segue sozinha. Na volta, o vídeo está pronto pra revisar.'],
   ['Funciona no ChatGPT e no Claude?', 'Sim, nos dois, no plano pago. Pode ser o plano mais básico.'],
   ['Quanto custa a assinatura da IA?', 'A partir de US$ 20 por mês, pagos direto à OpenAI ou à Anthropic. Não está incluída no valor do Modo Editor.'],
   ['É um curso de edição?', 'Não. Você não precisa aprender a editar: quem edita é a IA. As videoaulas curtas só mostram, tela por tela, como instalar o Modo Editor, montar o pedido e editar o seu primeiro vídeo.'],
-  ['O que é o Gerador de Pedido?', 'Uma página onde você clica no que quer (estilo, legenda, efeitos, trilha) e ele monta o pedido completo pra você colar na IA. Dá até pra explicar por áudio.'],
+  ['O que é o Catálogo de Estilos?', 'Uma página com os estilos de edição que o Modo Editor já sabe fazer, cada um com vídeo de exemplo. Você escolhe o estilo, toca em Usar e o pedido já sai pronto pra você colar na IA.'],
+  ['Como funciona o primeiro vídeo guiado?', 'Depois de instalar, você me chama no WhatsApp, manda a sua gravação e eu te oriento no que pedir pra IA, até o primeiro vídeo sair pronto. No curso tem uma aula explicando o passo a passo.'],
   ['Serve pra anúncio e pra conteúdo?', 'Serve. Reels, anúncio, aula, depoimento: se é um vídeo falado, você manda a gravação e pede a edição.'],
   ['Preciso de computador?', 'Para editar, sim: Mac ou Windows. O celular serve para gravar.'],
   ['Como recebo o acesso?', 'O login da área de membros chega no seu e-mail assim que o pagamento é aprovado. No PIX e no cartão é na hora.'],
@@ -347,12 +348,10 @@ function Index() {
     if (!video) return;
     video.muted = false; video.currentTime = 0; setSound(true); void video.play().catch(() => setSound(false));
   }
-  return <div className="page geral" data-faixa="amarela">
+  return <div className="page geral">
     <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
-    {/* faixa do alto: a logo à esquerda e o sinal de Black Friday à direita (sem preço: o preço fica na oferta);
-        ela substitui o cabeçalho, e o toque em qualquer ponto leva até a oferta */}
-    <a href="#preco" className="barra-black" aria-label="Modo Editor. Modo Black: oferta de Black Friday. Ver o preço">
-      <span className="barra-black-oferta" aria-hidden="true"><b>Modo Black</b><span className="barra-black-ponto" /><span className="barra-black-txt"><span className="barra-black-so-pc">Oferta de </span>Black Friday</span><span className="barra-black-ir">→</span></span>
+    {/* cabeçalho: só a marca, no escuro (a faixa amarela de Black Friday saiu em 30/11/2026); o toque leva até a oferta */}
+    <a href="#preco" className="barra-black barra-marca" aria-label="Modo Editor. Ver o preço">
       <span className="barra-black-marca" aria-hidden="true"><span className="brand-icon"><Play /><span className="brand-dot" /></span>Modo Editor</span>
     </a>
     <div className="hero-wrap">
@@ -361,14 +360,14 @@ function Index() {
           {/* primeira tela: título, frase e vídeo, sem botão de compra (a ideia é a pessoa assistir e rolar, não pular para o preço);
               o bloco ocupa a altura da tela e o vídeo cresce até onde cabe */}
           <div className="hero-dobra">
-          <h1 id="hero-title" className="hero-mudou"><span>A produção de conteúdo</span><em>mudou de vez.</em></h1>
+          <h1 id="hero-title" className="hero-mudou hero-promessa"><span>Transforme a sua IA numa</span><em>editora de vídeo profissional.</em></h1>
           {/* colada no vídeo: quem assiste olha para cima e já lê onde aquilo funciona */}
           <p className="hero-funciona"><span className="hf-linha">Funciona no <b><LogoChatGPT /> ChatGPT</b> e no <b><LogoClaude /> Claude</b></span></p>
           <div className="hero-video">
             {siteConfig.videos.vsl ? <VslPlayer src={siteConfig.videos.vsl} poster={siteConfig.videos.vslPoster || undefined} /> : siteConfig.videos.hero ? <><video ref={videoRef} src={siteConfig.videos.hero} autoPlay muted loop playsInline /><Button variant="secondary" size="sm" className="sound-button" onClick={enableSound}><Volume2 />{sound ? 'Som ligado' : 'Toque para ouvir'}</Button></> : <Clip opts={{ impact: 'PRONTO SEM VOCÊ' }} label="Prévia de um vídeo editado pelo Modo Editor" />}
           </div>
           </div>
-          <p className="hero-copy">Agora a IA edita o seu vídeo como um profissional: mostra na tela o que você explica, monta o antes e depois e troca o fundo por um estúdio. Você grava, ela devolve pronto.</p>
+          <p className="hero-copy">O Modo Editor coloca um editor de vídeo dentro do ChatGPT ou do Claude que você já usa. Você grava e pede: ele corta, legenda e ilustra o que você explica, em mais de 10 estilos, com trilha e efeitos sonoros.</p>
         </section>
         <Mudou {...mudou} />
         <section className="section container" id="galeria">

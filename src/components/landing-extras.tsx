@@ -241,7 +241,7 @@ export function RequestLibrary() {
     <section className="section container" id="pedidos">
       <div className="section-heading reveal">
         <h2>Escreva como <em>você fala.</em></h2>
-        <p>Nada de termo técnico: você manda a gravação e pede, como numa conversa. Se preferir, o Gerador de Pedido monta o pedido pra você.</p>
+        <p>Nada de termo técnico: você manda a gravação e pede, como numa conversa. Se preferir, escolha um estilo no Catálogo e o pedido já vem pronto.</p>
       </div>
       <div className="reveal"><div className="ia-chat" ref={ref}>
         <div className="ia-topo"><span className="ia-avatar"><Sparkles size={12} /></span><strong>Sua IA</strong><small>ChatGPT ou Claude · Modo Editor ativo</small></div>
@@ -307,6 +307,12 @@ export function WhatYouGet({ suporte = false }: { suporte?: boolean } = {}) {
           <div className="recebe-texto"><span className="recebe-tag">O principal</span><h3>Modo Editor</h3><p>O editor de vídeo dentro do seu ChatGPT ou Claude. Você instala uma vez e ele edita todos os seus vídeos: corta, legenda, coloca efeitos, ilustrações e trilha, e confere antes de entregar.</p></div>
         </article>
         <article className="recebe-item reveal">
+          <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">
+            {['documentario', 'motion-3d-c14', 'ilustracao-3d-c09', 'google-flow', 'troca-de-fundo-c10'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
+          </div>
+          <div className="recebe-texto"><h3>Catálogo de Estilos</h3><p>Mais de 10 estilos de edição, cada um com vídeo de exemplo: ilustração 3D, motion, documentário, troca de fundo, aula e mais. Você escolhe o estilo, toca em <b>Usar</b> e a IA edita o seu vídeo naquele estilo.</p></div>
+        </article>
+        <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-modulos" aria-hidden="true">
             <img src="/img/recebe/modulo-01.webp" alt="" width={400} height={600} loading="lazy" decoding="async" />
             <img src="/img/recebe/modulo-02.webp" alt="" width={400} height={600} loading="lazy" decoding="async" />
@@ -314,21 +320,15 @@ export function WhatYouGet({ suporte = false }: { suporte?: boolean } = {}) {
           </div>
           <div className="recebe-texto"><h3>Videoaulas passo a passo</h3><p>Três módulos curtos: <b>Comece aqui</b>, <b>Prepare sua máquina</b> e <b>Seu primeiro vídeo</b>. Tela por tela, do zero até o vídeo pronto.</p></div>
         </article>
-        <article className="recebe-item reveal">
-          <div className="recebe-arte recebe-arte-gerador" aria-hidden="true">
-            <img src="/img/recebe/gerador.webp" alt="" width={1100} height={839} loading="lazy" decoding="async" />
-          </div>
-          <div className="recebe-texto"><h3>Gerador de Pedido</h3><p>Não sabe o que pedir? Você clica nas opções (formato, estilo, legenda, efeitos, trilha) e ele escreve o pedido completo pra você colar na IA.</p></div>
-        </article>
         {suporte && (
           <article className="recebe-item reveal">
             <div className="recebe-arte recebe-arte-suporte" aria-hidden="true">
               <div className="recebe-zap">
-                <p className="recebe-zap-eu">Travei na instalação, me ajuda?</p>
-                <p className="recebe-zap-ele">Claro! Me manda um print da tela que eu te mostro o próximo passo.</p>
+                <p className="recebe-zap-eu">Gravei meu primeiro vídeo. E agora?</p>
+                <p className="recebe-zap-ele">Me manda aqui que eu te mostro o que pedir pra IA.</p>
               </div>
             </div>
-            <div className="recebe-texto"><h3 className="recebe-h3-zap"><LogoWhatsApp /> Suporte no WhatsApp</h3><p>Travou na instalação ou no primeiro vídeo? Você fala com a gente e resolve.</p></div>
+            <div className="recebe-texto"><h3 className="recebe-h3-zap"><LogoWhatsApp /> Primeiro vídeo guiado</h3><p>No seu primeiro vídeo você não fica sozinho: me chama no WhatsApp, manda a gravação e eu te oriento no que pedir, até ele sair pronto. Travou na instalação? Resolve por lá também.</p></div>
           </article>
         )}
       </div>
