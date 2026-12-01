@@ -18,15 +18,53 @@ const SCRIPT_KIWIFY = 'https://snippets.kiwify.com/upsell-v2/upsell.min.js';
 
 export const brl = (v: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: v % 1 ? 2 : 0 }).format(v);
 
-/** O script da Kiwify vai no fim da página, depois que os botões existem (ele procura os ids na hora em que carrega). */
-export function useScriptKiwify(codigo: string, pagina: string) {
+/** O script da Kiwify vai no fim da página, depois que os botões existem (ele procura os ids na hora em que carrega).
+ *  `ativo` = false enquanto não se sabe de qual checkout a pessoa veio, e quando ela veio da Wiven (aí o script não entra). */
+export function useScriptKiwify(codigo: string, pagina: string, ativo = true) {
   useEffect(() => {
+    if (!ativo) return;
     if (!codigo) console.warn(`[${pagina}] sem o código da Kiwify: o botão de aceitar ainda não compra. Gere o código no gerador de upsell.`);
     if (document.querySelector(`script[src="${SCRIPT_KIWIFY}"]`)) return;
     const s = document.createElement('script');
     s.src = SCRIPT_KIWIFY;
     document.body.appendChild(s);
-  }, [codigo, pagina]);
+  }, [codigo, pagina, ativo]);
+}
+
+/* Wiven (1/12/2026): quem compra pelo checkout dela chega aqui com OCB_FUNNEL_ID, OCB_SEC_TOKEN e
+   OCB_FUNNEL_CURRENT_STEP_ID no endereço. Os botões de comprar e de recusar ficam DENTRO de um quadro (iframe) que a
+   própria Wiven desenha, e o script dela passa esses dados do endereço para o quadro e leva a pessoa para a etapa seguinte.
+   O script dela só pode entrar quando esses dados existem: sem eles, ele abre um aviso de erro na tela (alert), e é o que
+   aconteceria com quem compra pela Kiwify. Por isso as duas páginas escolhem o checkout pelo endereço. */
+const SCRIPT_WIVEN = 'https://app.wiven.com.br/scripts/product-funnel.js';
+
+/** De qual checkout a pessoa veio: null = ainda não sei (primeira pintura, igual no servidor e no navegador). */
+export function useVeioDaWiven() {
+  const [wiven, setWiven] = useState<boolean | null>(null);
+  useEffect(() => {
+    setWiven(!!siteConfig.clone.wiven.funilId && new URLSearchParams(window.location.search).has('OCB_FUNNEL_ID'));
+  }, []);
+  return wiven;
+}
+
+/** O Sim e o Não da Wiven. O quadro vai como HTML pronto, fora do controle do React, porque o script da Wiven troca o
+ *  elemento por outro (`outerHTML`) depois de pôr os dados da compra no endereço dele.
+ *  `esperando`: o quadro fica escondido (carregado, mas sem altura) e aparece só o `textoPular`, que mostra os botões na hora
+ *  (na Wiven o Não mora dentro do quadro, junto do Sim: não dá para deixar só ele à vista). */
+export function BotoesWiven({ evento, esperando = false, textoPular, aoPular }: { evento: string; esperando?: boolean; textoPular?: string; aoPular?: () => void }) {
+  const { funilId, alturaBotoes } = siteConfig.clone.wiven;
+  useEffect(() => {
+    eventoProprio(`${evento}_Wiven`);
+    if (document.querySelector(`script[src="${SCRIPT_WIVEN}"]`)) return;
+    const s = document.createElement('script');
+    s.src = SCRIPT_WIVEN;
+    document.body.appendChild(s);
+  }, [evento]);
+  const quadro = `<iframe id="product-funnel-${funilId}" src="https://checkout.wiven.com.br/ext/funnel/${funilId}" title="Sim ou não para o Modo Clone" width="100%" height="${alturaBotoes}" frameborder="0" allowtransparency="true" allow="payment *"></iframe>`;
+  return <div className={`clone-wiven${esperando ? ' esperando' : ''}`}>
+    <div className="clone-wiven-quadro" dangerouslySetInnerHTML={{ __html: quadro }} />
+    {esperando && textoPular && <button type="button" className="clone-nao" onClick={aoPular}>{textoPular}</button>}
+  </div>;
 }
 
 /** Topo: aviso para não fechar, compra aprovada e passo do pedido. Barra em 3 partes com a etapa 1 concluída em verde

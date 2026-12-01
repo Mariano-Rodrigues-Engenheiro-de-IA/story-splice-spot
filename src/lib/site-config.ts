@@ -68,6 +68,12 @@ export const siteConfig = {
        mostra para esta oferta (12x R$ 6,93, conferida em 13/11). */
     downsell: { price: 67, kiwifyCodigo: '88iQ0d2' as string, installmentValue: 6.93 },
     downsellUrl: '/ultima-chance',
+    /** Wiven (1/12/2026, em teste ao lado da Kiwify): o funil do Modo Editor lá (Produtos → Modo Editor → Funil de vendas →
+     *  Configurações → Script de integração). Quem compra pelo checkout da Wiven chega nestas mesmas páginas com
+     *  OCB_FUNNEL_ID no endereço: aí os botões são os da Wiven (um quadro com o Sim e o Não, que ela mesma desenha; o texto
+     *  e a cor de cada um se mudam no painel dela, em "Personalizar botões" de cada etapa). Sem isso no endereço, vale a Kiwify.
+     *  `alturaBotoes`: altura do quadro, em px (cabe o botão e a recusa). Vazio em `funilId` = só Kiwify. */
+    wiven: { funilId: 'cmx4nu0e9070101ojajwcokgu' as string, alturaBotoes: 150 },
     /** /clone (16/11): a página de vendas do Modo Clone, vendido sozinho (link da bio do @mariano_creator e anúncios).
      *  `checkoutUrl`: o link de checkout normal do produto Modo Clone na Kiwify (pay.kiwify.com.br/...). Vazio = o botão
      *  de compra desce até a oferta. 25/11: R$ 147 e 12x de R$ 15,20 (conferidos no checkout aberto); aluno paga R$ 97 no pós-compra e na área de membros (a parcela tem de ser a

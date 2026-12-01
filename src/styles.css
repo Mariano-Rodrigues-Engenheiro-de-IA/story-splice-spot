@@ -2362,6 +2362,15 @@ html:has(.geral) { scroll-padding-top: 0; }
 .clone-pagina .clone-kiwify .kiwify-upsell-inline-label { color: var(--muted-foreground) !important; font-size: 13px !important; font-weight: 600 !important; text-align: center !important; }
 .clone-pagina .clone-kiwify .kiwify-upsell-inline-select { color: var(--foreground) !important; background-color: var(--card) !important; border: 1px solid oklch(.76 .16 300 / .35) !important; border-radius: 12px !important; font-family: var(--font-sans) !important; }
 .clone-pagina .clone-kiwify .kiwify-upsell-inline-select option { color: #111; }
+/* Wiven (1/12/2026): o Sim e o Não vêm num quadro que a Wiven desenha (texto e cor se mudam no painel dela). O quadro é
+   transparente; `color-scheme: normal` evita o fundo branco que o navegador põe quando a página é escura e o quadro não.
+   Enquanto o recado não chega no ponto, o quadro fica carregado mas sem altura, e aparece só o "pular". */
+.clone-wiven { display: flex; flex-direction: column; width: min(100%, 420px); margin: 16px auto 0; }
+.clone-wiven-quadro { overflow: hidden; }
+.clone-wiven-quadro iframe { display: block; width: 100%; border: 0; background: transparent; color-scheme: normal; }
+.clone-wiven.esperando .clone-wiven-quadro { height: 0; visibility: hidden; }
+.clone-wiven:not(.esperando) .clone-wiven-quadro { animation: clone-entra .6s cubic-bezier(.2, .8, .2, 1) both; }
+.clone-wiven .clone-nao { margin-top: 0; }
 
 /* seções */
 .clone-secao { padding-top: 60px; }

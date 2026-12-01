@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { KeyRound, MonitorPlay, ScanFace, ShieldCheck, Wallet } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
-import { BotoesKiwify, Fecho, Modulos, Progresso, brl, useScriptKiwify } from '@/components/clone-oferta';
+import { BotoesKiwify, BotoesWiven, Fecho, Modulos, Progresso, brl, useScriptKiwify, useVeioDaWiven } from '@/components/clone-oferta';
 
 /* /ultima-chance: o downsell do Modo Clone. Quem clica em "não" no /obrigado cai aqui (o script da Kiwify traz o token
    da compra), com o mesmo curso por um preço menor (R$ 67 contra R$ 97). No "não" daqui, vai para a área de membros.
@@ -29,7 +29,9 @@ function UltimaChance() {
   const { price, kiwifyCodigo, installmentValue } = siteConfig.clone.downsell;
   const precoCheio = siteConfig.clone.upsell.price;
   const economia = precoCheio - price;
-  useScriptKiwify(kiwifyCodigo, 'ultima-chance');
+  // 1/12/2026: quem vem do checkout da Wiven (OCB_FUNNEL_ID no endereço) vê os botões dela; da Kiwify, nada muda
+  const wiven = useVeioDaWiven();
+  useScriptKiwify(kiwifyCodigo, 'ultima-chance', wiven === false);
 
   return <div className="page geral clone-pagina clone-downsell">
     <header className="clone-dobra">
@@ -52,9 +54,11 @@ function UltimaChance() {
           {economia > 0 && <p className="clone-ult-economia">Você economiza {brl(economia)} só nesta página</p>}
         </div>
 
-        <BotoesKiwify codigo={kiwifyCodigo} evento="Downsell_Clone"
-          textoSim={<>Sim, quero por {brl(price)}</>}
-          textoNao="Não, obrigado. Quero ir para o meu acesso." />
+        {wiven
+          ? <BotoesWiven evento="Downsell_Clone" />
+          : <BotoesKiwify codigo={kiwifyCodigo} evento="Downsell_Clone"
+              textoSim={<>Sim, quero por {brl(price)}</>}
+              textoNao="Não, obrigado. Quero ir para o meu acesso." />}
       </section>
     </header>
 
