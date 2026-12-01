@@ -73,7 +73,7 @@ function UltimaChance() {
         </ul>
       </section>
       <Modulos />
-      <Fecho preco={price} precoDe={precoCheio} parcela={installmentValue} frase={<>O mesmo Modo Clone. <em>Por {brl(price)}.</em></>} textoBotao={`Quero por ${brl(price)}`} />
+      <Fecho preco={price} precoDe={precoCheio} parcela={wiven ? siteConfig.clone.wiven.parcelaDownsell : installmentValue} frase={<>O mesmo Modo Clone. <em>Por {brl(price)}.</em></>} textoBotao={`Quero por ${brl(price)}`} />
     </main>
 
     <footer className="clone-rodape">Modo Editor · Modo Clone</footer>

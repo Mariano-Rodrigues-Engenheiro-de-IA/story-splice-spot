@@ -4,9 +4,12 @@ export type Testimonial = { result: string; quote: string; name: string; handle:
 export type VideoTestimonial = { name: string; role: string; quote: string; video: string; destaque?: boolean; /** vídeo que a pessoa editou com o Modo Editor (aparece junto do depoimento na /pro2) */ resultado?: string };
 
 export const siteConfig = {
-  /** Checkout link. Empty = every purchase button scrolls to the offer. */
-  checkoutUrl: 'https://pay.kiwify.com.br/hFsZJIo',
-  /** Preço da página geral (/). Tem que bater com o checkout da Kiwify acima. 25/11/2026: de R$ 67 para R$ 97 (decisão dele). */
+  /** Checkout link. Empty = every purchase button scrolls to the offer.
+   *  1/12/2026 (decisão dele): a página geral (/) passou a vender pelo checkout da WIVEN (oferta "Modo Editor 97").
+   *  O da Kiwify era https://pay.kiwify.com.br/hFsZJIo (para voltar, é só trocar este link e a parcela lá embaixo).
+   *  A /pro e a /clone seguem na Kiwify. */
+  checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmx2krzyx0vn001oqbwo7wcgi?offer=WZKU8CQ',
+  /** Preço da página geral (/). Tem que bater com o checkout acima. 25/11/2026: de R$ 67 para R$ 97 (decisão dele). */
   price: 97,
   /** Página dos profissionais (/pro): oferta de R$ 97 do mesmo produto, com checkout próprio. O pixel é o mesmo. */
   pro: {
@@ -78,7 +81,10 @@ export const siteConfig = {
      *  em celular nenhum. `escala` amplia o quadro inteiro (1,2 deixa o botão com 323 x 44, perto do Sim desta página).
      *  `larguraMinima`: largura de que o conteúdo precisa antes de ampliar; em tela mais estreita a ampliação diminui.
      *  `alturaBotoes`: altura do quadro antes de ampliar (botão + recusa ≈ 85). Vazio em `funilId` = só Kiwify. */
-    wiven: { funilId: 'cmx4nu0e9070101ojajwcokgu' as string, alturaBotoes: 96, escala: 1.2, larguraMinima: 300 },
+    wiven: { funilId: 'cmx4nu0e9070101ojajwcokgu' as string, alturaBotoes: 96, escala: 1.2, larguraMinima: 300,
+      /** 12x da última chance (R$ 67) na Wiven: 67 x 1,4313 / 12 = R$ 7,99 (mesma conta que deu 11,57 para 97, 2,03 para 17 e
+       *  3,22 para 27 no checkout dela). Na Kiwify é R$ 6,93 (`downsell.installmentValue`). */
+      parcelaDownsell: 7.99 },
     /** /clone (16/11): a página de vendas do Modo Clone, vendido sozinho (link da bio do @mariano_creator e anúncios).
      *  `checkoutUrl`: o link de checkout normal do produto Modo Clone na Kiwify (pay.kiwify.com.br/...). Vazio = o botão
      *  de compra desce até a oferta. 25/11: R$ 147 e 12x de R$ 15,20 (conferidos no checkout aberto); aluno paga R$ 97 no pós-compra e na área de membros (a parcela tem de ser a
@@ -104,8 +110,9 @@ export const siteConfig = {
      *  nos produtos da Kiwify, que disparam InitiateCheckout e CompletePayment no checkout. */
     tiktokId: 'DBTKQBRC77U7CBT64J30' as string,
   },
-  /** Parcela de 12x no cartão da página geral (R$ 97): a mesma da oferta de R$ 97 da /pro, lida no checkout da Kiwify em 25/11/2026 ("12x de R$ 10,03", parcelamento com acréscimo). 0 = some a linha. */
-  installmentValue: 10.03,
+  /** Parcela de 12x no cartão da página geral (R$ 97), lida no checkout público da WIVEN em 1/12/2026: "12x de R$ 11,57"
+   *  (na Kiwify era R$ 10,03). A Wiven cobra 12x = preço x 1,4313 / 12 (conferido também nos extras de 17 e 27). 0 = some a linha. */
+  installmentValue: 11.57,
   /** ISO date when the bonus ends, e.g. '2026-11-01T23:59:00-03:00'. Empty = no countdown. */
   bonusEndsAt: '',
   videos: {
