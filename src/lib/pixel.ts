@@ -33,7 +33,7 @@ const naPro = () => typeof window !== 'undefined' && window.location.pathname.st
 const naClone = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/clone');
 const naMuse = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/muse');
 const PRODUTO = () => naMuse()
-  ? ({ content_name: 'Modo Muse', content_type: 'product', content_ids: ['modo-muse'], value: siteConfig.muse.price, currency: 'BRL' })
+  ? ({ content_name: 'Conteúdo Automático com Muse', content_type: 'product', content_ids: ['conteudo-automatico-muse'], value: siteConfig.muse.price, currency: 'BRL' })
   : naClone()
   ? ({ content_name: 'Modo Clone', content_type: 'product', content_ids: ['modo-clone'], value: siteConfig.clone.vendas.price, currency: 'BRL' })
   : ({ content_name: 'Modo Editor', content_type: 'product', content_ids: ['modo-editor'], value: naPro() ? siteConfig.pro.price : siteConfig.price, currency: 'BRL' });
@@ -94,7 +94,7 @@ function eventoTT(nome: string, params?: Record<string, unknown>) {
 /** Carrega os pixels (Meta e TikTok) e dispara PageView + ViewContent. Chamar uma vez, no navegador. */
 export function iniciarPixel() {
   iniciarTikTok();
-  // a /muse usa o pixel do Modo Muse (siteConfig.muse.pixelId); sem ele, o do Modo Editor
+  // a /muse usa o pixel do Conteúdo Automático com Muse (siteConfig.muse.pixelId); sem ele, o do Modo Editor
   const id = naMuse() ? (siteConfig.muse.pixelId || siteConfig.pixel.id) : siteConfig.pixel.id;
   if (!id || iniciado || typeof window === 'undefined') return;
   iniciado = true;
