@@ -101,6 +101,14 @@ export const siteConfig = {
       { pergunta: 'Fica com a minha voz?', video: '/videos/clone/pergunta-voz.mp4' },
     ] as { pergunta: string; video: string }[],
   },
+  /** Modo Muse (7/12/2026): guia do Muse, a IA da Meta, vendido sozinho na /muse. R$ 47, pagamento único, checkout da
+   *  Wiven (produto "Modo Muse", oferta "Modo Muse 47"). `pixelId`: pixel próprio do Modo Muse (vazio = usa o do Modo Editor,
+   *  para não ficar sem pixel). O mesmo pixel vai na Wiven (Integração de pixels do produto), que dispara a compra. */
+  muse: {
+    price: 47,
+    checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmxcsddut044q01q0e92m05ow?offer=VO08B77',
+    pixelId: '' as string,
+  },
   /** Pixel da Meta. id vazio = pixel desligado. Mapa dos eventos em src/lib/pixel.ts. */
   pixel: {
     id: '1455677936481047' as string,

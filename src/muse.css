@@ -1,0 +1,237 @@
+/* /muse — página de vendas do Modo Muse. Celular primeiro; cores da capa (azul-noite + ciano). Animação só em CSS. */
+.mu {
+  --mu-fundo: #030a16;
+  --mu-fundo2: #071427;
+  --mu-ciano: #6fd6ff;
+  --mu-ciano-forte: #3ec3ff;
+  --mu-texto: #e8f4ff;
+  --mu-suave: #9fb6cc;
+  --mu-linha: rgba(111, 214, 255, 0.18);
+  min-height: 100vh;
+  background: var(--mu-fundo);
+  color: var(--mu-texto);
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.mu *, .mu *::before, .mu *::after { box-sizing: border-box; }
+.mu img { display: block; max-width: 100%; height: auto; }
+.mu b { color: #fff; font-weight: 700; }
+.mu em { font-style: normal; color: var(--mu-ciano); }
+
+/* ---------- primeira dobra ---------- */
+.mu-dobra {
+  position: relative;
+  padding: 26px 20px 30px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.mu-brilho {
+  position: absolute; left: 50%; top: -180px; width: 760px; height: 620px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(62, 195, 255, 0.22), rgba(62, 195, 255, 0));
+  pointer-events: none; z-index: 0;
+}
+.mu-dobra > * { position: relative; z-index: 1; }
+.mu-marca {
+  margin: 0 0 14px;
+  font-family: 'Bricolage Grotesque', 'Geist', sans-serif; font-weight: 800;
+  font-size: 15px; letter-spacing: 0.22em; color: #fff;
+}
+.mu-marca span { color: var(--mu-ciano); }
+.mu-titulo {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', 'Geist', sans-serif; font-weight: 800;
+  font-size: clamp(40px, 11.5vw, 64px); line-height: 1.0; letter-spacing: -0.02em; color: #fff;
+  text-wrap: balance;
+}
+.mu-titulo em { display: block; }
+.mu-sub {
+  margin: 16px auto 0; max-width: 30em;
+  font-size: 18px; line-height: 1.5; color: var(--mu-texto);
+  text-wrap: pretty;
+}
+.mu-hero {
+  margin: 20px auto 0; width: min(100%, 440px); aspect-ratio: 1 / 1;
+  border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(62, 195, 255, 0.45), 0 0 0 1px var(--mu-linha);
+  animation: mu-flutua 6s ease-in-out infinite;
+}
+.mu-hero img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes mu-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.mu-nota { margin: 12px 0 0; font-size: 14px; color: var(--mu-suave); }
+
+/* ---------- botões ---------- */
+.mu-botao {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 14px 26px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 700 17px/1.2 'Geist', system-ui, sans-serif; color: #02121f; text-decoration: none; text-align: center;
+  background: linear-gradient(180deg, #8fe2ff 0%, var(--mu-ciano-forte) 100%);
+  box-shadow: 0 10px 30px -8px rgba(62, 195, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mu-botao:active { transform: scale(0.97); }
+@media (hover: hover) { .mu-botao:hover { transform: translateY(-1px); box-shadow: 0 14px 36px -8px rgba(62, 195, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.6); } }
+.mu-botao-topo { margin-top: 22px; width: 100%; max-width: 420px; padding-left: 16px; padding-right: 16px; font-size: 16.5px; letter-spacing: -0.01em; }
+.mu-botao-grande { width: 100%; min-height: 62px; font-size: 19px; }
+
+/* ---------- seções ---------- */
+.mu-col { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+.mu-sec { padding: 46px 0 8px; }
+.mu-rotulo {
+  margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mu-ciano);
+}
+.mu-h2 {
+  margin: 0 0 12px;
+  font-family: 'Bricolage Grotesque', 'Geist', sans-serif; font-weight: 800;
+  font-size: clamp(28px, 7.6vw, 40px); line-height: 1.08; letter-spacing: -0.015em; color: #fff;
+  text-wrap: balance;
+}
+.mu-texto { margin: 0 0 18px; color: var(--mu-texto); }
+.mu-ponte {
+  margin: 26px 0 0; padding: 16px 18px; border-radius: 16px;
+  background: rgba(111, 214, 255, 0.07); border: 1px solid var(--mu-linha);
+}
+
+/* provas (prints reais) */
+.mu-prova {
+  margin-top: 22px; padding: 14px 14px 18px; border-radius: 22px;
+  background: linear-gradient(180deg, var(--mu-fundo2), #050f1e);
+  border: 1px solid var(--mu-linha);
+}
+.mu-print { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.7); }
+.mu-print + .mu-print { margin-top: 10px; }
+.mu-prova h3 {
+  margin: 16px 4px 4px; font-family: 'Bricolage Grotesque', 'Geist', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.15; color: #fff;
+}
+.mu-prova p { margin: 0 4px; color: var(--mu-texto); }
+
+/* passos */
+.mu-passos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.mu-passos li {
+  display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start;
+  padding: 16px; border-radius: 18px; background: var(--mu-fundo2); border: 1px solid var(--mu-linha);
+}
+.mu-passos span {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  font: 800 20px/1 'Bricolage Grotesque', 'Geist', sans-serif; color: #02121f;
+  background: linear-gradient(180deg, #8fe2ff, var(--mu-ciano-forte));
+}
+.mu-passos h3 { margin: 2px 0 2px; font-size: 18px; line-height: 1.25; color: #fff; }
+.mu-passos p { margin: 0; color: var(--mu-suave); }
+
+/* o que recebe: páginas do guia em leque (CSS 3D) */
+.mu-leque {
+  position: relative; height: 300px; margin: 18px auto 10px; max-width: 360px; perspective: 900px;
+}
+.mu-leque img {
+  position: absolute; left: 50%; top: 10px; width: 184px; border-radius: 6px;
+  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform-origin: 50% 100%;
+}
+.mu-leque img:nth-child(1) { transform: translateX(-50%) translateX(-92px) rotate(-11deg) translateZ(-40px); }
+.mu-leque img:nth-child(2) { transform: translateX(-50%) translateX(92px) rotate(11deg) translateZ(-40px); }
+.mu-leque img:nth-child(3) { transform: translateX(-50%) translateY(-4px); z-index: 2; }
+.mu-leque.mu-vis img:nth-child(1) { animation: mu-abre-e 0.9s cubic-bezier(.2, .8, .2, 1) both; }
+.mu-leque.mu-vis img:nth-child(2) { animation: mu-abre-d 0.9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes mu-abre-e { from { transform: translateX(-50%) rotate(0deg) translateZ(-40px); } }
+@keyframes mu-abre-d { from { transform: translateX(-50%) rotate(0deg) translateZ(-40px); } }
+
+.mu-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mu-lista li {
+  position: relative; padding: 14px 16px 14px 50px; border-radius: 16px;
+  background: var(--mu-fundo2); border: 1px solid var(--mu-linha);
+}
+.mu-lista li::before {
+  content: ''; position: absolute; left: 16px; top: 17px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--mu-ciano-forte) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2302121f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.mu-lista h3 { margin: 0 0 2px; font-size: 18px; line-height: 1.25; color: #fff; }
+.mu-lista p { margin: 0; color: var(--mu-suave); }
+
+/* para quem é */
+.mu-para { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.mu-para li { padding: 14px 16px; border-left: 3px solid var(--mu-ciano-forte); background: rgba(111, 214, 255, 0.05); border-radius: 0 14px 14px 0; }
+
+/* quem te mostra */
+.mu-eu { display: grid; gap: 18px; }
+.mu-eu img { width: 140px; height: 175px; object-fit: cover; object-position: 50% 18%; border-radius: 20px; border: 1px solid var(--mu-linha); }
+
+/* oferta */
+.mu-oferta {
+  margin: 50px 0 0; padding: 26px 20px 24px; border-radius: 28px; text-align: center; scroll-margin-top: 16px;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(62, 195, 255, 0.18), rgba(62, 195, 255, 0) 70%), var(--mu-fundo2);
+  border: 1px solid rgba(111, 214, 255, 0.35);
+  box-shadow: 0 30px 70px -40px rgba(62, 195, 255, 0.6);
+}
+.mu-oferta-capa { width: 200px; margin: 0 auto 16px; border-radius: 18px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8); }
+.mu-checks { list-style: none; margin: 6px 0 18px; padding: 0; text-align: left; display: grid; gap: 8px; }
+.mu-checks li { position: relative; padding-left: 30px; }
+.mu-checks li::before { content: '✓'; position: absolute; left: 4px; top: 0; font-weight: 800; color: var(--mu-ciano); }
+.mu-preco {
+  margin: 0; font-family: 'Bricolage Grotesque', 'Geist', sans-serif; font-weight: 800;
+  font-size: 64px; line-height: 1; color: #fff; letter-spacing: -0.02em;
+}
+.mu-preco small { font-size: 26px; margin-right: 6px; vertical-align: 0.9em; color: var(--mu-ciano); }
+.mu-preco-nota { margin: 6px 0 18px; color: var(--mu-suave); font-size: 15px; }
+.mu-garantia { margin: 16px 0 0; font-size: 15px; color: var(--mu-suave); }
+
+/* dúvidas */
+.mu-faq { display: grid; gap: 8px; }
+.mu-faq details { border-radius: 14px; background: var(--mu-fundo2); border: 1px solid var(--mu-linha); }
+.mu-faq summary {
+  list-style: none; cursor: pointer; padding: 16px 44px 16px 16px; position: relative; font-weight: 700; color: #fff;
+}
+.mu-faq summary::-webkit-details-marker { display: none; }
+.mu-faq summary::after {
+  content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 24px; font-weight: 400; color: var(--mu-ciano); transition: transform 0.2s ease;
+}
+.mu-faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.mu-faq p { margin: 0; padding: 0 16px 16px; color: var(--mu-suave); }
+
+/* fecho */
+.mu-fim { padding: 50px 0 20px; text-align: center; }
+.mu-fim .mu-h2 { margin-bottom: 20px; }
+
+/* rodapé */
+.mu-rodape { max-width: 560px; margin: 0 auto; padding: 30px 20px 120px; text-align: center; font-size: 13px; color: var(--mu-suave); }
+.mu-rodape p { margin: 0 0 10px; }
+.mu-rodape nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0 10px; }
+.mu-rodape a { color: var(--mu-suave); }
+
+/* barra fixa (celular) */
+.mu-barra {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(3, 10, 22, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--mu-linha);
+  transform: translateY(110%); transition: transform 0.3s ease;
+}
+.mu-barra-on { transform: translateY(0); }
+.mu-barra p { margin: 0; display: grid; line-height: 1.25; }
+.mu-barra p span { font-size: 13px; color: var(--mu-suave); }
+.mu-barra .mu-botao { min-height: 46px; padding: 10px 26px; font-size: 16px; }
+
+/* aparecer ao rolar (o JS só liga .mu-vis) */
+.mu-surge { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .8, .2, 1); }
+.mu-surge.mu-vis { opacity: 1; transform: none; }
+.mu-leque.mu-surge { transform: none; }
+
+@media (min-width: 720px) {
+  .mu { font-size: 18px; }
+  .mu-dobra { padding-top: 40px; max-width: 640px; }
+  .mu-col { max-width: 640px; }
+  .mu-eu { grid-template-columns: 170px 1fr; align-items: start; }
+  .mu-eu img { width: 170px; height: 212px; }
+  .mu-barra { justify-content: center; gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-hero, .mu-leque.mu-vis img { animation: none !important; }
+  .mu-surge { opacity: 1; transform: none; transition: none; }
+}

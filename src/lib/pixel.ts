@@ -31,7 +31,10 @@ const disparados = new Set<string>();
 /** A /pro e a página geral vendem a R$ 97 (a geral subiu de R$ 67 em 25/11). O valor enviado ao pixel segue a página. */
 const naPro = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/pro');
 const naClone = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/clone');
-const PRODUTO = () => naClone()
+const naMuse = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/muse');
+const PRODUTO = () => naMuse()
+  ? ({ content_name: 'Modo Muse', content_type: 'product', content_ids: ['modo-muse'], value: siteConfig.muse.price, currency: 'BRL' })
+  : naClone()
   ? ({ content_name: 'Modo Clone', content_type: 'product', content_ids: ['modo-clone'], value: siteConfig.clone.vendas.price, currency: 'BRL' })
   : ({ content_name: 'Modo Editor', content_type: 'product', content_ids: ['modo-editor'], value: naPro() ? siteConfig.pro.price : siteConfig.price, currency: 'BRL' });
 
@@ -46,7 +49,8 @@ let ttIniciado = false;
  *  página carregou; os eventos ficam na fila até lá. */
 function iniciarTikTok() {
   const id = siteConfig.pixel.tiktokId;
-  if (!id || ttIniciado || typeof window === 'undefined') return;
+  // o pixel do TikTok é o do Modo Editor: na /muse ele não carrega
+  if (!id || ttIniciado || typeof window === 'undefined' || naMuse()) return;
   ttIniciado = true;
   const metodos = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
   const adiar = (alvo: unknown[], m: string) => { (alvo as unknown as Record<string, unknown>)[m] = (...args: unknown[]) => { alvo.push([m, ...args]); }; };
@@ -90,7 +94,8 @@ function eventoTT(nome: string, params?: Record<string, unknown>) {
 /** Carrega os pixels (Meta e TikTok) e dispara PageView + ViewContent. Chamar uma vez, no navegador. */
 export function iniciarPixel() {
   iniciarTikTok();
-  const id = siteConfig.pixel.id;
+  // a /muse usa o pixel do Modo Muse (siteConfig.muse.pixelId); sem ele, o do Modo Editor
+  const id = naMuse() ? (siteConfig.muse.pixelId || siteConfig.pixel.id) : siteConfig.pixel.id;
   if (!id || iniciado || typeof window === 'undefined') return;
   iniciado = true;
   if (!window.fbq) {

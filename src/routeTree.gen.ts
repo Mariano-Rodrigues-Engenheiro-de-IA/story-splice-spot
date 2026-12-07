@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CloneRouteImport } from './routes/clone'
 import { Route as EsteticaRouteImport } from './routes/estetica'
 import { Route as LinksRouteImport } from './routes/links'
+import { Route as MuseRouteImport } from './routes/muse'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProRouteImport } from './routes/pro'
@@ -39,6 +40,11 @@ const EsteticaRoute = EsteticaRouteImport.update({
 const LinksRoute = LinksRouteImport.update({
   id: '/links',
   path: '/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MuseRoute = MuseRouteImport.update({
+  id: '/muse',
+  path: '/muse',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObrigadoRoute = ObrigadoRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/clone': typeof CloneRoute
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
+  '/muse': typeof MuseRoute
   '/obrigado': typeof ObrigadoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/pro': typeof ProRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/clone': typeof CloneRoute
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
+  '/muse': typeof MuseRoute
   '/obrigado': typeof ObrigadoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/pro': typeof ProRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/clone': typeof CloneRoute
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
+  '/muse': typeof MuseRoute
   '/obrigado': typeof ObrigadoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/pro': typeof ProRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/clone'
     | '/estetica'
     | '/links'
+    | '/muse'
     | '/obrigado'
     | '/privacidade'
     | '/pro'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/clone'
     | '/estetica'
     | '/links'
+    | '/muse'
     | '/obrigado'
     | '/privacidade'
     | '/pro'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/clone'
     | '/estetica'
     | '/links'
+    | '/muse'
     | '/obrigado'
     | '/privacidade'
     | '/pro'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   CloneRoute: typeof CloneRoute
   EsteticaRoute: typeof EsteticaRoute
   LinksRoute: typeof LinksRoute
+  MuseRoute: typeof MuseRoute
   ObrigadoRoute: typeof ObrigadoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ProRoute: typeof ProRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/links'
       fullPath: '/links'
       preLoaderRoute: typeof LinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/muse': {
+      id: '/muse'
+      path: '/muse'
+      fullPath: '/muse'
+      preLoaderRoute: typeof MuseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/obrigado': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   CloneRoute: CloneRoute,
   EsteticaRoute: EsteticaRoute,
   LinksRoute: LinksRoute,
+  MuseRoute: MuseRoute,
   ObrigadoRoute: ObrigadoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ProRoute: ProRoute,
