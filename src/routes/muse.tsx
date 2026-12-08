@@ -339,10 +339,10 @@ function Muse() {
           <img className="mu-oferta-capa" src="/img/muse/capa-v2.webp" width={960} height={960} loading="lazy" alt={`Capa do ${NOME}: o Mariano com o mascote do Muse e o Instagram no celular`} />
           <h2 id="mu-oferta" className="mu-h2">{NOME}</h2>
           <ul className="mu-oferta-itens">
-            <li><BookOpen aria-hidden="true" />Guia passo a passo em PDF, com prints de verdade</li>
+            <li><PlayCircle aria-hidden="true" />Aulas em vídeo na área de membros</li>
+            <li><BookOpen aria-hidden="true" />Guia passo a passo em PDF</li>
             <li><MessageSquareText aria-hidden="true" />25 frases prontas para copiar</li>
             <li><ListChecks aria-hidden="true" />Checklist de 15 minutos</li>
-            <li><PlayCircle aria-hidden="true" />Aulas em vídeo na área de membros</li>
           </ul>
           <p className="mu-preco"><small>R$</small>{preco(price)}</p>
           <p className="mu-preco-nota"><b>Pagamento único</b> · acesso na hora no seu <span className="mu-nq">e-mail</span></p>
