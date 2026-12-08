@@ -336,7 +336,7 @@ function Muse() {
 
         {/* ---------- 9. oferta ---------- */}
         <section className="mu-oferta mu-surge" id="oferta" ref={oferta} aria-labelledby="mu-oferta">
-          <img className="mu-oferta-capa" src="/img/muse/capa-v2.webp" width={960} height={960} loading="lazy" alt={`Capa do ${NOME}: o Mariano com o mascote do Muse e o Instagram no celular`} />
+          <img className="mu-oferta-capa" src="/img/muse/oferta-aparelhos.webp" width={1600} height={900} loading="lazy" alt={`O ${NOME} no notebook, nos tablets e no celular: o guia aberto e um story feito pelo Muse`} />
           <h2 id="mu-oferta" className="mu-h2">{NOME}</h2>
           <ul className="mu-oferta-itens">
             <li><PlayCircle aria-hidden="true" />Aulas em vídeo na área de membros</li>
