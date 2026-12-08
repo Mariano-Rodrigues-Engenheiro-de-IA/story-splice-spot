@@ -7,14 +7,14 @@ import { cliqueComprar, eventoProprio, linkCheckout } from '@/lib/pixel';
 import museCss from '../muse.css?url';
 
 /* /muse: página de vendas do "Conteúdo Automático com Muse" (7/12/2026), o guia do Muse, o agente de IA da Meta.
-   Celular primeiro: selo → título (promessa) → vídeo de vendas (feito pelo próprio Muse) → botão.
+   Celular primeiro: selo → título (promessa) → vídeo de vendas (gravado por mim, com a Ana feita no Muse) → botão.
    Toda arte é de verdade, da conta dele (@marianorodrigues.ia): o story com o selo "Feito no Muse" do Instagram, o carrossel
    postado, a conversa da tarefa programada da 01:10 e a tela de permissões. Nada de depoimento, contador ou "de/por".
    A Meta não diz em texto oficial que o Muse posta no Instagram: a página só afirma o que foi visto na conta dele.
    Guia independente, sem vínculo com a Meta. Animações só em CSS (o JS só liga a classe quando o bloco aparece). */
 const IMG = 'https://modoeditor.zayloia.com/img/muse/compartilhar.jpg';
-const VSL = '/videos/muse/vsl.mp4';
-const VSL_CAPA = '/videos/muse/vsl.webp';
+const VSL = '/videos/muse/vsl-mariano.mp4';
+const VSL_CAPA = '/videos/muse/vsl-mariano.webp';
 const NOME = 'Conteúdo Automático com Muse';
 
 export const Route = createFileRoute('/muse')({
@@ -204,10 +204,10 @@ function Muse() {
 
             <article className="mu-card mu-surge">
               <div className="mu-card-arte mu-arte-video">
-                <video src="/videos/muse/bonequinho.mp4" poster="/videos/muse/bonequinho.webp" muted loop playsInline autoPlay preload="none" aria-label="Vídeo vertical feito pelo Muse" />
+                <video src="/videos/muse/ana-muse.mp4" poster="/videos/muse/ana-muse.webp" muted loop playsInline autoPlay preload="none" aria-label="A Ana, vídeo vertical feito no Muse" />
               </div>
               <h3>Vídeo</h3>
-              <p>Vídeo vertical para os Reels, com personagem falando. O vídeo lá de cima foi <b>feito inteiro por ele</b>.</p>
+              <p>Vídeo vertical para os Reels, com personagem falando. A Ana, que aparece no vídeo lá de cima, foi <b>feita inteira no Muse</b>.</p>
             </article>
 
             <article className="mu-card mu-surge">
