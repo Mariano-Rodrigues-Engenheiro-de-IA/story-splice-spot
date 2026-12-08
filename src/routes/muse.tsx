@@ -83,7 +83,7 @@ function useAparecer() {
   }, []);
 }
 
-/** Moldura de iPhone na proporção real (tela 9:19,5, borda fina). */
+/** Moldura de celular: altura = 2 x a largura, borda fina. */
 function Celular({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`mu-cel ${className}`}>
