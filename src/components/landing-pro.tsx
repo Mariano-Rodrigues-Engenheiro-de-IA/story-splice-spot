@@ -377,6 +377,25 @@ export function Creator({ name, photo }: { name: string; photo: string }) {
 }
 
 /** Fades in every `.reveal` element the first time it scrolls into view. */
+/** Se o observador perder algum bloco (bloco que entrou depois, página atualizada no meio da edição, salto de rolagem),
+ *  a cada rolagem quem já está na tela aparece mesmo assim. Fica preso à janela, uma vez só, para sobreviver às
+ *  atualizações da página durante a edição (foi aí que a /dentista ficou com seções em branco, 9/12). */
+function conferirReveal() {
+  if (!document.documentElement.classList.contains('js-reveal')) return;
+  const limite = window.innerHeight * 1.12;
+  document.querySelectorAll<HTMLElement>('.reveal:not(.in)').forEach(n => { if (n.getBoundingClientRect().top < limite) n.classList.add('in'); });
+}
+function instalarGuardaReveal() {
+  const w = window as Window & { __guardaReveal?: boolean };
+  if (w.__guardaReveal) return;
+  w.__guardaReveal = true;
+  let quadro = 0;
+  const agendar = () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; conferirReveal(); }); };
+  window.addEventListener('scroll', agendar, { passive: true });
+  window.addEventListener('resize', agendar);
+  window.setInterval(conferirReveal, 1500);
+}
+
 export function useReveal() {
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
@@ -384,6 +403,9 @@ export function useReveal() {
     document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px 12% 0px' });
     nodes.forEach(n => io.observe(n));
-    return () => io.disconnect();
+    // rede de segurança (9/12, /dentista ficou com seções em branco): ver `guardaReveal` abaixo
+    instalarGuardaReveal();
+    const inicio = window.setTimeout(conferirReveal, 1200);
+    return () => { io.disconnect(); window.clearTimeout(inicio); };
   }, []);
 }

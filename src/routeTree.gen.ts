@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CloneRouteImport } from './routes/clone'
+import { Route as DentistaRouteImport } from './routes/dentista'
 import { Route as EsteticaRouteImport } from './routes/estetica'
 import { Route as LinksRouteImport } from './routes/links'
 import { Route as MuseRouteImport } from './routes/muse'
@@ -30,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const CloneRoute = CloneRouteImport.update({
   id: '/clone',
   path: '/clone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentistaRoute = DentistaRouteImport.update({
+  id: '/dentista',
+  path: '/dentista',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsteticaRoute = EsteticaRouteImport.update({
@@ -86,6 +92,7 @@ const CatalogoIndexRoute = CatalogoIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/clone': typeof CloneRoute
+  '/dentista': typeof DentistaRoute
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
   '/muse': typeof MuseRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/clone': typeof CloneRoute
+  '/dentista': typeof DentistaRoute
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
   '/muse': typeof MuseRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/clone': typeof CloneRoute
+  '/dentista': typeof DentistaRoute
   '/estetica': typeof EsteticaRoute
   '/links': typeof LinksRoute
   '/muse': typeof MuseRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/clone'
+    | '/dentista'
     | '/estetica'
     | '/links'
     | '/muse'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/clone'
+    | '/dentista'
     | '/estetica'
     | '/links'
     | '/muse'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/clone'
+    | '/dentista'
     | '/estetica'
     | '/links'
     | '/muse'
@@ -174,6 +186,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CloneRoute: typeof CloneRoute
+  DentistaRoute: typeof DentistaRoute
   EsteticaRoute: typeof EsteticaRoute
   LinksRoute: typeof LinksRoute
   MuseRoute: typeof MuseRoute
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/clone'
       fullPath: '/clone'
       preLoaderRoute: typeof CloneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dentista': {
+      id: '/dentista'
+      path: '/dentista'
+      fullPath: '/dentista'
+      preLoaderRoute: typeof DentistaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/estetica': {
@@ -278,6 +298,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CloneRoute: CloneRoute,
+  DentistaRoute: DentistaRoute,
   EsteticaRoute: EsteticaRoute,
   LinksRoute: LinksRoute,
   MuseRoute: MuseRoute,

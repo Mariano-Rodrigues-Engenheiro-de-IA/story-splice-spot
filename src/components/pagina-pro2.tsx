@@ -1,6 +1,6 @@
 /* A página branca dos profissionais (9/11/2026), separada da rota em 14/11 para cada nicho testado ter a sua
    página (/estetica, depois /dentista…) com o mesmo checkout de R$ 97, o mesmo pixel e o mesmo vídeo de vendas. */
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { ArrowRight, Loader2, Play, MessageCircle, Clapperboard, MonitorPlay, MousePointerClick, Clock, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -16,7 +16,9 @@ import { cliqueComprar, evento, eventoProprio, linkCheckout } from '@/lib/pixel'
 
 const brlCents = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 
-const purchaseHref = siteConfig.pro.checkoutUrl || '#oferta';
+/** Checkout e parcela da página. A /pro2 e a /estetica vendem pela Kiwify (siteConfig.pro); a /dentista (9/12) usa o
+ *  mesmo checkout da Wiven da página geral, passado pela ficha do nicho (`checkout`). */
+const Venda = createContext<{ url: string; parcela: number }>({ url: siteConfig.pro.checkoutUrl, parcela: siteConfig.pro.installmentValue });
 
 
 function Brand() {
@@ -33,6 +35,8 @@ function localDoBotao(el: HTMLElement) {
 /** Botão de compra. Acima da oferta ele desce até a oferta (a pessoa vê o pacote e a garantia antes de pagar);
  *  só o da oferta e o do fim da página abrem o checkout. */
 function PurchaseButton({ label = 'Quero o Modo Editor', className, destino = 'oferta' }: { label?: string; className?: string; destino?: 'oferta' | 'checkout' }) {
+  const venda = useContext(Venda);
+  const purchaseHref = venda.url || '#oferta';
   // o toque precisa de resposta: o botão afunda e mostra que o pagamento está abrindo
   const [abrindo, setAbrindo] = useState(false);
   useEffect(() => {
@@ -40,7 +44,7 @@ function PurchaseButton({ label = 'Quero o Modo Editor', className, destino = 'o
     window.addEventListener('pageshow', volta);
     return () => window.removeEventListener('pageshow', volta);
   }, []);
-  if (destino === 'oferta' || !siteConfig.pro.checkoutUrl)
+  if (destino === 'oferta' || !venda.url)
     return <Button asChild variant="purchase" className={`botao-compra ${className ?? ''}`}><a href="#oferta" onClick={e => eventoProprio('IrParaOferta', { local: localDoBotao(e.currentTarget) }, false)}>{label} <ArrowRight /></a></Button>;
   return <Button asChild variant="purchase" className={`botao-compra ${abrindo ? 'is-abrindo' : ''} ${className ?? ''}`}><a href={purchaseHref} onClick={e => { e.currentTarget.href = linkCheckout(e.currentTarget.href); cliqueComprar(localDoBotao(e.currentTarget)); setAbrindo(true); window.setTimeout(() => setAbrindo(false), 8000); }} aria-busy={abrindo}>{abrindo ? <><Loader2 className="botao-girando" /> Abrindo o pagamento…</> : <>{label} <ArrowRight /></>}</a></Button>;
 }
@@ -73,12 +77,13 @@ const offerItems = [
   ['Acesso na hora', 'Liberado assim que o pagamento é aprovado. Você precisa de computador e do plano da sua IA.'],
 ];
 
-function Offer() {
+function Offer({ itens = offerItems, faixas }: { itens?: string[][] | undefined; faixas?: string[] | undefined }) {
+  const venda = useContext(Venda);
   return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>Pagamento único. Vídeos sem limite. 7 dias de garantia.</p></div>
-    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>Modo Editor</h3><p>O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje</p><ul className="offer-list">{offerItems.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
-      <div className="offer-price"><p className="preco-rotulo">{siteConfig.priceAfterLaunch ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup><Odometro valor={siteConfig.pro.price} de={siteConfig.priceAfterLaunch || siteConfig.pro.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{siteConfig.pro.installmentValue > 0 ? <>ou <strong>12x de {brlCents(siteConfig.pro.installmentValue)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton label="Quero o Modo Editor" className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
+    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>Modo Editor</h3><p>O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
+      <div className="offer-price"><p className="preco-rotulo">{siteConfig.priceAfterLaunch ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup><Odometro valor={siteConfig.pro.price} de={siteConfig.priceAfterLaunch || siteConfig.pro.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton label="Quero o Modo Editor" className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
       <div className="guarantee"><SpinningSeal /><div><strong>Garantia de 7 dias</strong><p>Testou e não era pra você? Peça o reembolso dentro de 7 dias e receba tudo de volta.</p></div></div></div>
-    <Faixas sempre />
+    <Faixas sempre palavras={faixas} />
     {siteConfig.servico.ativo && siteConfig.whatsapp && <aside className="delegar reveal"><div><strong>Prefere delegar?</strong><p>A nossa equipe edita pra você. Manda a gravação e recebe pronto.</p></div><a className="delegar-link" href={linkServico()} target="_blank" rel="noopener noreferrer" onClick={() => { evento('Contact', { content_name: 'Edição por vídeo' }); eventoProprio('Servico_WhatsApp'); }}><MessageCircle size={15} /> Quero delegar</a></aside>}</section>;
 }
 
@@ -191,7 +196,7 @@ function useSempreNoTopo() {
 
 /** A página branca. Na /pro2 o nicho vem do ?p=; cada nicho testado ganha a própria rota (/estetica…) com a ficha dele
  *  em lib/nichos.ts: título, "o conteúdo mudou", estilos, quanto custa hoje, regras e dúvidas do nicho. */
-export function PaginaPro2({ nicho }: { nicho: Nicho }) {
+export function PaginaPro2({ nicho, extra }: { nicho: Nicho; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode }) {
   useReveal();
   usePausaForaDaTela();
   useSempreNoTopo();
@@ -211,34 +216,36 @@ export function PaginaPro2({ nicho }: { nicho: Nicho }) {
     window.addEventListener('scroll', scroll, { passive: true }); scroll();
     return () => window.removeEventListener('scroll', scroll);
   }, []);
-  return <div className="page pro pro2">
+  const venda = nicho.checkout ?? { url: siteConfig.pro.checkoutUrl, parcela: siteConfig.pro.installmentValue };
+  return <Venda.Provider value={venda}><div className={`page pro pro2 ${nicho.slug ? `nicho-${nicho.slug}` : ''}`}>
     <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
     <div className="hero-wrap">
-      <header className="site-header container"><Brand /><nav className="nav" aria-label="Seções da página"><a href="#exemplos">Exemplos</a><a href="#como-funciona">Como funciona</a><a href="#oferta">Comprar</a></nav></header>
+      <header className="site-header container"><Brand />{!nicho.semMenu && <nav className="nav" aria-label="Seções da página"><a href="#exemplos">Exemplos</a><a href="#como-funciona">Como funciona</a><a href="#oferta">Comprar</a></nav>}</header>
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="badge"><span className="record-dot" />{nicho.mudou ? nicho.selo : <>Funciona no ChatGPT <LogoChatGPT /> e no Claude <LogoClaude /></>}</div>
+          <div className="badge"><span className="record-dot" />{nicho.mudou && !nicho.seloIA ? nicho.selo : <>Funciona no ChatGPT <LogoChatGPT /> e no Claude <LogoClaude /></>}</div>
           <h1 id="hero-title" className="hero-titulo"><span>{nicho.titulo[0]}</span>{verbos?.length ? <span className="hero-linha2">enquanto você <em className="hero-verbo"><span key={verbo}>{verbos[verbo]}</span></em></span> : <em>{nicho.titulo[1]}</em>}</h1>
           <div className="hero-video"><VslPlayer src={siteConfig.videos.vsl} poster={siteConfig.videos.vslPoster || undefined} /></div>
           <div className="hero-cta"><PurchaseButton /></div>
           <p className="purchase-note">Pagamento único · 7 dias de garantia</p>
           <p className="hero-copy">{nicho.frase}</p>
         </section>
-        <Faixas />
+        <Faixas palavras={nicho.faixas} />
         {nicho.mudou && <Mudou {...nicho.mudou} />}
         {nicho.estilos
           ? <Saidas titulo={<>{nicho.estilos.titulo[0]} <em>{nicho.estilos.titulo[1]}</em></>} itens={nicho.estilos.itens} />
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
-        <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} />
+        {extra}
+        <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} />
         <ComoFunciona />
-        <Segure />
+        {!nicho.semSegure && <Segure />}
         <div className="container"><CtaMeio /></div>
         {nicho.regraTitulo && nicho.regra && <RegraConselho titulo={nicho.regraTitulo} texto={nicho.regra} />}
         <QualIA2 />
         <Creator name={siteConfig.creator.name} photo={siteConfig.creator.photo} />
-        <WhatYouGet suporte />
+        <WhatYouGet suporte niveis={!!nicho.recebe?.niveis} catalogo={nicho.recebe?.catalogo} />
         {nicho.custo && <CustoHoje {...nicho.custo} preco={siteConfig.pro.price} />}
-        <Offer />
+        <Offer itens={nicho.ofertaItens} faixas={nicho.faixas} />
         <section className="section container faq" id="duvidas"><div className="faq-intro reveal"><h2>Dúvidas <em>frequentes.</em></h2></div><Accordion type="single" collapsible className="faq-list">{duvidas.map(([question, answer], i) => <AccordionItem key={question} value={`question-${i}`}><AccordionTrigger>{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></section>
         <section className="lamp"><div className="lamp-light" aria-hidden="true"><span className="lamp-cone left" /><span className="lamp-cone right" /><span className="lamp-glow" /><span className="lamp-line" /></div><div className="lamp-content"><h2 className="p2-fim-titulo"><span>{nicho.fim?.[0] ?? 'Seu próximo vídeo pode sair hoje.'}</span><em>{nicho.fim?.[1] ?? 'A decisão é sua.'}</em></h2><PurchaseButton destino="checkout" /><p className="purchase-note">Pagamento único · 7 dias de garantia</p></div></section>
       </main>
@@ -246,5 +253,5 @@ export function PaginaPro2({ nicho }: { nicho: Nicho }) {
     <footer className="footer"><div className="container"><Brand /><p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p><nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a href={siteConfig.legal.supportUrl}>Suporte</a></nav><p className="copyright">© 2026 Modo Editor</p></div></footer>
     <StickyBar />
     <WhatsAppButton />
-  </div>;
+  </div></Venda.Provider>;
 }

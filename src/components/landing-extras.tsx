@@ -284,18 +284,20 @@ export function RequestLibrary() {
 /* ───────────── O que você recebe ───────────── */
 
 /** `suporte`: 4º cartão "Suporte no WhatsApp" (a oferta da /pro2 inclui). */
-export function WhatYouGet({ suporte = false }: { suporte?: boolean } = {}) {
+/** `niveis` (9/12, /dentista): a área de membros de hoje, em níveis, com as capas novas e sem o print antigo da área.
+ *  `catalogo`: as 5 capas do cartão do Catálogo de Estilos (caminho da imagem .webp) e o texto do cartão. */
+export function WhatYouGet({ suporte = false, niveis = false, catalogo }: { suporte?: boolean; niveis?: boolean; catalogo?: { capas: string[]; texto: React.ReactNode } | undefined } = {}) {
   return (
     <section className="section container recebe2" id="recebe">
       <div className="section-heading reveal">
         <h2>O que você <em>vai receber?</em></h2>
         <p>Acesso na hora: o login chega no seu e-mail assim que o pagamento é aprovado.</p>
       </div>
-      {/* a área de membros de verdade, numa janela de navegador */}
-      <figure className="recebe-janela reveal">
+      {/* a área de membros de verdade, numa janela de navegador (o print é da área antiga, em módulos: fora na versão em níveis) */}
+      {!niveis && <figure className="recebe-janela reveal">
         <div className="recebe-janela-topo" aria-hidden="true"><i /><i /><i /><span><KeyRound size={12} /> Sua área de membros</span></div>
         <img src="/img/recebe/area-membros.webp" alt="Área de membros do Modo Editor, com os módulos Comece aqui, Prepare sua máquina e Seu primeiro vídeo" width={1284} height={978} loading="lazy" decoding="async" />
-      </figure>
+      </figure>}
       <div className={`recebe-itens ${suporte ? 'recebe-quatro' : ''}`}>
         <article className="recebe-item reveal recebe-principal">
           <div className="recebe-arte recebe-arte-editor" aria-hidden="true">
@@ -308,17 +310,17 @@ export function WhatYouGet({ suporte = false }: { suporte?: boolean } = {}) {
         </article>
         <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">
-            {['documentario', 'motion-3d-c14', 'ilustracao-3d-c09', 'google-flow', 'troca-de-fundo-c10'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
+            {(catalogo?.capas ?? ['documentario', 'motion-3d-c14', 'ilustracao-3d-c09', 'google-flow', 'troca-de-fundo-c10'].map(id => `/videos/catalogo/${id}.webp`)).map(src => <img key={src} src={src} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
           </div>
-          <div className="recebe-texto"><h3>Catálogo de Estilos</h3><p>Mais de 10 estilos de edição, cada um com vídeo de exemplo: ilustração 3D, motion, documentário, troca de fundo, aula e mais. Você escolhe o estilo, toca em <b>Usar</b> e o pedido já sai pronto: é só colar na sua IA e ela edita o seu vídeo naquele estilo.</p></div>
+          <div className="recebe-texto"><h3>Catálogo de Estilos</h3>{catalogo ? <p>{catalogo.texto}</p> : <p>Mais de 10 estilos de edição, cada um com vídeo de exemplo: ilustração 3D, motion, documentário, troca de fundo, aula e mais. Você escolhe o estilo, toca em <b>Usar</b> e o pedido já sai pronto: é só colar na sua IA e ela edita o seu vídeo naquele estilo.</p>}</div>
         </article>
         <article className="recebe-item reveal">
-          <div className="recebe-arte recebe-arte-modulos" aria-hidden="true">
-            <img src="/img/recebe/modulo-01.webp" alt="" width={400} height={600} loading="lazy" decoding="async" />
-            <img src="/img/recebe/modulo-02.webp" alt="" width={400} height={600} loading="lazy" decoding="async" />
-            <img src="/img/recebe/modulo-03.webp" alt="" width={400} height={600} loading="lazy" decoding="async" />
+          <div className={`recebe-arte recebe-arte-modulos ${niveis ? 'recebe-arte-niveis' : ''}`} aria-hidden="true">
+            {(niveis ? ['nivel-i', 'nivel-n1', 'nivel-n2'] : ['modulo-01', 'modulo-02', 'modulo-03']).map(n => <img key={n} src={`/img/recebe/${n}.webp`} alt="" width={400} height={600} loading="lazy" decoding="async" />)}
           </div>
-          <div className="recebe-texto"><h3>Videoaulas passo a passo</h3><p>Três módulos curtos: <b>Comece aqui</b>, <b>Prepare sua máquina</b> e <b>Seu primeiro vídeo</b>. Tela por tela, do zero até o vídeo pronto.</p></div>
+          <div className="recebe-texto"><h3>Videoaulas passo a passo</h3>{niveis
+            ? <p>Em níveis: <b>Boas-vindas e custos</b>, <b>Nível 1 · Preparando o computador</b> e <b>Nível 2 · Edição</b>. Tela por tela, do zero até o vídeo pronto.</p>
+            : <p>Três módulos curtos: <b>Comece aqui</b>, <b>Prepare sua máquina</b> e <b>Seu primeiro vídeo</b>. Tela por tela, do zero até o vídeo pronto.</p>}</div>
         </article>
         {suporte && (
           <article className="recebe-item reveal">

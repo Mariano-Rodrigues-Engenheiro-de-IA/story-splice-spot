@@ -42,6 +42,23 @@ export type Nicho = {
   regraTitulo?: [string, string];
   /** título do fim da página */
   fim?: [string, string];
+  /* ── 9/12 (/dentista): página de nicho que vende pelo checkout da página geral ── */
+  /** no alto, "Funciona no ChatGPT e no Claude" com as logos mesmo com `mudou` (a regra dele: sempre as duas IAs) */
+  seloIA?: boolean;
+  /** checkout e parcela de 12x desta página (vazio = Kiwify da /pro) */
+  checkout?: { url: string; parcela: number };
+  /** palavras das fitas cruzadas (vazio = as da Black) */
+  faixas?: string[];
+  /** esconde o "segure para ver como foi gravado" (o par bruto/editado é de fisioterapia) */
+  semSegure?: boolean;
+  /** sem o menu de cima (Exemplos · Como funciona · Comprar) */
+  semMenu?: boolean;
+  /** depoimentos só com o nome da pessoa, sem a profissão */
+  depoimentosNeutros?: boolean;
+  /** "O que você vai receber" com a área em níveis e as capas do catálogo deste nicho */
+  recebe?: { niveis: boolean; catalogo?: { capas: string[]; texto: string } };
+  /** itens da oferta [título, texto] (vazio = os da /pro2) */
+  ofertaItens?: string[][];
 };
 
 export const nichoPadrao: Nicho = {

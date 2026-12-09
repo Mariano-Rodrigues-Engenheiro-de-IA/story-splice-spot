@@ -43,7 +43,7 @@ export function VideoVivo({ src, ativo, perto, className = '', label, onRef }: {
 }
 
 /** Moldura de iPhone na proporção real (tela 9 : 19,5), com a ilha e a barra de status. */
-function Celular({ children, className = '', escura = true, ...resto }: React.HTMLAttributes<HTMLDivElement> & { escura?: boolean }) {
+export function Celular({ children, className = '', escura = true, ...resto }: React.HTMLAttributes<HTMLDivElement> & { escura?: boolean }) {
   return (
     <div className={`p2-cel ${className}`} {...resto}>
       <div className={`p2-cel-tela ${escura ? 'escura' : 'clara'}`}>
@@ -567,7 +567,8 @@ export function Esteira<T>({ itens, velocidade = 34, reverso = false, rotulo, re
 /** Duas faixas cruzadas na diagonal que andam junto com a rolagem: rolou, elas andam (cada uma para um lado); parou, elas param.
  *  Ficam logo abaixo da primeira dobra, como divisória da oferta (11/11: Black Friday). */
 /** `sempre`: as faixas rolam sozinhas o tempo todo (na oferta), em vez de andar só com a rolagem da página. */
-export function Faixas({ palavras = ['Modo Black', 'Black', 'Black Friday'], sempre = false }: { palavras?: string[]; sempre?: boolean } = {}) {
+export function Faixas({ palavras: lista, sempre = false }: { palavras?: string[] | undefined; sempre?: boolean } = {}) {
+  const palavras = lista ?? ['Modo Black', 'Black', 'Black Friday'];
   const texto = Array.from({ length: 6 }, () => palavras).flat();
   const azul = useRef<HTMLDivElement>(null);
   const branca = useRef<HTMLDivElement>(null);
@@ -635,7 +636,11 @@ function VideoAberto({ src, nome, fechar }: { src: string; nome: string; fechar:
   );
 }
 
-export function ProvaSocial({ prints }: { prints: { src: string; quem: string }[] }) {
+/** `neutro` (/dentista, 9/12): só o nome da pessoa, sem a profissão (os alunos não são dentistas: nem mentira, nem verdade). */
+const nomeNeutro = (nome: string) => nome.replace(/^Professora? /, '');
+const quemNeutro = (quem: string) => /^Profissional/.test(quem) ? 'Aluno do Modo Editor' : quem.split(' · ')[0]!;
+export function ProvaSocial({ prints: lista, neutro = false }: { prints: { src: string; quem: string }[]; neutro?: boolean }) {
+  const prints = neutro ? lista.map(p => ({ ...p, quem: quemNeutro(p.quem) })) : lista;
   const [aberto, setAberto] = useState<Depo | null>(null);
   const [print, setPrint] = useState<string | null>(null);
   const fechar = () => { setAberto(null); setPrint(null); };
@@ -650,8 +655,8 @@ export function ProvaSocial({ prints }: { prints: { src: string; quem: string }[
             {d.selo && <span className="p2-depo-selo">{d.selo}</span>}
             <span className="p2-depo-play"><Play /> Ouvir</span>
           </button>
-          <strong>{d.nome}</strong>
-          <small>{d.papel ? `${d.papel} · ${d.real}` : d.real.charAt(0).toUpperCase() + d.real.slice(1)}</small>
+          <strong>{neutro ? nomeNeutro(d.nome) : d.nome}</strong>
+          <small>{d.papel && !neutro ? `${d.papel} · ${d.real}` : d.real.charAt(0).toUpperCase() + d.real.slice(1)}</small>
           {d.frase && <p>“{d.frase}”</p>}
         </li>
       )} />

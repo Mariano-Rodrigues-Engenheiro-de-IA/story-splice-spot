@@ -3104,3 +3104,19 @@ html:has(.geral) { scroll-padding-top: 0; }
 .legal a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 .legal-pagina .footer .container { width: min(720px, calc(100% - 48px)); }
 .legal-pagina .footer p { margin-top: 0; }
+/* /dentista (9/12/2026): "E o vídeo do seu anúncio?" — o vídeo 9:16 inteiro no celular (sem cortar a boca), texto e marcas embaixo */
+.pro2 .dent-anuncio-cel video { object-fit: contain; background: #000; }
+.pro2 .dent-anuncio-texto { max-width: 34ch; margin: 22px auto 0; text-align: center; font-size: 15px; line-height: 1.55; color: var(--muted-foreground, #4b5563); }
+.pro2 .dent-anuncio-texto strong { color: var(--foreground, #111827); }
+.pro2 .dent-anuncio-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px auto 0; padding: 0; list-style: none; max-width: 360px; }
+.pro2 .dent-anuncio-chips li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--foreground, #111827); }
+.pro2 .dent-anuncio-chips svg { color: #16a34a; }
+/* /dentista (9/12): título em 2 linhas, as duas na mesma fonte (sem o itálico serifado); a 2ª em verde */
+.pro2.nicho-dentista .hero h1.hero-titulo > span { white-space: nowrap; max-width: none; font-size: clamp(22px, 6.6vw, 50px); }
+.pro2.nicho-dentista .hero h1.hero-titulo > em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: -0.02em; font-size: clamp(21px, 6.1vw, 48px); color: var(--p2-verde, #0f8f6a); }
+/* /dentista (9/12): capas dos níveis lado a lado, sem uma cobrir o texto da outra (encavaladas, o "Nível 2" saía cortado) */
+:is(.pro2, .geral) .recebe-arte-niveis { gap: 8px; padding: 0 10px; }
+:is(.pro2, .geral) .recebe-arte-niveis img { width: calc((100% - 36px) / 3); max-height: 92%; object-fit: contain; }
+:is(.pro2, .geral) .recebe-arte-niveis img:nth-child(1),
+:is(.pro2, .geral) .recebe-arte-niveis img:nth-child(2),
+:is(.pro2, .geral) .recebe-arte-niveis img:nth-child(3) { transform: none; }
