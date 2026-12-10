@@ -226,8 +226,8 @@ export function PaginaPro2({ nicho, extra }: { nicho: Nicho; /** seção só des
           <div className="badge"><span className="record-dot" />{nicho.mudou && !nicho.seloIA ? nicho.selo : <>Funciona no ChatGPT <LogoChatGPT /> e no Claude <LogoClaude /></>}</div>
           <h1 id="hero-title" className="hero-titulo"><span>{nicho.titulo[0]}</span>{verbos?.length ? <span className="hero-linha2">enquanto você <em className="hero-verbo"><span key={verbo}>{verbos[verbo]}</span></em></span> : <em>{nicho.titulo[1]}</em>}</h1>
           <div className="hero-video">{nicho.vsl ? <VslPlayer src={nicho.vsl.src} poster={nicho.vsl.poster} chave={`vsl-posicao:${nicho.vsl.src}`} /> : <VslPlayer src={siteConfig.videos.vsl} poster={siteConfig.videos.vslPoster || undefined} />}</div>
-          <div className="hero-cta"><PurchaseButton /></div>
-          <p className="purchase-note">Pagamento único · 7 dias de garantia</p>
+          {!nicho.semCtaTopo && <><div className="hero-cta"><PurchaseButton /></div>
+          <p className="purchase-note">Pagamento único · 7 dias de garantia</p></>}
           <p className="hero-copy">{nicho.frase}</p>
         </section>
         <Faixas palavras={nicho.faixas} />
@@ -237,7 +237,7 @@ export function PaginaPro2({ nicho, extra }: { nicho: Nicho; /** seção só des
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
         {extra}
         <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} />
-        <ComoFunciona />
+        <ComoFunciona feed={nicho.feed} />
         {!nicho.semSegure && <Segure />}
         <div className="container"><CtaMeio /></div>
         {nicho.regraTitulo && nicho.regra && <RegraConselho titulo={nicho.regraTitulo} texto={nicho.regra} />}

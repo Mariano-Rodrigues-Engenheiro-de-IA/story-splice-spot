@@ -150,17 +150,18 @@ const FEED = [
   { src: '/videos/pro2/arquiteto-obra.mp4', profissao: 'Arquiteto', emoji: '📐' },
 ];
 const TEMPO_FEED = 1100;
-function FeedCelular({ ativo, perto }: { ativo: boolean; perto: boolean }) {
+export type ItemFeed = { src: string; profissao: string; emoji: string };
+function FeedCelular({ ativo, perto, feed = FEED }: { ativo: boolean; perto: boolean; feed?: ItemFeed[] }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     setI(0);
     if (!ativo) return;
-    const id = window.setInterval(() => setI(n => Math.min(n + 1, FEED.length - 1)), TEMPO_FEED);
+    const id = window.setInterval(() => setI(n => Math.min(n + 1, feed.length - 1)), TEMPO_FEED);
     return () => window.clearInterval(id);
   }, [ativo]);
   return (
     <div className="p2-feed" style={{ transform: `translateY(${-i * 100}%)` }}>
-      {FEED.map((f, k) => (
+      {feed.map((f, k) => (
         <div className="p2-feed-item" key={f.src} style={{ top: `${k * 100}%` }}>
           <VideoVivo src={f.src} ativo={ativo && k === i} perto={perto && k <= i + 1} label={`Vídeo pronto de ${f.profissao}`} />
           <span className="p2-feed-tag"><span aria-hidden="true">{f.emoji}</span>{f.profissao}</span>
@@ -170,7 +171,9 @@ function FeedCelular({ ativo, perto }: { ativo: boolean; perto: boolean }) {
   );
 }
 
-export function ComoFunciona() {
+/** `feed`: os vídeos prontos que o celular mostra no passo 4 (vazio = um de cada profissão). */
+export function ComoFunciona({ feed }: { feed?: ItemFeed[] } = {}) {
+  const lista = feed?.length ? feed : FEED;
   const [caixa, naTela] = useNaTela<HTMLDivElement>('0px 0px 120px 0px');
   const [passo, setPasso] = useState(0);
   const cena = useRef<HTMLDivElement>(null);
@@ -214,7 +217,7 @@ export function ComoFunciona() {
       else id = window.setTimeout(() => { setLetras(0); setPasso(1); }, 350);
     } else if (passo === 1) id = letras < pedido.length ? window.setTimeout(() => { setLetras(n => Math.min(pedido.length, n + 2)); if (comSom() && letras % 8 === 0) somTecla(); }, 22) : window.setTimeout(() => { setCarga(0); setPasso(2); }, 250);
     else if (passo === 2) id = carga < 100 ? window.setTimeout(() => { const nova = Math.min(100, carga + 10); setCarga(nova); }, 80) : window.setTimeout(() => { setPasso(3); if (comSom()) somSininho(); }, 250);
-    else id = window.setTimeout(() => { voltas.current += 1; setInst(0); setLetras(0); setPasso(0); }, FEED.length * TEMPO_FEED + 300);
+    else id = window.setTimeout(() => { voltas.current += 1; setInst(0); setLetras(0); setPasso(0); }, lista.length * TEMPO_FEED + 300);
     return () => window.clearTimeout(id);
   }, [naTela, passo, inst, letras, carga]);
   const irPara = (i: number) => { setPasso(i); setInst(i === 0 ? 0 : 2); setLetras(i <= 1 ? 0 : pedido.length); setCarga(i === 3 ? 100 : 0); };
@@ -314,7 +317,7 @@ export function ComoFunciona() {
           <div className="p2-cena-cel">
             <span className="p2-pronto"><Check size={14} /> Pronto pra postar</span>
             <Celular className="p2-cel-mini">
-              <FeedCelular ativo={naTela && passo === 3} perto={naTela && passo >= 2} />
+              <FeedCelular ativo={naTela && passo === 3} perto={naTela && passo >= 2} feed={lista} />
             </Celular>
           </div>
         </div>

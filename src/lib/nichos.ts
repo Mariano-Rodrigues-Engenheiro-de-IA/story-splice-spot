@@ -47,6 +47,10 @@ export type Nicho = {
   seloIA?: boolean;
   /** vídeo de vendas próprio desta página e a capa (vazio = o da página geral) */
   vsl?: { src: string; poster: string };
+  /** sem o botão de compra e a linha "Pagamento único" logo abaixo do vídeo de vendas */
+  semCtaTopo?: boolean;
+  /** vídeos prontos do celular no "Como funciona" (vazio = um de cada profissão) */
+  feed?: { src: string; profissao: string; emoji: string }[];
   /** checkout e parcela de 12x desta página (vazio = Kiwify da /pro) */
   checkout?: { url: string; parcela: number };
   /** palavras das fitas cruzadas (vazio = as da Black) */

@@ -16,6 +16,14 @@ const nicho: Nicho = {
   selo: 'Para dentistas e clínicas odontológicas',
   seloIA: true,
   vsl: { src: `${V}/vsl-dentista.mp4`, poster: `${V}/vsl-dentista.webp` },
+  semCtaTopo: true,
+  feed: [
+    { src: `${V}/implantes.mp4`, profissao: 'Implante', emoji: '🦷' },
+    { src: `${V}/lente-por-lente.mp4`, profissao: 'Lentes', emoji: '🦷' },
+    { src: `${V}/analise-do-sorriso.mp4`, profissao: 'Antes e depois', emoji: '✨' },
+    { src: '/videos/cenas/dente.mp4', profissao: 'Explicação', emoji: '🦷' },
+    { src: `${V}/antes-depois-lentes.mp4`, profissao: 'Antes e depois', emoji: '✨' },
+  ],
   titulo: ['Eleve o nível do conteúdo', 'da sua clínica odontológica.'],
   frase: 'O Modo Editor coloca um editor de vídeo dentro do ChatGPT ou do Claude. Você grava no consultório e pede: ele corta, legenda e mostra na tela o que você explica, como a lente em 3D e o antes e depois, com trilha e efeitos.',
   publico: 'Dentistas',
@@ -31,6 +39,7 @@ const nicho: Nicho = {
   estilos: {
     titulo: ['Vídeos de odontologia', 'editados com IA.'],
     itens: [
+      { src: `${V}/implantes.mp4`, titulo: 'O sorriso novo com implantes', profissao: 'Implante', emoji: '🦷' },
       { src: `${V}/lente-por-lente.mp4`, titulo: 'Um sorriso, lente por lente', profissao: 'Lentes', emoji: '🦷' },
       { src: `${V}/analise-do-sorriso.mp4`, titulo: 'O sorriso analisado', profissao: 'Antes e depois', emoji: '✨' },
       { src: `${V}/escaner-do-sorriso.mp4`, titulo: 'O escâner do sorriso', profissao: 'Lentes', emoji: '🦷' },
