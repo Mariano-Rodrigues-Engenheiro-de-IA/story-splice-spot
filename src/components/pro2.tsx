@@ -172,7 +172,7 @@ function FeedCelular({ ativo, perto, feed = FEED }: { ativo: boolean; perto: boo
 }
 
 /** `feed`: os vídeos prontos que o celular mostra no passo 4 (vazio = um de cada profissão). */
-export function ComoFunciona({ feed }: { feed?: ItemFeed[] } = {}) {
+export function ComoFunciona({ feed }: { feed?: ItemFeed[] | undefined } = {}) {
   const lista = feed?.length ? feed : FEED;
   const [caixa, naTela] = useNaTela<HTMLDivElement>('0px 0px 120px 0px');
   const [passo, setPasso] = useState(0);
