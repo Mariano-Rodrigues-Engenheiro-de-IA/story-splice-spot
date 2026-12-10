@@ -45,6 +45,8 @@ export type Nicho = {
   /* ── 9/12 (/dentista): página de nicho que vende pelo checkout da página geral ── */
   /** no alto, "Funciona no ChatGPT e no Claude" com as logos mesmo com `mudou` (a regra dele: sempre as duas IAs) */
   seloIA?: boolean;
+  /** vídeo de vendas próprio desta página e a capa (vazio = o da página geral) */
+  vsl?: { src: string; poster: string };
   /** checkout e parcela de 12x desta página (vazio = Kiwify da /pro) */
   checkout?: { url: string; parcela: number };
   /** palavras das fitas cruzadas (vazio = as da Black) */

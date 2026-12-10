@@ -15,6 +15,7 @@ const nicho: Nicho = {
   slug: 'dentista',
   selo: 'Para dentistas e clínicas odontológicas',
   seloIA: true,
+  vsl: { src: `${V}/vsl-dentista.mp4`, poster: `${V}/vsl-dentista.webp` },
   titulo: ['Eleve o nível do conteúdo', 'da sua clínica odontológica.'],
   frase: 'O Modo Editor coloca um editor de vídeo dentro do ChatGPT ou do Claude. Você grava no consultório e pede: ele corta, legenda e mostra na tela o que você explica, como a lente em 3D e o antes e depois, com trilha e efeitos.',
   publico: 'Dentistas',
