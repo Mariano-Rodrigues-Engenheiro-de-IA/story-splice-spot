@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
-import { CheckCircle2 } from 'lucide-react';
 import { PaginaPro2 } from '@/components/pagina-pro2';
-import { Celular, VideoVivo } from '@/components/pro2';
-import { DorDentista, FotosViramVideos, MudaNaClinica, PrimeiroGuiado } from '@/components/dentista-secoes';
+import { AnuncieMais, DorDentista, FotosViramVideos, MudaNaClinica, PrimeiroGuiado } from '@/components/dentista-secoes';
 import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
 
@@ -79,33 +76,5 @@ export const Route = createFileRoute('/dentista')({
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
-  component: () => <PaginaPro2 nicho={nicho} antesGaleria={<DorDentista />} extra={<><FotosViramVideos /><Anuncio /></>} depoisComo={<><PrimeiroGuiado /><MudaNaClinica /></>} />,
+  component: () => <PaginaPro2 nicho={nicho} antesGaleria={<DorDentista />} extra={<><FotosViramVideos /><AnuncieMais /></>} depoisComo={<><PrimeiroGuiado /><MudaNaClinica /></>} />,
 });
-
-/** "E o vídeo do seu anúncio?": o vídeo inteiro dentro do celular, na proporção do Reels (nada cortado). */
-function Anuncio() {
-  const caixa = useRef<HTMLDivElement>(null);
-  const [naTela, setNaTela] = useState(false);
-  useEffect(() => {
-    const el = caixa.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return setNaTela(true);
-    const io = new IntersectionObserver(([e]) => setNaTela(!!e?.isIntersecting), { rootMargin: '150px 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <section className="section container dent-anuncio" id="anuncio">
-      <div className="section-heading reveal">
-        <h2>E o vídeo do <em>seu anúncio?</em></h2>
-        <p>Vídeo novo toda semana, sem depender de agência.</p>
-      </div>
-      <div className="reveal" ref={caixa}>
-        <Celular className="dent-anuncio-cel">
-          <VideoVivo src={`${V}/antes-depois-lentes.mp4`} ativo={naTela} perto={naTela} label="Vídeo de antes e depois de lentes, editado pela IA" />
-        </Celular>
-        <p className="dent-anuncio-texto"><strong>Todo anúncio cansa.</strong> O mesmo vídeo rodando por semanas para de trazer contato. Com o Modo Editor você grava uma vez e pede versões com começos diferentes. Quando uma cansar, a próxima já está pronta.</p>
-        <ul className="dent-anuncio-chips">{['Começos diferentes', 'Legenda e título', 'Antes e depois', 'Pronto pra subir'].map(t => <li key={t}><CheckCircle2 size={14} />{t}</li>)}</ul>
-      </div>
-    </section>
-  );
-}

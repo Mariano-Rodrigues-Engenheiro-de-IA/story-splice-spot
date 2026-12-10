@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Check, CheckCheck, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, CheckCheck, ShieldCheck, Sparkles } from 'lucide-react';
 import { Celular, VideoVivo } from '@/components/pro2';
 import { LogoWhatsApp } from '@/components/marcas-ia';
 
@@ -106,12 +106,13 @@ const CASOS = [
   { nome: 'Caso 2', proc: 'Lentes', antes: `${C}/b-antes.webp`, depois: `${C}/b-depois.webp`, video: `${V}/lente-por-lente.mp4` },
 ];
 
+/** Fotos à esquerda e o celular à direita, lado a lado também no celular (não é o "celular no meio" das outras seções). */
 export function FotosViramVideos() {
-  const [caixa, naTela] = useNaTela<HTMLDivElement>('150px 0px');
+  const [secao, naTela] = useNaTela<HTMLElement>('150px 0px');
   const [i, setI] = useState(0);
   const caso = CASOS[i]!;
   return (
-    <section className="section container dx-fotos" id="fotos-viram-videos">
+    <section className="section container dx-fotos" id="fotos-viram-videos" ref={secao}>
       <div className="section-heading reveal">
         <h2>Suas fotos de casos <em>viram vídeos.</em></h2>
         <p>As fotos do antes e do depois que você já tira no consultório. A IA monta o vídeo pronto pra postar.</p>
@@ -121,24 +122,21 @@ export function FotosViramVideos() {
           <button key={c.nome} role="tab" aria-selected={k === i} className={k === i ? 'ativa' : ''} onClick={() => setI(k)}>{c.nome} · {c.proc}</button>
         ))}
       </div>
-      <div className="dx-fotos-palco reveal" ref={caixa} key={i}>
-        <div className="dx-fotos-lado">
-          <span className="dx-rotulo">As fotos do celular</span>
-          <div className="dx-fotos-par">
-            <figure className="dx-foto dx-foto-a"><img src={caso.antes} alt={`${caso.nome}: foto do antes`} loading="lazy" /><figcaption>Antes</figcaption></figure>
-            <figure className="dx-foto dx-foto-b"><img src={caso.depois} alt={`${caso.nome}: foto do depois`} loading="lazy" /><figcaption>Depois</figcaption></figure>
-          </div>
+      <div className="dx-fotos-palco reveal">
+        <div className="dx-fotos-pilha" key={`f${i}`}>
+          <figure className="dx-foto dx-foto-a"><img src={caso.antes} alt={`${caso.nome}: foto do antes`} loading="lazy" /><figcaption>Antes</figcaption></figure>
+          <figure className="dx-foto dx-foto-b"><img src={caso.depois} alt={`${caso.nome}: foto do depois`} loading="lazy" /><figcaption>Depois</figcaption></figure>
         </div>
         <div className="dx-fotos-meio" aria-hidden="true">
-          <span className="dx-fluxo"><i /><i /><i /></span>
-          <span className="dx-fotos-ia"><Sparkles size={15} /> A IA monta</span>
-          <ArrowDown className="dx-seta-cel" size={22} /><ArrowRight className="dx-seta-pc" size={22} />
+          <span className="dx-fotos-ia"><Sparkles size={14} /> IA</span>
+          <span className="dx-fluxo"><i /><i /><i /><i /></span>
+          <ArrowRight size={20} />
         </div>
-        <div className="dx-fotos-lado">
-          <span className="dx-rotulo">O vídeo pronto</span>
+        <div className="dx-fotos-video">
           <Celular className="dx-fotos-cel">
-            <VideoVivo src={caso.video} ativo={naTela} perto={naTela} label={`${caso.nome}: vídeo editado pela IA a partir das fotos`} />
+            <VideoVivo key={caso.video} src={caso.video} ativo={naTela} perto={naTela} label={`${caso.nome}: vídeo editado pela IA a partir das fotos`} />
           </Celular>
+          <span className="dx-fotos-selo">Vídeo pronto</span>
         </div>
       </div>
       <p className="dx-nota reveal"><ShieldCheck size={16} aria-hidden="true" /> Use fotos dos seus casos, com a autorização do paciente, como pede o CFO.</p>
@@ -146,13 +144,77 @@ export function FotosViramVideos() {
   );
 }
 
-/* ───────────── 3. Seu primeiro vídeo, guiado ───────────── */
+/* ───────────── 2b. Anuncie mais (no lugar do "E o vídeo do seu anúncio?") ───────────── */
+
+const ANUNCIOS = [
+  { video: `${V}/implantes.mp4`, nome: 'Anúncio 1' },
+  { video: `${V}/escaner-do-sorriso.mp4`, nome: 'Anúncio 2' },
+  { video: `${V}/antes-depois-lentes.mp4`, nome: 'Anúncio 3' },
+];
+
+/** Três anúncios em leque: o da frente toca e eles trocam de lugar sozinhos. */
+export function AnuncieMais() {
+  const [secao, naTela] = useNaTela<HTMLElement>('100px 0px');
+  const [frente, setFrente] = useState(0);
+  const [preso, setPreso] = useState(false);
+  useEffect(() => {
+    if (!naTela || preso || menosMovimento()) return;
+    const id = window.setInterval(() => setFrente(f => (f + 1) % ANUNCIOS.length), 6000);
+    return () => window.clearInterval(id);
+  }, [naTela, preso]);
+  return (
+    <section className="section container dx-anuncie" id="anuncio" ref={secao}>
+      <div className="section-heading reveal">
+        <h2>Anuncie mais <em>a partir de agora.</em></h2>
+        <p>Com a IA, cada gravação vira várias versões de anúncio. Quando uma cansar, a próxima já está pronta.</p>
+      </div>
+      <div className="dx-leque reveal">
+        {ANUNCIOS.map((a, k) => {
+          const pos = (k - frente + ANUNCIOS.length) % ANUNCIOS.length; // 0 = frente, 1 = direita, 2 = esquerda
+          return (
+            <button key={a.nome} className={`dx-leque-item pos-${pos}`} onClick={() => { setFrente(k); setPreso(true); }} aria-label={`Ver ${a.nome}`} aria-pressed={pos === 0}>
+              <Celular className="dx-leque-cel">
+                <VideoVivo src={a.video} ativo={naTela && pos === 0} perto={naTela} label={a.nome} />
+              </Celular>
+              <span className="dx-leque-nome">{a.nome}</span>
+            </button>
+          );
+        })}
+      </div>
+      <ul className="dx-anuncie-lista reveal">
+        {[['Várias versões', 'do mesmo vídeo, com começos diferentes'], ['Anúncio novo', 'quando o antigo parar de trazer contato'], ['Sem agência', 'você grava, a IA edita']].map(([t, l]) => (
+          <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" /><span><strong>{t}</strong> {l}</span></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ───────────── 3. Seu primeiro vídeo guiado ───────────── */
 
 const PASSOS = [
-  { n: 1, titulo: 'Separe as fotos do caso', linha: 'O antes e o depois que já estão no seu celular.' },
-  { n: 2, titulo: 'Me chama no WhatsApp', linha: 'Eu te mostro o que pedir pra IA, passo a passo.' },
-  { n: 3, titulo: 'Poste o vídeo pronto', linha: 'Ele sai com legenda, efeitos e trilha.' },
+  { n: 1, titulo: 'Entre no Modo Editor', linha: 'O acesso chega no seu e-mail assim que o pagamento é aprovado.' },
+  { n: 2, titulo: 'Me chama no WhatsApp', linha: 'Me manda o vídeo que você quer editar.' },
+  { n: 3, titulo: 'Vamos fazer o primeiro juntos', linha: 'Eu te guio passo a passo até ele ficar pronto.' },
 ];
+
+const MODULOS = [
+  { capa: '/img/recebe/modulo-01.webp', nome: 'Comece aqui' },
+  { capa: '/img/recebe/modulo-02.webp', nome: 'Prepare sua máquina' },
+  { capa: '/img/recebe/modulo-03.webp', nome: 'Seu primeiro vídeo' },
+];
+
+function AreaMembros() {
+  return (
+    <div className="dx-area">
+      <div className="dx-area-topo"><img src="/img/marca/modo-editor-logo.webp" alt="Modo Editor" /></div>
+      <p className="dx-area-ola">Bem-vindo ao Modo Editor 👋</p>
+      <ul>{MODULOS.map((m, k) => (
+        <li key={m.nome} style={{ animationDelay: `${0.15 + k * 0.15}s` }}><img src={m.capa} alt="" /><span>{m.nome}</span></li>
+      ))}</ul>
+    </div>
+  );
+}
 
 function Conversa({ ativo }: { ativo: boolean }) {
   // as mensagens entram uma de cada vez enquanto o passo 2 está aceso
@@ -160,15 +222,15 @@ function Conversa({ ativo }: { ativo: boolean }) {
   useEffect(() => {
     if (!ativo) { setVistas(0); return; }
     if (menosMovimento()) { setVistas(3); return; }
-    const ids = [400, 1500, 2700].map((t, k) => window.setTimeout(() => setVistas(k + 1), t));
+    const ids = [400, 1600, 2900].map((t, k) => window.setTimeout(() => setVistas(k + 1), t));
     return () => ids.forEach(clearTimeout);
   }, [ativo]);
   return (
     <div className="dx-zap">
       <div className="dx-zap-topo"><LogoWhatsApp className="dx-zap-logo" /><div><strong>Mariano · Modo Editor</strong><span>online</span></div></div>
       <div className="dx-zap-corpo">
-        {vistas >= 1 && <p className="dx-msg eu">Separei as fotos do antes e depois. E agora? <CheckCheck size={12} /></p>}
-        {vistas >= 2 && <p className="dx-msg ele">Abre o Catálogo, escolhe <b>Antes e depois</b> e manda as fotos pra IA. Te acompanho aqui até ficar pronto 👊</p>}
+        {vistas >= 1 && <p className="dx-msg eu">Entrei no Modo Editor! Quero fazer meu primeiro vídeo 🙌 <CheckCheck size={12} /></p>}
+        {vistas >= 2 && <p className="dx-msg ele">Bora! Me manda o vídeo que você quer editar. A gente faz o primeiro juntos, passo a passo 👊</p>}
         {vistas >= 3 && <p className="dx-msg eu">Saiu! Ficou lindo 😍 <CheckCheck size={12} /></p>}
       </div>
     </div>
@@ -181,15 +243,15 @@ export function PrimeiroGuiado() {
   const [preso, setPreso] = useState(false);
   useEffect(() => {
     if (!naTela || preso || menosMovimento()) return;
-    const id = window.setInterval(() => setPasso(p => (p + 1) % 3), 4200);
+    const id = window.setInterval(() => setPasso(p => (p + 1) % 3), 4600);
     return () => window.clearInterval(id);
   }, [naTela, preso]);
   const escolher = (k: number) => { setPasso(k); setPreso(true); };
   return (
     <section className="section container dx-guiado" id="primeiro-video" ref={secao}>
       <div className="section-heading reveal">
-        <h2>Seu primeiro vídeo <em>sai comigo.</em></h2>
-        <p>Você não começa sozinho. No primeiro vídeo eu te acompanho pelo WhatsApp até ele ficar pronto.</p>
+        <h2>Seu primeiro vídeo <em>guiado.</em></h2>
+        <p>Entrou no Modo Editor, me chama no WhatsApp. A gente começa junto.</p>
       </div>
       <div className="dx-guiado-grade reveal">
         <ol className="dx-passos">
@@ -204,10 +266,10 @@ export function PrimeiroGuiado() {
           ))}
         </ol>
         <div className="dx-guiado-cel">
-          <Celular className="dx-guiado-tela" escura={passo === 2}>
-            <div className={`dx-tela ${passo === 0 ? 'on' : ''}`}><Galeria marcadas={[0, 3]} titulo="Caso · Lentes" /></div>
+          <Celular className="dx-guiado-tela">
+            <div className={`dx-tela ${passo === 0 ? 'on' : ''}`} key={`a${passo === 0}`}><AreaMembros /></div>
             <div className={`dx-tela ${passo === 1 ? 'on' : ''}`}><Conversa ativo={naTela && passo === 1} /></div>
-            <div className={`dx-tela ${passo === 2 ? 'on' : ''}`}><VideoVivo src={`${V}/escaner-do-sorriso.mp4`} ativo={naTela && passo === 2} perto={naTela} label="O vídeo pronto, editado pela IA" /></div>
+            <div className={`dx-tela ${passo === 2 ? 'on' : ''}`}><VideoVivo src={`${V}/lente-por-lente.mp4`} ativo={naTela && passo === 2} perto={naTela} label="O primeiro vídeo pronto" /></div>
           </Celular>
         </div>
       </div>
@@ -218,10 +280,10 @@ export function PrimeiroGuiado() {
 /* ───────────── 4. O que muda na sua clínica ───────────── */
 
 const MUDANCAS = [
-  { titulo: 'Perfil com post novo toda semana', linha: 'Cada caso que você termina vira vídeo, sem depender de agência.', video: `${V}/implantes.mp4` },
+  { titulo: 'Perfil com post novo toda semana', linha: 'Cada caso que você termina vira vídeo, sem depender de agência.', video: `${V}/analise-do-sorriso.mp4` },
   { titulo: 'O paciente entende o tratamento', linha: 'A explicação em 3D mostra o que você faria na cadeira.', video: '/videos/cenas/dente.mp4' },
   { titulo: 'Seu resultado vira vitrine', linha: 'O antes e depois ganha cara de vídeo profissional.', video: `${V}/antes-depois-lentes.mp4` },
-  { titulo: 'Padrão de clínica grande', linha: 'Vídeo com acabamento de agência, sem você abrir programa de edição.', video: `${V}/lente-por-lente.mp4` },
+  { titulo: 'Padrão de clínica grande', linha: 'Vídeo com acabamento de agência, sem você abrir programa de edição.', video: `${V}/implantes.mp4` },
 ];
 
 function CartaoMuda({ titulo, linha, video, n }: { titulo: string; linha: string; video: string; n: number }) {
