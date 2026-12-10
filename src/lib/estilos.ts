@@ -144,6 +144,8 @@ export const estilos: Estilo[] = [
     ias: ['claude', 'chatgpt'],
     instrucao: 'eu gravo explicando um tratamento e, quando eu falo do dente, aparece um dente em 3D realista na metade de cima da tela (eu fico embaixo), mostrando por dentro o que eu explico (esmalte, dentina, nervo, cárie), com etiquetas curtas nas partes, sem cobrir o meu rosto.',
     temExemplo: true,
+    // 10/12: teste de aluno REPROVOU (enquadramento apertado no modo metade, visual diferente, sem peça de cárie): Em breve
+    emBreve: true,
     exemplos: [{ id: 'dent-dente-3d', codigo: 'I3D-04', titulo: 'A cárie por dentro do dente' }],
     testado: true,
   },
