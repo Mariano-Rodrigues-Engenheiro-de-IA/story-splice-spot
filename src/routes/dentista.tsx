@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { CheckCircle2 } from 'lucide-react';
 import { PaginaPro2 } from '@/components/pagina-pro2';
 import { Celular, VideoVivo } from '@/components/pro2';
+import { DorDentista, FotosViramVideos, MudaNaClinica, PrimeiroGuiado } from '@/components/dentista-secoes';
 import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
 
@@ -78,7 +79,7 @@ export const Route = createFileRoute('/dentista')({
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
-  component: () => <PaginaPro2 nicho={nicho} extra={<Anuncio />} />,
+  component: () => <PaginaPro2 nicho={nicho} antesGaleria={<DorDentista />} extra={<><FotosViramVideos /><Anuncio /></>} depoisComo={<><PrimeiroGuiado /><MudaNaClinica /></>} />,
 });
 
 /** "E o vídeo do seu anúncio?": o vídeo inteiro dentro do celular, na proporção do Reels (nada cortado). */

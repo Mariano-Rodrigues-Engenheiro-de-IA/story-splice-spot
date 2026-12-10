@@ -196,7 +196,7 @@ function useSempreNoTopo() {
 
 /** A página branca. Na /pro2 o nicho vem do ?p=; cada nicho testado ganha a própria rota (/estetica…) com a ficha dele
  *  em lib/nichos.ts: título, "o conteúdo mudou", estilos, quanto custa hoje, regras e dúvidas do nicho. */
-export function PaginaPro2({ nicho, extra }: { nicho: Nicho; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode }) {
+export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: Nicho; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode; /** seção do nicho antes da galeria */ antesGaleria?: React.ReactNode; /** seção do nicho depois do "Como funciona" */ depoisComo?: React.ReactNode }) {
   useReveal();
   usePausaForaDaTela();
   useSempreNoTopo();
@@ -232,12 +232,14 @@ export function PaginaPro2({ nicho, extra }: { nicho: Nicho; /** seção só des
         </section>
         <Faixas palavras={nicho.faixas} />
         {nicho.mudou && <Mudou {...nicho.mudou} />}
+        {antesGaleria}
         {nicho.estilos
           ? <Saidas titulo={<>{nicho.estilos.titulo[0]} <em>{nicho.estilos.titulo[1]}</em></>} itens={nicho.estilos.itens} />
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
         {extra}
         <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} />
         <ComoFunciona feed={nicho.feed} />
+        {depoisComo}
         {!nicho.semSegure && <Segure />}
         <div className="container"><CtaMeio /></div>
         {nicho.regraTitulo && nicho.regra && <RegraConselho titulo={nicho.regraTitulo} texto={nicho.regra} />}
