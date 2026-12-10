@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from '@tanstack/react-router';
-import { ArrowLeft, Check, Copy, Layers, Maximize2, Play, Search, X } from 'lucide-react';
-import { arquivosEstilo, estilos, montarPrompt, type Estilo, type Exemplo, type Variante } from '@/lib/estilos';
+import { ArrowLeft, Check, Copy, ExternalLink, Layers, Lightbulb, Maximize2, Play, Search, X } from 'lucide-react';
+import { LogoChatGPT, LogoClaude } from '@/components/marcas-ia';
+import { arquivosEstilo, estilos, montarPrompt, type Estilo, type Exemplo, type IA, type Variante } from '@/lib/estilos';
 import { eventoProprio } from '@/lib/pixel';
 
 /* Catálogo de Estilos com cara de biblioteca/app (17/11/2026, pedido dele: "não é página de vendas, é catálogo,
@@ -78,6 +79,34 @@ function useCamadas(n: number, fecharTopo: () => void) {
   }, [n]);
 }
 
+const NOME_IA: Record<IA, string> = { claude: 'Claude', chatgpt: 'ChatGPT', muse: 'Muse', flow: 'Google Flow' };
+
+/** Ícone de app da IA (10/12, ele: "a IA que gera aquele estilo, logo do Claude, do Muse, do GPT"). */
+function IconeIA({ ia }: { ia: IA }) {
+  return (
+    <span className={`cl-ia cl-ia-${ia}`} title={NOME_IA[ia]}>
+      {ia === 'claude' ? <LogoClaude /> : ia === 'chatgpt' ? <LogoChatGPT /> : ia === 'muse' ? <img src="/img/muse/muse-logo.svg" alt="" /> : <span className="cl-ia-flow" aria-hidden="true">Flow</span>}
+    </span>
+  );
+}
+
+const iasDe = (e: Estilo): IA[] => e.ias ?? ['claude', 'chatgpt'];
+
+/** "Feito no" + os ícones. Claude e ChatGPT juntos = "um ou outro" (o Modo Editor roda nos dois). */
+function LinhaIAs({ e, grande = false }: { e: Estilo; grande?: boolean }) {
+  const ias = iasDe(e);
+  const nomes = ias.map(i => NOME_IA[i]);
+  const texto = ias.includes('claude') && ias.includes('chatgpt')
+    ? [...nomes.filter(n => n !== 'Claude' && n !== 'ChatGPT'), 'Claude ou ChatGPT'].join(' + ')
+    : nomes.join(' + ');
+  return (
+    <span className={`cl-ias ${grande ? 'cl-ias-grande' : ''}`} aria-label={`IA que você vai usar: ${texto}`}>
+      <span className="cl-ias-icones">{ias.map(i => <IconeIA key={i} ia={i} />)}</span>
+      <span className="cl-ias-texto">{texto}</span>
+    </span>
+  );
+}
+
 function Cartao({ e, ver, usar }: { e: Estilo; ver: () => void; usar: () => void }) {
   const capa = e.exemplos[0];
   const a = arquivosEstilo(capa?.id ?? e.id);
@@ -97,11 +126,12 @@ function Cartao({ e, ver, usar }: { e: Estilo; ver: () => void; usar: () => void
         </span>
         {e.temExemplo && <span className="cl-ampliar" aria-hidden="true"><Maximize2 /></span>}
       </button>
+      <LinhaIAs e={e} />
       <div className="cl-card-pe">
         {e.temExemplo ? (
           <>
             <button type="button" className="cl-qtd" onClick={ver}>{n} {n > 1 ? 'vídeos' : 'vídeo'} <span aria-hidden="true">›</span></button>
-            <button type="button" className="cl-usar" onClick={usar}>Usar</button>
+            {e.emBreve ? <span className="cl-em-breve">Em breve</span> : <button type="button" className="cl-usar" onClick={usar}>Usar</button>}
           </>
         ) : <span className="cl-em-breve">Em breve</span>}
       </div>
@@ -143,7 +173,7 @@ function Banner({ lista }: { lista: Estilo[] }) {
       <div className="cl-banner-veu" aria-hidden="true" />
       <div className="cl-banner-texto">
         <div className="cl-banner-miolo">
-          <span className="cl-banner-tag">Área de membros</span>
+          <span className="cl-banner-tag">Área de membros · Odontologia</span>
           <h1 id="cl-banner-titulo">Catálogo de Estilos</h1>
         </div>
       </div>
@@ -164,7 +194,7 @@ function Visualizador({ e, ex, n, fechar, usar }: { e: Estilo; ex: Exemplo; n?: 
             <h2>{e.nome}</h2>
             <span className="cl-visor-conta"><span className="cl-codigo">{ex.codigo}</span>{n ? ` · vídeo ${n} de ${e.exemplos.length}` : ''}</span>
           </div>
-          <button type="button" className="cl-usar cl-usar-grande" onClick={usar}>Usar este</button>
+          {e.emBreve ? <span className="cl-em-breve">Em breve</span> : <button type="button" className="cl-usar cl-usar-grande" onClick={usar}>Usar este</button>}
         </div>
       </div>
     </div>
@@ -188,11 +218,14 @@ function Secao({ e, voltar, ver, usar }: { e: Estilo; voltar: () => void; ver: (
           {e.grupo === 'dark' && <span className="cl-dark">Dark · ninguém aparece</span>}
           <p className="cl-secao-hero-nome">{e.nome}</p>
           <p className="cl-secao-hero-qtd">{e.exemplos.length} {e.exemplos.length > 1 ? 'vídeos' : 'vídeo'}</p>
-          <button type="button" className="cl-usar cl-usar-grande" onClick={() => e.exemplos[0] && usar(e.exemplos[0])}>Usar este estilo</button>
+          <LinhaIAs e={e} grande />
+          {e.emBreve
+            ? <p className="cl-secao-breve">Em breve: o Modo Editor está aprendendo a fazer este estilo igual ao exemplo.</p>
+            : <button type="button" className="cl-usar cl-usar-grande" onClick={() => e.exemplos[0] && usar(e.exemplos[0])}>Usar este estilo</button>}
         </div>
       </div>
       <div className="cl-corpo">
-        <p className="cl-sub">{e.exemplos.length > 1 ? 'Escolha o vídeo que você quer seguir: cada um tem um ' : 'Este vídeo tem o '}<b>código</b>{e.exemplos.length > 1 ? ', e a IA faz igual ao que você escolher.' : ' que vai no prompt: a IA faz igual a ele.'} Toque no vídeo para ver com som.</p>
+        <p className="cl-sub">{e.emBreve ? <>Veja o exemplo; o prompt chega quando o estilo estiver pronto.</> : e.fora ? <>Este estilo é feito no <b>{e.fora.onde}</b>. Toque em Usar para ver o passo a passo.</> : <>{e.exemplos.length > 1 ? 'Escolha o vídeo que você quer seguir: cada um tem um ' : 'Este vídeo tem o '}<b>código</b>{e.exemplos.length > 1 ? ', e a IA faz igual ao que você escolher.' : ' que vai no prompt: a IA faz igual a ele.'}</>} Toque no vídeo para ver com som.</p>
         <div className="cl-grade">
           {e.exemplos.map((ex, k) => {
             const a = arquivosEstilo(ex.id);
@@ -206,7 +239,7 @@ function Secao({ e, voltar, ver, usar }: { e: Estilo; voltar: () => void; ver: (
                 </button>
                 <div className="cl-card-pe cl-card-pe-secao">
                   <h3>{ex.titulo}</h3>
-                  <button type="button" className="cl-usar" onClick={() => usar(ex)}>Usar este</button>
+                  {!e.emBreve && <button type="button" className="cl-usar" onClick={() => usar(ex)}>Usar este</button>}
                 </div>
               </article>
             );
@@ -221,7 +254,7 @@ function FolhaPrompt({ e, codigo, fechar, linkCompra }: { e: Estilo; codigo: str
   const [variante, setVariante] = useState<Variante | undefined>(e.variantes?.[0]);
   const [copiado, setCopiado] = useState(false);
   // 20/11 (ele): sem "Misturar com" (misturar estilos é mais uma dificuldade para a pessoa)
-  const prompt = montarPrompt(e, [], variante, codigo);
+  const prompt = e.fora ? e.fora.prompt : montarPrompt(e, [], variante, codigo);
   const titulo = e.exemplos.find(x => x.codigo === codigo)?.titulo;
 
   async function copiar() {
@@ -262,13 +295,30 @@ function FolhaPrompt({ e, codigo, fechar, linkCompra }: { e: Estilo; codigo: str
         ) : null}
 
         <div className="cl-bloco">
+          <p className="cl-rotulo">IA que você vai usar</p>
+          <LinhaIAs e={e} grande />
+        </div>
+
+        {e.fora ? (
+          <div className="cl-bloco">
+            <p className="cl-rotulo">Como fazer</p>
+            <ol className="cl-passos">{e.fora.passos.map((p, k) => <li key={k}><span>{k + 1}</span><p>{p}</p></li>)}</ol>
+            <a className="cl-abrir-ia" href={e.fora.link} target="_blank" rel="noopener noreferrer" onClick={() => eventoProprio('Catalogo_AbrirIA', { estilo: e.id, ia: e.fora!.onde }, false)}>
+              Abrir o {e.fora.onde} <ExternalLink aria-hidden="true" />
+            </a>
+          </div>
+        ) : null}
+
+        <div className="cl-bloco">
           <p className="cl-rotulo">Prompt</p>
           <div className="cl-prompt">{prompt}</div>
         </div>
         <button type="button" className={`cl-copiar ${copiado ? 'ok' : ''}`} onClick={copiar}>
           {copiado ? <><Check aria-hidden="true" /> Copiado</> : <><Copy aria-hidden="true" /> Copiar prompt</>}
         </button>
-        <p className="cl-dica">{e.grupo === 'dark' ? 'Cole na sua IA com o Modo Editor e mande a narração junto (áudio ou texto).' : 'Cole na sua IA com o Modo Editor e mande o vídeo junto.'}</p>
+        {e.fora
+          ? (e.fora.dica && <p className="cl-dica cl-dica-fora"><Lightbulb aria-hidden="true" /> {e.fora.dica}</p>)
+          : <p className="cl-dica">{e.grupo === 'dark' ? 'Cole no Claude ou no ChatGPT com o Modo Editor e mande a narração junto (áudio ou texto).' : 'Cole no Claude ou no ChatGPT com o Modo Editor e mande o vídeo junto.'}</p>}
         <p className="cl-nao-tem">Ainda não tem o Modo Editor? <a href={linkCompra} onClick={() => eventoProprio('Catalogo_Comprar', { estilo: e.id }, false)}>Conheça</a></p>
       </div>
     </div>
@@ -278,7 +328,7 @@ function FolhaPrompt({ e, codigo, fechar, linkCompra }: { e: Estilo; codigo: str
 export function Catalogo({ abrir }: { abrir?: string }) {
   const previa = usePrevia();
   const linkCompra = useLinkCompra();
-  const lista = useMemo(() => estilos.filter(e => e.testado || previa), [previa]);
+  const lista = useMemo(() => estilos.filter(e => !e.oculto && (e.testado || previa)), [previa]);
   const [busca, setBusca] = useState('');
   const [secao, setSecao] = useState<Estilo | null>(null);
   const [vendo, setVendo] = useState<{ e: Estilo; ex: Exemplo; n?: number } | null>(null);
@@ -333,7 +383,7 @@ export function Catalogo({ abrir }: { abrir?: string }) {
           <h2 className="cl-titulo-h">Estilos</h2>
           {lista.length > 0 && <span className="cl-conta">{lista.length}</span>}
         </div>
-        <p className="cl-sub">Toque no estilo para ver todos os vídeos dele. Nos estilos <b>Dark</b> ninguém aparece: você manda só a narração.</p>
+        <p className="cl-sub">Estilos de vídeo para dentista. Cada um mostra a <b>IA que você vai usar</b>: os do Claude e do ChatGPT saem pelo Modo Editor; os do Muse você faz lá, com o passo a passo e o prompt prontos.</p>
 
         <div className="cl-ferramentas">
           <label className="cl-busca">

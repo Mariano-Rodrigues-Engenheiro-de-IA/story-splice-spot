@@ -23,8 +23,21 @@ export const gruposEstilo: { id: GrupoEstilo; nome: string }[] = [
 /** exemplo: id do vídeo curto em public/videos/catalogo/ (aparece na janela do Usar quando o tipo é escolhido) */
 export type Variante = { id: string; nome: string; instrucao: string; exemplo?: string };
 
+/** As IAs que fazem o estilo (ícones de app no cartão). */
+export type IA = 'claude' | 'chatgpt' | 'muse' | 'flow';
+
+/** Estilo feito FORA do Modo Editor (Muse, Flow): o "Usar" mostra o passo a passo e o prompt para colar lá. */
+export type Fora = { onde: string; link: string; passos: string[]; prompt: string; dica?: string };
+
 export type Estilo = {
   id: string;
+  /** IAs que fazem o estilo; sem isso = Claude ou ChatGPT com o Modo Editor */
+  ias?: IA[];
+  fora?: Fora;
+  /** tem o vídeo, mas o Modo Editor ainda não faz igual (a receita ainda não passou no teste): cartão sem "Usar" */
+  emBreve?: boolean;
+  /** fora do catálogo por enquanto (10/12: catálogo só de dentista); continua aqui para voltar depois */
+  oculto?: boolean;
   nome: string;
   grupo: GrupoEstilo;
   /** o que a IA tem que fazer, em palavras simples (vai dentro do prompt) */
@@ -45,12 +58,136 @@ export type Estilo = {
 export type Exemplo = { id: string; codigo: string; titulo: string; formato?: '9:16' | '16:9' };
 
 export const estilos: Estilo[] = [
+  // ───────── 10/12/2026 (ele): por enquanto o catálogo é SÓ de dentista. Cada estilo diz a IA que faz ("ias"); os que
+  // o Claude/ChatGPT não fazem (procedimento em 3D, foto animada) são feitos no Muse ou no Flow e trazem o passo a passo
+  // ("fora"). Os prompts do Muse são os dos testes que passaram (9/12, dentista/muse/MODELO-VIDEO-CLINICA.md).
+  {
+    id: 'dent-implante-3d',
+    nome: 'Procedimento em 3D',
+    grupo: 'voce',
+    ias: ['muse'],
+    instrucao: '',
+    temExemplo: true,
+    exemplos: [{ id: 'dent-implante-3d', codigo: 'MUS-01', titulo: 'Implante: parafuso, pilar e coroa' }],
+    testado: true,
+    novo: true,
+    fora: {
+      onde: 'Muse',
+      link: 'https://muse.ai',
+      passos: [
+        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
+        'Toque em "Copiar prompt" aqui embaixo.',
+        'Cole na conversa do Muse e envie. Em poucos minutos o vídeo de 10 segundos fica pronto para baixar.',
+      ],
+      prompt: 'Gera agora, sem me perguntar nada, um vídeo vertical 9:16 de 10 segundos para o Instagram de um dentista. Estilo: animação 3D realista de material odontológico, fundo cinza-claro liso, luz de estúdio suave, sem pessoa, sem rosto, sem texto na tela e sem música. Uma cena só, com a câmera parada, vista de lado, mostrando um corte da gengiva rosa e do osso da mandíbula com um espaço vazio onde falta um dente, entre dois dentes naturais. Siga esta ordem exata: (1) de 0 a 3 segundos, um parafuso de implante de titânio prateado desce girando e entra no osso; (2) de 3 a 6 segundos, um pilar de metal se encaixa em cima do parafuso; (3) de 6 a 10 segundos, uma coroa branca de porcelana desce e encaixa no pilar, ficando alinhada com os dois dentes vizinhos. Não mude o ângulo da câmera, não corte para outra cena e não mostre a boca inteira.',
+      dica: 'Funciona melhor com UMA cena, câmera parada e a ordem em segundos, como está no prompt. Implante e restauração de cárie saem bem; lente e dentadura ainda saem erradas no Muse.',
+    },
+  },
+  {
+    id: 'dent-explicacao',
+    nome: 'Explicação do tratamento',
+    grupo: 'voce',
+    ias: ['muse'],
+    instrucao: '',
+    temExemplo: true,
+    exemplos: [{ id: 'dent-explicacao', codigo: 'MUS-02', titulo: 'Como funciona o implante' }],
+    testado: true,
+    novo: true,
+    fora: {
+      onde: 'Muse',
+      link: 'https://muse.ai',
+      passos: [
+        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
+        'Copie o prompt. Para falar de outro tratamento, troque só o texto da narração (entre aspas, umas 80 palavras) e a lista das 12 cenas.',
+        'Cole na conversa do Muse e envie. Se a montagem parar por muitos minutos, mande: "A montagem parece travada. Termina o vídeo e me mostra aqui."',
+      ],
+      prompt: 'Gera agora, sem me perguntar nada, um vídeo EXPLICATIVO para o Instagram de um dentista, vertical 9:16, entre 28 e 35 segundos. Neste vídeo NÃO tem dentista, NÃO tem paciente e ninguém encenando: uma narração explica o tema e, por cima, passam vídeos curtos que mostram exatamente o que a voz fala naquele momento. Tudo em animação 3D realista de material odontológico, fundo claro e limpo, luz de estúdio, sem texto na tela e sem legenda. VOZ: masculina, natural, ritmo rápido de vídeo de Reels, animada e firme, sem pausas longas. CORTES: troca de imagem a cada 2 a 3 segundos, nunca mais de 3 segundos na mesma cena. MOVIMENTO: todos os visuais são vídeo com movimento o tempo todo (câmera se aproximando, girando ou o objeto se mexendo); nenhuma imagem parada, nunca congelar, desacelerar nem câmera lenta; se um clipe for curto, coloque outro clipe em vez de esticar. NARRAÇÃO, exatamente este texto, sem trocar nenhuma palavra: "Como funciona o implante dentário? Olha só. Quando você perde um dente, o osso ali embaixo fica sem a raiz. O implante entra justamente no lugar dessa raiz: é um pino de titânio colocado dentro do osso. Depois, em cima dele, vai o dente novo. Mas antes, a gente precisa ver se você tem osso suficiente pra segurar esse pino. E isso aparece na tomografia. Resumindo: pino no lugar da raiz, dente novo por cima. Ficou com dúvida? Comenta aqui." VISUAIS, 12 clipes nesta ordem, cada um entrando quando a voz fala daquilo: (1) dente 3D girando rápido com um ponto de interrogação de luz; (2) câmera voando rápido em direção a uma arcada 3D; (3) um dente se soltando e saindo da arcada, deixando o espaço vazio; (4) corte lateral do osso, câmera descendo até o buraco sem raiz; (5) câmera girando em volta de um pino de implante de titânio brilhante; (6) o pino girando e entrando no osso no corte lateral; (7) close do pino já dentro do osso, câmera passando de lado; (8) coroa branca descendo e encaixando em cima do pino; (9) linha de luz azul subindo e medindo a altura do osso no corte lateral; (10) tomografia 3D da mandíbula girando numa tela; (11) o pino e a coroa juntos girando, mostrando as duas partes; (12) arcada completa com o implante, câmera se afastando. Junte tudo num vídeo só, só com a narração, sem música.',
+      dica: 'O texto da narração é seu: confira se o que a voz diz vale para a sua clínica. Número clínico (milímetros, prazos) só se você tiver certeza. Quer legenda? Mande o vídeo pronto para o Modo Editor e peça a legenda.',
+    },
+  },
+  {
+    id: 'dent-foto-animada',
+    nome: 'Sua foto ganha vida',
+    grupo: 'voce',
+    ias: ['muse'],
+    instrucao: '',
+    temExemplo: true,
+    exemplos: [{ id: 'dent-foto-animada', codigo: 'MUS-03', titulo: 'A dentista acena e mostra o consultório' }],
+    testado: true,
+    novo: true,
+    fora: {
+      onde: 'Muse',
+      link: 'https://muse.ai',
+      passos: [
+        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
+        'Na conversa, toque no clipe e anexe uma foto SUA no consultório, de frente, do peito para cima.',
+        'Copie o prompt, cole junto com a foto e envie. Troque o gesto se quiser (por exemplo, "mostra o polegar para cima").',
+      ],
+      prompt: 'Anima esta foto que eu mandei, sem me perguntar nada e sem mudar o rosto, a roupa nem o consultório: vídeo vertical 9:16, 8 segundos, câmera parada. A mesma pessoa da foto sorri, levanta a mão direita e acena para a câmera, depois aponta com o dedo para a cadeira odontológica atrás e volta a olhar para a câmera sorrindo. Ela não fala nada. Sem texto na tela e sem música.',
+      dica: 'Use só foto sua ou da sua equipe, com autorização. Nunca anime foto de paciente.',
+    },
+  },
+  {
+    id: 'dent-antes-depois',
+    nome: 'Antes e depois',
+    grupo: 'voce',
+    ias: ['claude', 'chatgpt'],
+    instrucao: 'vídeo de antes e depois do sorriso a partir das fotos do caso que eu vou te mandar: as fotos de antes e depois alinhadas sem alterar nada nelas, a análise dos dentes com linhas e marcações elegantes, a transformação e, no fim, o nome da minha clínica. O paciente aparece sem os olhos (só do nariz para baixo). Me pergunte o procedimento e o nome da clínica.',
+    temExemplo: true,
+    exemplos: [{ id: 'antes-e-depois-dentes', codigo: 'ANT-04', titulo: 'Lentes: o sorriso antes e depois' }],
+    testado: true,
+  },
+  {
+    id: 'dent-dente-3d',
+    nome: 'O dente por dentro, em 3D',
+    grupo: 'voce',
+    ias: ['claude', 'chatgpt'],
+    instrucao: 'eu gravo explicando um tratamento e, quando eu falo do dente, aparece um dente em 3D realista na metade de cima da tela (eu fico embaixo), mostrando por dentro o que eu explico (esmalte, dentina, nervo, cárie), com etiquetas curtas nas partes, sem cobrir o meu rosto.',
+    temExemplo: true,
+    exemplos: [{ id: 'dent-dente-3d', codigo: 'I3D-04', titulo: 'A cárie por dentro do dente' }],
+    testado: true,
+  },
+  {
+    id: 'dent-lente-por-lente',
+    nome: 'Lente por lente',
+    grupo: 'voce',
+    ias: ['flow', 'claude', 'chatgpt'],
+    instrucao: '',
+    temExemplo: true,
+    emBreve: true,
+    exemplos: [{ id: 'dent-lente-por-lente', codigo: 'LEN-01', titulo: 'As lentes encaixando uma a uma' }],
+    testado: true,
+  },
+  {
+    id: 'dent-analise-sorriso',
+    nome: 'Análise do sorriso',
+    grupo: 'voce',
+    ias: ['claude', 'chatgpt'],
+    instrucao: '',
+    temExemplo: true,
+    emBreve: true,
+    exemplos: [{ id: 'dent-analise-sorriso', codigo: 'ANT-06', titulo: 'Escâner, análise e transformação' }],
+    testado: true,
+  },
+  {
+    id: 'dent-escaner',
+    nome: 'Do escâner ao sorriso',
+    grupo: 'voce',
+    ias: ['flow', 'claude', 'chatgpt'],
+    instrucao: '',
+    temExemplo: true,
+    emBreve: true,
+    exemplos: [{ id: 'dent-escaner', codigo: 'ANT-07', titulo: 'O caso contado do escâner ao resultado' }],
+    testado: true,
+  },
+
   // 20/11 (ele): todos lado a lado; cada estilo é uma SEÇÃO com os vídeos dele; cada vídeo tem um código.
   // REGRAS dele para os exemplos: só vídeo BOM e aprovado; cada exemplo é uma gravação diferente (nunca o mesmo vídeo em
   // dois lugares) e de preferência com roupa diferente; nunca ele duplicado na tela; sem bom exemplo = "Em breve".
   // O primeiro vídeo de cada estilo é a CAPA (o melhor).
   {
     id: 'documentario',
+    oculto: true,
     nome: 'Documentário',
     grupo: 'dark',
     instrucao: 'ninguém aparece, só a narração. Uma mesa de investigador vista de cima, com papéis datilografados, objetos e um fio vermelho ligando tudo: a câmera passeia pela mesa sem cortar, e cada palavra importante é datilografada, circulada ou carimbada na hora em que é falada. No fim, a câmera recua e mostra a mesa inteira.',
@@ -61,6 +198,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'motion-3d',
+    oculto: true,
     nome: 'Motion 3D',
     grupo: 'dark',
     instrucao: 'ninguém aparece, só a narração. Tudo o que é falado vira um objeto 3D grande e brilhante na cor da minha marca, num estúdio claro, um virando o outro no ritmo da fala e com a câmera sempre em movimento. Os objetos são criados do zero para o meu assunto e para o que o meu público precisa (me pergunte a minha profissão, o meu público, a cor da marca e o formato antes de começar).',
@@ -77,6 +215,7 @@ export const estilos: Estilo[] = [
     // 25/11 (ele): o Reels "Rolando a tela" (Google Flow + 3D). Nome dele: Google Flow (antes Claude + Google Flow) (imagens e vídeos em transições
     // rápidas). Liberado na página por pedido dele antes do kit: o Modo Editor aprende este código na versão 1.8.
     id: 'google-flow',
+    oculto: true,
     nome: 'Google Flow',
     grupo: 'voce',
     instrucao: 'eu falo para a câmera e, a cada frase, imagens e vídeos realistas do que eu digo entram em transições rápidas: ora eu apareço em tela cheia, ora a tela se divide, com a cena em cima e eu embaixo. A câmera entra de uma cena na outra sem corte (pelo olho, pela tela do celular, pela porta), e a palavra que eu falo vira a própria coisa. Se eu ensinar um passo a passo, cada passo abre com o número e a minha tela gravada. Me diga quais imagens faltam antes de começar (eu mando, você gera no Google Flow com a minha conta ou busca em banco gratuito).',
@@ -87,6 +226,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'ilustracao-3d',
+    oculto: true,
     nome: 'Ilustração 3D',
     grupo: 'voce',
     instrucao: 'quando eu citar um objeto, um produto ou uma parte do corpo, aparece uma ilustração 3D realista dele na tela, no momento em que eu falo, sem cobrir o meu rosto.',
@@ -99,6 +239,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'antes-e-depois',
+    oculto: true,
     nome: 'Antes e depois',
     grupo: 'voce',
     instrucao: 'vídeo de antes e depois do meu procedimento (estética, odontologia, corpo): as fotos de antes e depois alinhadas sem alterar nada nelas, a análise do rosto ou da região com linhas e marcações elegantes, a transformação e, no fim, o nome da minha clínica. Me pergunte o procedimento, as regiões tratadas e o nome da clínica.',
@@ -116,6 +257,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'youtube',
+    oculto: true,
     nome: 'YouTube',
     grupo: 'voce',
     instrucao: 'vídeo para o YouTube (16:9): cortes nas pausas e nos erros, zoom no rosto com ritmo, painéis e textos que mostram o que eu explico, efeitos sonoros suaves e uma abertura que prende. Me ajude também com título, capa e capítulos.',
@@ -126,6 +268,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'aula',
+    oculto: true,
     nome: 'Aula',
     grupo: 'voce',
     instrucao: 'aula gravada (16:9): edição calma, cortes nas pausas e nos erros, painéis com os passos e os termos explicados ao lado de mim, sem pressa e sem efeito chamativo.',
@@ -165,6 +308,7 @@ export const estilos: Estilo[] = [
   {
     // o id continua "dark" (links de anúncio antigos: /catalogo?estilo=dark); era o tipo "com imagens e vídeos" do Dark
     id: 'dark',
+    oculto: true,
     nome: 'Colagem',
     grupo: 'dark',
     instrucao: 'ninguém aparece, só a narração. Tudo o que é narrado aparece em imagens e vídeos, montados em colagem com movimento e com as palavras-chave na tela.',
@@ -175,6 +319,7 @@ export const estilos: Estilo[] = [
   {
     // era o tipo "em desenho" do Dark
     id: 'dark-desenho',
+    oculto: true,
     nome: 'Desenho',
     grupo: 'dark',
     instrucao: 'ninguém aparece, só a narração. Tudo o que é narrado vai sendo desenhado na tela, em traço, como se alguém desenhasse a história enquanto ela é contada.',
@@ -194,6 +339,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'imagens-e-videos',
+    oculto: true,
     nome: 'Imagens e vídeos',
     grupo: 'voce',
     instrucao: 'quando eu falar de algo que dá para mostrar, entra por cima um vídeo ou uma imagem real daquilo (em tela cheia ou recortado ao meu lado) e depois volta para mim. Busque em bancos gratuitos com licença de uso comercial e anote os créditos.',

@@ -3279,3 +3279,31 @@ html:has(.geral) { scroll-padding-top: 0; }
   .pro2 :is(.dx-foto, .dx-fotos-ia, .dx-fluxo i, .dx-msg, .dx-galeria-marca, .dx-passo-barra, .dx-area li) { animation: none; }
   .pro2 .dx-leque-item { transition: none; }
 }
+
+/* Catálogo de dentista (10/12/2026): a IA que faz cada estilo (ícones de app) e o passo a passo dos estilos do Muse */
+.cl-ias { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 10px 0; }
+.cl-ias-icones { display: flex; flex: none; }
+.cl-ias-icones .cl-ia + .cl-ia { margin-left: -6px; }
+.cl-ia { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 2px var(--cl-sup), 0 2px 6px rgba(0, 0, 0, .35); }
+.cl-ia svg, .cl-ia img { width: 62%; height: 62%; }
+.cl-ia-claude { background: #f5efe6; }
+.cl-ia-chatgpt { background: #fff; color: #0d0d0d; }
+.cl-ia-muse { background: #fff; }
+.cl-ia-muse img { width: 70%; height: 70%; }
+.cl-ia-flow { background: linear-gradient(135deg, #4285f4, #9b72cb 55%, #d96570); }
+.cl-ia-flow span { color: #fff; font-size: 9px; font-weight: 800; letter-spacing: -.02em; }
+.cl-ias-texto { color: var(--cl-mudo); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.cl-ias-grande { padding: 0; }
+.cl-ias-grande .cl-ia { width: 34px; height: 34px; border-radius: 10px; }
+.cl-ias-grande .cl-ias-texto { color: var(--cl-texto); font-size: 15px; }
+.cl-secao-hero-texto .cl-ias-grande { margin: 2px 0 12px; }
+.cl-secao-hero-texto .cl-ia { box-shadow: 0 0 0 2px rgba(0, 0, 0, .4); }
+.cl-secao-breve { max-width: 360px; margin: 0; font-size: 14px; color: var(--cl-texto) !important; }
+.cl-passos { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.cl-passos li { display: flex; gap: 10px; align-items: flex-start; }
+.cl-passos li span { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--cl-roxo); color: #fff; font-size: 13px; font-weight: 800; }
+.cl-passos li p { margin: 2px 0 0; color: var(--cl-texto); font-size: 14.5px; line-height: 1.45; }
+.cl-abrir-ia { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--cl-borda); border-radius: 12px; background: var(--cl-sup2); color: var(--cl-texto); font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.cl-abrir-ia svg { width: 16px; height: 16px; }
+.cl-dica-fora { display: flex; gap: 8px; align-items: flex-start; text-align: left; }
+.cl-dica-fora svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: oklch(.85 .15 90); }
