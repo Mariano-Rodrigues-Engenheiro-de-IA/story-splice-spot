@@ -21,7 +21,7 @@ export const Route = createFileRoute('/')({
     { property: 'og:description', content: 'Um editor de vídeo dentro do ChatGPT ou do Claude que você já usa. Modo Editor: R$ 97, pagamento único.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
-  ] }),
+  ], links: [{ rel: 'preload', as: 'image', href: '/videos/vsl_capa.webp', fetchPriority: 'high' }] }),
   component: Index,
 });
 

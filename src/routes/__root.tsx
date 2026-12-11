@@ -16,6 +16,7 @@ const FONTES =
   "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { iniciarPixel } from "../lib/pixel";
+import { siteConfig } from "../lib/site-config";
 
 function NotFoundComponent() {
   return (
@@ -77,6 +78,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+/** Código-base do pixel da Meta (o oficial), com o id da página: a /muse tem pixel próprio. */
+function codigoPixelMeta() {
+  const me = siteConfig.pixel.id, muse = siteConfig.muse.pixelId || me;
+  if (!me) return "";
+  return `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',location.pathname.indexOf('/muse')===0?${JSON.stringify(muse)}:${JSON.stringify(me)});fbq('track','PageView');window.__pixelMeta=1;`;
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -94,16 +102,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       // fontes: baixam em paralelo e entram sem segurar a primeira pintura da página (ver scripts abaixo)
       { rel: "preload", as: "style", href: FONTES },
-      // capa do vídeo de vendas: é o maior elemento da primeira tela, então vem primeiro
-      { rel: "preload", as: "image", href: "/videos/vsl_capa.webp", fetchPriority: "high" },
+      // a capa do vídeo de vendas é pré-carregada por cada página (cada uma tem a sua; antes todas baixavam a da geral)
       {
         rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
-    // Meta Pixel: carregado no navegador por iniciarPixel() (src/lib/pixel.ts), com o id de siteConfig.pixel
+    // Meta Pixel (10/12/2026): o código-base oficial vai NO HTML, antes de tudo. Antes ele esperava a página terminar de
+    // carregar (vídeo de vendas incluído) e quem saía antes de ~5 s nunca contava como visualização da página.
+    // O ViewContent e os eventos da página continuam em src/lib/pixel.ts.
     scripts: [
+      { children: codigoPixelMeta() },
       { children: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONTES)};document.head.appendChild(l)})()` },
       // UTMify: guarda as UTMs de quem chegou pelo anúncio e passa para o link da Kiwify (é o script do painel deles, sem o embaralhamento)
       { src: "https://cdn.utmify.com.br/scripts/utms/latest.js", async: true, defer: true, "data-utmify-prevent-xcod-sck": "", "data-utmify-prevent-subids": "" },

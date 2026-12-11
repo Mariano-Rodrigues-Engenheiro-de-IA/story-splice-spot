@@ -45,8 +45,7 @@ const PRODUTO_TT = () => {
 };
 
 let ttIniciado = false;
-/** Pixel do TikTok (código-base oficial, reescrito em TS). Como o da Meta, o script (~100 KB) só baixa depois que a
- *  página carregou; os eventos ficam na fila até lá. */
+/** Pixel do TikTok (código-base oficial, reescrito em TS). Baixa assim que a página abre. */
 function iniciarTikTok() {
   const id = siteConfig.pixel.tiktokId;
   // o pixel do TikTok é o do Modo Editor: na /muse ele não carrega
@@ -81,9 +80,7 @@ function iniciarTikTok() {
     q.page();
     q.track('ViewContent', PRODUTO_TT());
   };
-  const depois = () => window.setTimeout(carregar, 300);
-  if (document.readyState === 'complete') depois();
-  else window.addEventListener('load', depois, { once: true });
+  carregar(); // sem esperar o vídeo de vendas carregar (quem sai cedo também conta)
 }
 
 /** Evento do TikTok (nomes padrão: ClickButton, Contact...). */
@@ -98,6 +95,11 @@ export function iniciarPixel() {
   const id = naMuse() ? (siteConfig.muse.pixelId || siteConfig.pixel.id) : siteConfig.pixel.id;
   if (!id || iniciado || typeof window === 'undefined') return;
   iniciado = true;
+  // o código-base no HTML (src/routes/__root.tsx) já carregou o pixel e mandou o PageView: aqui só o ViewContent
+  if ((window as unknown as { __pixelMeta?: number }).__pixelMeta && window.fbq) {
+    window.fbq('track', 'ViewContent', PRODUTO());
+    return;
+  }
   if (!window.fbq) {
     const n: Fbq = function (...args: unknown[]) {
       if (n.callMethod) n.callMethod(...args);
@@ -117,9 +119,7 @@ export function iniciarPixel() {
       s.src = 'https://connect.facebook.net/en_US/fbevents.js';
       document.head.appendChild(s);
     };
-    const depois = () => window.setTimeout(carregar, 300);
-    if (document.readyState === 'complete') depois();
-    else window.addEventListener('load', depois, { once: true });
+    carregar();
   }
   window.fbq!('init', id);
   window.fbq!('track', 'PageView');

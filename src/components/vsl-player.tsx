@@ -45,6 +45,15 @@ export function VslPlayer({ src, poster, chave = CHAVE, aviso = ['Seu vídeo já
   const somAtivado = useRef(false);
   const [prog, setProg] = useState(0);
   const salva = useRef(0);
+  // O vídeo (40 MB) só começa a baixar depois que a página apareceu e o código dela rodou: antes ele disputava o 4G
+  // com o resto da página e atrasava a primeira tela. A capa (poster) é o primeiro quadro, então nada muda para quem vê.
+  const [fonte, setFonte] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    // depois da hidratação (o efeito roda depois da primeira pintura); setTimeout e não requestAnimationFrame, que
+    // não roda com a aba em segundo plano
+    const id = window.setTimeout(() => setFonte(src), 0);
+    return () => window.clearTimeout(id);
+  }, [src]);
 
   useEffect(() => {
     const v = ref.current;
@@ -76,7 +85,7 @@ export function VslPlayer({ src, poster, chave = CHAVE, aviso = ['Seu vídeo já
       v.removeEventListener('timeupdate', tempo);
       v.removeEventListener('ended', fim);
     };
-  }, [chave]);
+  }, [chave, fonte]);
 
   const tocarComSom = (de: number) => {
     const v = ref.current;
@@ -170,7 +179,7 @@ export function VslPlayer({ src, poster, chave = CHAVE, aviso = ['Seu vídeo já
 
   return (
     <div className="vsl" ref={caixa} data-som={fase === 'mudo' || fase === 'retomar' ? 'nao' : 'sim'} onContextMenu={e => e.preventDefault()}>
-      <video ref={ref} src={src} poster={poster} autoPlay muted loop playsInline preload="auto" onClick={cliqueNoVideo} disablePictureInPicture controlsList="nodownload noplaybackrate nofullscreen" />
+      <video ref={ref} src={fonte} poster={poster} autoPlay muted loop playsInline preload="auto" onClick={cliqueNoVideo} disablePictureInPicture controlsList="nodownload noplaybackrate nofullscreen" />
 
       {fase === 'mudo' && (
         <button type="button" className="vsl-som" onClick={() => tocarComSom(0)} aria-label="Ativar o som do vídeo">

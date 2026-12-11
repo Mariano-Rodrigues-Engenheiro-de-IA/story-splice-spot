@@ -75,6 +75,6 @@ export const Route = createFileRoute('/dentista')({
     { property: 'og:description', content: `Modo Editor para dentistas: R$ ${siteConfig.price}, pagamento único.` },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
-  ] }),
+  ], links: [{ rel: 'preload', as: 'image', href: nicho.vsl!.poster, fetchPriority: 'high' }] }),
   component: () => <PaginaPro2 nicho={nicho} antesGaleria={<DorDentista />} extra={<><FotosViramVideos /><AnuncieMais /></>} depoisComo={<><PrimeiroGuiado /><MudaNaClinica /></>} />,
 });

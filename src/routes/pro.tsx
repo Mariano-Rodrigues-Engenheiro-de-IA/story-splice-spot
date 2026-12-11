@@ -25,7 +25,7 @@ export const Route = createFileRoute('/pro')({
     { property: 'og:description', content: `Seu vídeo pronto, com a explicação na tela. Modo Editor: R$ ${siteConfig.pro.price}, pagamento único.` },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
-  ] }),
+  ], links: [{ rel: 'preload', as: 'image', href: '/videos/vsl_capa.webp', fetchPriority: 'high' }] }),
   component: Pro,
 });
 const brlCents = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
