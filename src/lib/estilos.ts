@@ -16,7 +16,7 @@
 export type GrupoEstilo = 'voce' | 'dark';
 
 /** 11/12/2026 (ele): dois catálogos. 'geral' = /catalogo, o de sempre (quem comprou na Kiwify), com todos os estilos de
-    antes do dentista; 'odonto' = /catalogo/odonto, o do produto atualizado (Wiven), só de dentista. */
+    antes do dentista; 'odonto' = /dentista/estilos, o do produto atualizado (Wiven), só de dentista. */
 export type AreaCatalogo = 'geral' | 'odonto';
 export const noCatalogo = (e: Estilo, area: AreaCatalogo) => area === 'odonto' ? !e.oculto : !e.id.startsWith('dent-');
 
@@ -43,7 +43,7 @@ export type Estilo = {
   fora?: Fora;
   /** tem o vídeo, mas o Modo Editor ainda não faz igual (a receita ainda não passou no teste): cartão sem "Usar" */
   emBreve?: boolean;
-  /** fora do catálogo odonto (/catalogo/odonto); no geral (/catalogo) aparece */
+  /** fora do catálogo odonto (/dentista/estilos); no geral (/catalogo) aparece */
   oculto?: boolean;
   nome: string;
   grupo: GrupoEstilo;

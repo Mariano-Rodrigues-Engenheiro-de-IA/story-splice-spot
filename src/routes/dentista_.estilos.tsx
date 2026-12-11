@@ -1,16 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Catalogo } from '@/components/catalogo';
 
-/* /catalogo/odonto (11/12/2026): o catálogo do produto atualizado (Wiven), só de dentista. Mesma página do
+/* /dentista/estilos (11/12/2026): o catálogo do produto atualizado (Wiven), só de dentista. Fora do /catalogo de
+   propósito (ele): apagar o fim do endereço leva à página de vendas do dentista, não ao catálogo antigo. Mesma página do
    /catalogo (17/11/2026): o Catálogo de Estilos do Modo Editor, com cara de biblioteca (não de página de vendas).
    Aberto para todos e usado pelo aluno. Estilos e regras em src/lib/estilos.ts; só aparecem os testados (com ?previa
-   aparecem todos). 11/12: este é o catálogo GERAL (Kiwify); o de dentista está em /catalogo/odonto. Link direto para um estilo (anúncio): /catalogo?estilo=dark abre o exemplo dele. */
-export const Route = createFileRoute('/catalogo/odonto')({
+   aparecem todos). Link direto para um estilo: /dentista/estilos?estilo=ANT-04 abre o exemplo dele. */
+export const Route = createFileRoute('/dentista_/estilos')({
   validateSearch: (s: Record<string, unknown>): { previa?: number; estilo?: string } => ({
     ...('previa' in s ? { previa: 1 } : {}),
     ...(typeof s.estilo === 'string' ? { estilo: s.estilo } : {}),
   }),
   head: () => ({ meta: [
+    { name: 'robots', content: 'noindex, nofollow' },
     { title: 'Catálogo de Estilos · Odontologia · Modo Editor' },
     { name: 'description', content: 'Estilos de vídeo para dentista: escolha o estilo, copie o prompt e a IA faz o seu vídeo.' },
     { property: 'og:title', content: 'Catálogo de Estilos · Odontologia · Modo Editor' },
