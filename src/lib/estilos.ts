@@ -134,8 +134,7 @@ export const estilos: Estilo[] = [
     ias: ['claude', 'chatgpt'],
     instrucao: 'vídeo de antes e depois do sorriso a partir das fotos do caso que eu vou te mandar: as fotos de antes e depois alinhadas sem alterar nada nelas, a análise dos dentes com linhas e marcações elegantes, a transformação e, no fim, o nome da minha clínica. O paciente aparece sem os olhos (só do nariz para baixo). Me pergunte o procedimento e o nome da clínica.',
     temExemplo: true,
-    // 10/12: teste de aluno REPROVOU (olho do paciente, marcações erradas, pixel esticado): Em breve
-    emBreve: true,
+    // 10/12: corrigido (sem olhos, encaixe pelos dentes, cartão) e aprovado no reteste de aluno
     exemplos: [{ id: 'antes-e-depois-dentes', codigo: 'ANT-04', titulo: 'Lentes: o sorriso antes e depois' }],
     testado: true,
   },
