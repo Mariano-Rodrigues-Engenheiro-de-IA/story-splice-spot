@@ -223,7 +223,7 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: 
       <header className="site-header container"><Brand />{!nicho.semMenu && <nav className="nav" aria-label="Seções da página"><a href="#exemplos">Exemplos</a><a href="#como-funciona">Como funciona</a><a href="#oferta">Comprar</a></nav>}</header>
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="badge"><span className="record-dot" />{nicho.mudou && !nicho.seloIA ? nicho.selo : <>Funciona no ChatGPT <LogoChatGPT /> e no Claude <LogoClaude /></>}</div>
+          {!nicho.semSelo && <div className="badge"><span className="record-dot" />{nicho.mudou && !nicho.seloIA ? nicho.selo : <>Funciona no ChatGPT <LogoChatGPT /> e no Claude <LogoClaude /></>}</div>}
           <h1 id="hero-title" className="hero-titulo"><span>{nicho.titulo[0]}</span>{verbos?.length ? <span className="hero-linha2">enquanto você <em className="hero-verbo"><span key={verbo}>{verbos[verbo]}</span></em></span> : <em>{nicho.titulo[1]}</em>}</h1>
           <div className="hero-video">{nicho.vsl ? <VslPlayer src={nicho.vsl.src} poster={nicho.vsl.poster} chave={`vsl-posicao:${nicho.vsl.src}`} /> : <VslPlayer src={siteConfig.videos.vsl} poster={siteConfig.videos.vslPoster || undefined} />}</div>
           {!nicho.semCtaTopo && <><div className="hero-cta"><PurchaseButton /></div>

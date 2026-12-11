@@ -10,6 +10,7 @@ import type { Nicho } from '@/lib/nichos';
 const V = '/videos/dentista';
 
 const nicho: Nicho = {
+  semSelo: true, // 10/12: primeira dobra = marca + promessa + vídeo grande
   slug: 'dentista',
   selo: 'Para dentistas e clínicas odontológicas',
   seloIA: true,

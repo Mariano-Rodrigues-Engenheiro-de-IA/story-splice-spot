@@ -51,6 +51,8 @@ export type Nicho = {
   semCtaTopo?: boolean;
   /** vídeos prontos do celular no "Como funciona" (vazio = um de cada profissão) */
   feed?: { src: string; profissao: string; emoji: string }[];
+  /** sem o selo acima do título ("Funciona no ChatGPT e no Claude"): a primeira dobra fica só marca, promessa e vídeo */
+  semSelo?: boolean;
   /** checkout e parcela de 12x desta página (vazio = Kiwify da /pro) */
   checkout?: { url: string; parcela: number };
   /** palavras das fitas cruzadas (vazio = as da Black) */

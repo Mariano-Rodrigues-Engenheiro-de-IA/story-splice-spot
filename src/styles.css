@@ -3307,3 +3307,11 @@ html:has(.geral) { scroll-padding-top: 0; }
 .cl-abrir-ia svg { width: 16px; height: 16px; }
 .cl-dica-fora { display: flex; gap: 8px; align-items: flex-start; text-align: left; }
 .cl-dica-fora svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: oklch(.85 .15 90); }
+
+/* ── /dentista, 10/12/2026: primeira dobra só com marca, promessa e o vídeo de vendas GRANDE (sem o selo) ──
+   O vídeo ocupa a altura que sobra da tela (sempre inteiro na primeira dobra, também no navegador do Instagram, que é
+   mais baixo) e no celular quase a largura toda. */
+.pro2.nicho-dentista .hero { padding-top: 6px; }
+.pro2.nicho-dentista .hero h1.hero-titulo { margin: 8px 0 14px; }
+.pro2.nicho-dentista .hero-video { width: min(calc(100vw - 24px), calc((100svh - 176px) * .5625), 460px); max-width: none; border-radius: 22px; }
+@media (min-width: 768px) { .pro2.nicho-dentista .hero-video { width: min(calc((100svh - 236px) * .5625), 460px); } }
