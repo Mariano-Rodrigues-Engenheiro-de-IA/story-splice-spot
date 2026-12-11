@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from '@tanstack/react-router';
-import { ArrowLeft, Check, Copy, ExternalLink, Layers, Lightbulb, Maximize2, Play, Search, X } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Download, ExternalLink, Layers, Lightbulb, Maximize2, Play, Search, X } from 'lucide-react';
 import { LogoChatGPT, LogoClaude } from '@/components/marcas-ia';
 import { arquivosEstilo, estilos, montarPrompt, type Estilo, type Exemplo, type IA, type Variante } from '@/lib/estilos';
 import { eventoProprio } from '@/lib/pixel';
@@ -303,6 +303,12 @@ function FolhaPrompt({ e, codigo, fechar, linkCompra }: { e: Estilo; codigo: str
           <div className="cl-bloco">
             <p className="cl-rotulo">Como fazer</p>
             <ol className="cl-passos">{e.fora.passos.map((p, k) => <li key={k}><span>{k + 1}</span><p>{p}</p></li>)}</ol>
+            {e.fora.baixar && (
+              <a className="cl-baixar" href={e.fora.baixar.arquivo} download={e.fora.baixar.nome} onClick={() => eventoProprio('Catalogo_Baixar', { estilo: e.id }, false)}>
+                <Download aria-hidden="true" /> Baixar o vídeo pronto
+              </a>
+            )}
+            {e.fora.baixar && <p className="cl-baixar-nota">Você tem o direito de usar este vídeo nos seus perfis e anúncios, sem pagar nada a mais.</p>}
             <a className="cl-abrir-ia" href={e.fora.link} target="_blank" rel="noopener noreferrer" onClick={() => eventoProprio('Catalogo_AbrirIA', { estilo: e.id, ia: e.fora!.onde }, false)}>
               Abrir o {e.fora.onde} <ExternalLink aria-hidden="true" />
             </a>

@@ -27,7 +27,9 @@ export type Variante = { id: string; nome: string; instrucao: string; exemplo?: 
 export type IA = 'claude' | 'chatgpt' | 'muse' | 'flow';
 
 /** Estilo feito FORA do Modo Editor (Muse, Flow): o "Usar" mostra o passo a passo e o prompt para colar lá. */
-export type Fora = { onde: string; link: string; passos: string[]; prompt: string; dica?: string };
+export type Fora = { onde: string; link: string; passos: string[]; prompt: string; dica?: string;
+  /** vídeo pronto que a pessoa pode baixar e postar (10/12, ele: quem comprou tem o direito de usar) */
+  baixar?: { arquivo: string; nome: string } };
 
 export type Estilo = {
   id: string;
@@ -85,11 +87,12 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'dent-explicacao',
-    nome: 'Explicação do tratamento',
+    nome: 'Explicação: implante dentário',
     grupo: 'voce',
     ias: ['muse'],
     instrucao: '',
     temExemplo: true,
+    // 10/12: troca pelo v3 (50 s, sem o chamado "comenta modo editor" do fim), com o vídeo pronto para baixar
     exemplos: [{ id: 'dent-explicacao', codigo: 'MUS-02', titulo: 'Como funciona o implante' }],
     testado: true,
     novo: true,
@@ -97,12 +100,15 @@ export const estilos: Estilo[] = [
       onde: 'Muse',
       link: 'https://muse.ai',
       passos: [
-        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
-        'Copie o prompt. Para falar de outro tratamento, troque só o texto da narração (entre aspas, umas 80 palavras) e a lista das 12 cenas.',
-        'Cole na conversa do Muse e envie. Se a montagem parar por muitos minutos, mande: "A montagem parece travada. Termina o vídeo e me mostra aqui."',
+        'Quer postar já? Baixe o vídeo pronto aqui embaixo: ele é seu para usar no seu perfil, sem pagar nada a mais.',
+        'Quer um vídeo seu, no mesmo estilo? Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
+        'Copie o prompt e cole no Muse. A voz e as imagens 3D são feitas pelo próprio Muse.',
+        'Para mudar o texto, você tem três jeitos: troque você mesmo a narração entre aspas; ou peça ao Muse "muda o roteiro para falar de clareamento" (ou outro tratamento); ou escreva o seu roteiro do zero e cole no lugar.',
+        'Se a montagem parar por muitos minutos, mande: "A montagem parece travada. Termina o vídeo e me mostra aqui."',
       ],
-      prompt: 'Gera agora, sem me perguntar nada, um vídeo EXPLICATIVO para o Instagram de um dentista, vertical 9:16, entre 28 e 35 segundos. Neste vídeo NÃO tem dentista, NÃO tem paciente e ninguém encenando: uma narração explica o tema e, por cima, passam vídeos curtos que mostram exatamente o que a voz fala naquele momento. Tudo em animação 3D realista de material odontológico, fundo claro e limpo, luz de estúdio, sem texto na tela e sem legenda. VOZ: masculina, natural, ritmo rápido de vídeo de Reels, animada e firme, sem pausas longas. CORTES: troca de imagem a cada 2 a 3 segundos, nunca mais de 3 segundos na mesma cena. MOVIMENTO: todos os visuais são vídeo com movimento o tempo todo (câmera se aproximando, girando ou o objeto se mexendo); nenhuma imagem parada, nunca congelar, desacelerar nem câmera lenta; se um clipe for curto, coloque outro clipe em vez de esticar. NARRAÇÃO, exatamente este texto, sem trocar nenhuma palavra: "Como funciona o implante dentário? Olha só. Quando você perde um dente, o osso ali embaixo fica sem a raiz. O implante entra justamente no lugar dessa raiz: é um pino de titânio colocado dentro do osso. Depois, em cima dele, vai o dente novo. Mas antes, a gente precisa ver se você tem osso suficiente pra segurar esse pino. E isso aparece na tomografia. Resumindo: pino no lugar da raiz, dente novo por cima. Ficou com dúvida? Comenta aqui." VISUAIS, 12 clipes nesta ordem, cada um entrando quando a voz fala daquilo: (1) dente 3D girando rápido com um ponto de interrogação de luz; (2) câmera voando rápido em direção a uma arcada 3D; (3) um dente se soltando e saindo da arcada, deixando o espaço vazio; (4) corte lateral do osso, câmera descendo até o buraco sem raiz; (5) câmera girando em volta de um pino de implante de titânio brilhante; (6) o pino girando e entrando no osso no corte lateral; (7) close do pino já dentro do osso, câmera passando de lado; (8) coroa branca descendo e encaixando em cima do pino; (9) linha de luz azul subindo e medindo a altura do osso no corte lateral; (10) tomografia 3D da mandíbula girando numa tela; (11) o pino e a coroa juntos girando, mostrando as duas partes; (12) arcada completa com o implante, câmera se afastando. Junte tudo num vídeo só, só com a narração, sem música.',
-      dica: 'O texto da narração é seu: confira se o que a voz diz vale para a sua clínica. Número clínico (milímetros, prazos) só se você tiver certeza. Quer legenda? Mande o vídeo pronto para o Modo Editor e peça a legenda.',
+      prompt: 'Gera agora, sem me perguntar nada, um vídeo EXPLICATIVO para o Instagram de um dentista, vertical 9:16, entre 48 e 55 segundos. Neste vídeo NÃO tem dentista, NÃO tem paciente e ninguém encenando: uma narração explica o tema e, por cima, passam vídeos curtos que mostram exatamente o que a voz fala naquele momento. Tudo em animação 3D realista de material odontológico, fundo claro de consultório, luz de estúdio, sem texto na tela e sem legenda. VOZ: masculina, natural, ritmo de vídeo de Reels, animada e firme, sem pausas longas. CORTES: troca de imagem a cada 3 segundos, nunca mais de 4 segundos na mesma cena. MOVIMENTO: todos os visuais são vídeo com movimento o tempo todo (câmera se aproximando, girando ou o objeto se mexendo); nenhuma imagem parada, nunca congelar, desacelerar nem câmera lenta; se um clipe for curto, coloque outro clipe em vez de esticar. NARRAÇÃO, exatamente este texto, sem trocar nenhuma palavra: "Como funciona o implante dentário? Olha só: quando você perde um dente, não é só o sorriso que muda. O osso ali embaixo começa a diminuir, porque fica sem a raiz. O implante entra justamente no lugar dessa raiz: é um pino de titânio colocado dentro do osso, com anestesia, num procedimento planejado antes pela tomografia. É ela que mostra se você tem osso suficiente e onde o pino pode entrar com segurança. Se faltar osso, às vezes precisa de enxerto antes. Depois da colocação, o osso precisa grudar nesse pino. Essa fase se chama osseointegração e pode levar algumas semanas ou meses, dependendo do caso. Só depois vem a parte de cima: o dente novo, feito sob medida para combinar com os outros. Resumindo: primeiro planeja, depois coloca o pino, espera o osso fixar e, por fim, encaixa o dente novo." VISUAIS, 16 clipes nesta ordem, cada um entrando quando a voz fala daquilo: (1) dente 3D girando sobre uma base de vidro com um ponto de interrogação de luz; (2) um dente se soltando da gengiva; (3) corte lateral do osso, câmera descendo até o espaço sem raiz e o osso afinando; (4) pino de implante de titânio brilhante girando no ar; (5) o pino descendo e entrando no osso no corte lateral; (6) tela de computador no consultório com a tomografia 3D do crânio girando; (7) linha de luz azul medindo a altura do osso no corte lateral; (8) close do pino dentro do osso, câmera passando de lado; (9) grânulos de enxerto preenchendo o osso em volta do pino; (10) o osso crescendo e abraçando as roscas do pino; (11) pilar de metal se encaixando em cima do pino; (12) coroa branca flutuando e descendo até o pilar; (13) a coroa encaixada entre os dentes vizinhos; (14) corte lateral com pino, pilar e coroa juntos, câmera girando; (15) o pino firme no osso, câmera se afastando; (16) arcada completa com o dente novo, câmera se afastando. Junte tudo num vídeo só, só com a narração, sem música.',
+      dica: 'Antes de postar, leia a narração: ela tem que valer para a sua clínica (prazo e enxerto variam de caso a caso). Quer legenda? Mande o vídeo para o Modo Editor e peça a legenda.',
+      baixar: { arquivo: '/videos/catalogo/baixar/explicacao-implante-dentario.mp4', nome: 'explicacao-implante-dentario.mp4' },
     },
   },
   {
