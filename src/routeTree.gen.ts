@@ -22,6 +22,7 @@ import { Route as Pro2RouteImport } from './routes/pro2'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as UltimaChanceRouteImport } from './routes/ultima-chance'
 import { Route as CatalogoIndexRouteImport } from './routes/catalogo.index'
+import { Route as CatalogoOdontoRouteImport } from './routes/catalogo.odonto'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +89,11 @@ const CatalogoIndexRoute = CatalogoIndexRouteImport.update({
   path: '/catalogo/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoOdontoRoute = CatalogoOdontoRouteImport.update({
+  id: '/catalogo/odonto',
+  path: '/catalogo/odonto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/pro2': typeof Pro2Route
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
+  '/catalogo/odonto': typeof CatalogoOdontoRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
 export interface FileRoutesByTo {
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/pro2': typeof Pro2Route
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
+  '/catalogo/odonto': typeof CatalogoOdontoRoute
   '/catalogo': typeof CatalogoIndexRoute
 }
 export interface FileRoutesById {
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/pro2': typeof Pro2Route
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
+  '/catalogo/odonto': typeof CatalogoOdontoRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
 export interface FileRouteTypes {
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/pro2'
     | '/termos'
     | '/ultima-chance'
+    | '/catalogo/odonto'
     | '/catalogo/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/pro2'
     | '/termos'
     | '/ultima-chance'
+    | '/catalogo/odonto'
     | '/catalogo'
   id:
     | '__root__'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/pro2'
     | '/termos'
     | '/ultima-chance'
+    | '/catalogo/odonto'
     | '/catalogo/'
   fileRoutesById: FileRoutesById
 }
@@ -196,6 +208,7 @@ export interface RootRouteChildren {
   Pro2Route: typeof Pro2Route
   TermosRoute: typeof TermosRoute
   UltimaChanceRoute: typeof UltimaChanceRoute
+  CatalogoOdontoRoute: typeof CatalogoOdontoRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
 }
 
@@ -292,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo/odonto': {
+      id: '/catalogo/odonto'
+      path: '/catalogo/odonto'
+      fullPath: '/catalogo/odonto'
+      preLoaderRoute: typeof CatalogoOdontoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -308,6 +328,7 @@ const rootRouteChildren: RootRouteChildren = {
   Pro2Route: Pro2Route,
   TermosRoute: TermosRoute,
   UltimaChanceRoute: UltimaChanceRoute,
+  CatalogoOdontoRoute: CatalogoOdontoRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,
 }
 export const routeTree = rootRouteImport

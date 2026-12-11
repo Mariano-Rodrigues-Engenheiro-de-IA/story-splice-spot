@@ -3,7 +3,7 @@ import { Catalogo } from '@/components/catalogo';
 
 /* /catalogo (17/11/2026): o Catálogo de Estilos do Modo Editor, com cara de biblioteca (não de página de vendas).
    Aberto para todos e usado pelo aluno. Estilos e regras em src/lib/estilos.ts; só aparecem os testados (com ?previa
-   aparecem todos). Link direto para um estilo (anúncio): /catalogo?estilo=dark abre o exemplo dele. */
+   aparecem todos). 11/12: este é o catálogo GERAL (Kiwify); o de dentista está em /catalogo/odonto. Link direto para um estilo (anúncio): /catalogo?estilo=dark abre o exemplo dele. */
 export const Route = createFileRoute('/catalogo/')({
   validateSearch: (s: Record<string, unknown>): { previa?: number; estilo?: string } => ({
     ...('previa' in s ? { previa: 1 } : {}),

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from '@tanstack/react-router';
 import { ArrowLeft, Check, Copy, Download, ExternalLink, Layers, Lightbulb, Maximize2, Play, Search, X } from 'lucide-react';
 import { LogoChatGPT, LogoClaude } from '@/components/marcas-ia';
-import { arquivosEstilo, estilos, montarPrompt, type Estilo, type Exemplo, type IA, type Variante } from '@/lib/estilos';
+import { arquivosEstilo, estilos, montarPrompt, noCatalogo, type AreaCatalogo, type Estilo, type Exemplo, type IA, type Variante } from '@/lib/estilos';
 import { eventoProprio } from '@/lib/pixel';
 
 /* Catálogo de Estilos com cara de biblioteca/app (17/11/2026, pedido dele: "não é página de vendas, é catálogo,
@@ -141,7 +141,7 @@ function Cartao({ e, ver, usar }: { e: Estilo; ver: () => void; usar: () => void
 
 /** Banner do topo (cara de área de membros): só visual. Mosaico com as capas dos vídeos andando devagar, a etiqueta e o título
     (20/11, ele: banner é para ser bonito, sem informação nem instrução; a instrução fica embaixo). */
-function Banner({ lista }: { lista: Estilo[] }) {
+function Banner({ lista, area }: { lista: Estilo[]; area: AreaCatalogo }) {
   // 20/11 (ele): com todos os vídeos o banner ficou cheio de capa pequena e quase só Antes e depois.
   // Agora: só a CAPA de cada estilo (o melhor vídeo dele), sem os horizontais, embaralhadas (quem aparece e Dark
   // alternando, nunca dois do mesmo estilo lado a lado), em 2 fileiras de capas maiores.
@@ -173,7 +173,7 @@ function Banner({ lista }: { lista: Estilo[] }) {
       <div className="cl-banner-veu" aria-hidden="true" />
       <div className="cl-banner-texto">
         <div className="cl-banner-miolo">
-          <span className="cl-banner-tag">Área de membros · Odontologia</span>
+          <span className="cl-banner-tag">{area === 'odonto' ? 'Área de membros · Odontologia' : 'Área de membros'}</span>
           <h1 id="cl-banner-titulo">Catálogo de Estilos</h1>
         </div>
       </div>
@@ -331,10 +331,10 @@ function FolhaPrompt({ e, codigo, fechar, linkCompra }: { e: Estilo; codigo: str
   );
 }
 
-export function Catalogo({ abrir }: { abrir?: string }) {
+export function Catalogo({ abrir, area = 'geral' }: { abrir?: string | undefined; area?: AreaCatalogo }) {
   const previa = usePrevia();
   const linkCompra = useLinkCompra();
-  const lista = useMemo(() => estilos.filter(e => !e.oculto && (e.testado || previa)), [previa]);
+  const lista = useMemo(() => estilos.filter(e => noCatalogo(e, area) && (e.testado || previa)), [previa, area]);
   const [busca, setBusca] = useState('');
   const [secao, setSecao] = useState<Estilo | null>(null);
   const [vendo, setVendo] = useState<{ e: Estilo; ex: Exemplo; n?: number } | null>(null);
@@ -382,14 +382,16 @@ export function Catalogo({ abrir }: { abrir?: string }) {
         </div>
       </header>
 
-      {lista.length > 0 && <Banner lista={lista} />}
+      {lista.length > 0 && <Banner lista={lista} area={area} />}
 
       <main className="cl-corpo">
         <div className="cl-titulo">
           <h2 className="cl-titulo-h">Estilos</h2>
           {lista.length > 0 && <span className="cl-conta">{lista.length}</span>}
         </div>
-        <p className="cl-sub">Estilos de vídeo para dentista. Cada um mostra a <b>IA que você vai usar</b>: os do Claude e do ChatGPT saem pelo Modo Editor; os do Muse você faz lá, com o passo a passo e o prompt prontos.</p>
+        {area === 'odonto'
+          ? <p className="cl-sub">Estilos de vídeo para dentista. Cada um mostra a <b>IA que você vai usar</b>: os do Claude e do ChatGPT saem pelo Modo Editor; os do Muse você faz lá, com o passo a passo e o prompt prontos.</p>
+          : <p className="cl-sub">Toque no estilo para ver todos os vídeos dele. Nos estilos <b>Dark</b> ninguém aparece: você manda só a narração.</p>}
 
         <div className="cl-ferramentas">
           <label className="cl-busca">
