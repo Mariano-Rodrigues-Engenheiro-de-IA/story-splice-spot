@@ -3315,3 +3315,6 @@ html:has(.geral) { scroll-padding-top: 0; }
 .pro2.nicho-dentista .hero h1.hero-titulo { margin: 8px 0 14px; }
 .pro2.nicho-dentista .hero-video { width: min(calc(100vw - 24px), calc((100svh - 176px) * .5625), 460px); max-width: none; border-radius: 22px; }
 @media (min-width: 768px) { .pro2.nicho-dentista .hero-video { width: min(calc((100svh - 236px) * .5625), 460px); } }
+/* 10/12: o logo do ChatGPT saía branco sobre branco (outra regra pintava o svg de claro). Ícone de app: fundo preto, logo branco */
+.cl-ias-icones .cl-ia.cl-ia-chatgpt, .cl-ias .cl-ia.cl-ia-chatgpt { background: #000; }
+.cl-ia.cl-ia-chatgpt svg.marca-ia, .cl-ia.cl-ia-chatgpt svg.marca-ia path { color: #fff; fill: #fff; }
