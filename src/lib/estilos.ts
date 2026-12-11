@@ -82,7 +82,7 @@ export const estilos: Estilo[] = [
       onde: 'Muse',
       link: 'https://muse.ai',
       passos: [
-        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
+        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta.',
         'Toque em "Copiar prompt" aqui embaixo.',
         'Cole na conversa do Muse e envie. Em poucos minutos o vídeo de 10 segundos fica pronto para baixar.',
       ],
@@ -106,7 +106,7 @@ export const estilos: Estilo[] = [
       link: 'https://muse.ai',
       passos: [
         'Quer postar já? Baixe o vídeo pronto aqui embaixo: ele é seu para usar no seu perfil, sem pagar nada a mais.',
-        'Quer um vídeo seu, no mesmo estilo? Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
+        'Quer um vídeo seu, no mesmo estilo? Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta.',
         'Copie o prompt e cole no Muse. A voz e as imagens 3D são feitas pelo próprio Muse.',
         'Para mudar o texto, você tem três jeitos: troque você mesmo a narração entre aspas; ou peça ao Muse "muda o roteiro para falar de clareamento" (ou outro tratamento); ou escreva o seu roteiro do zero e cole no lugar.',
         'Se a montagem parar por muitos minutos, mande: "A montagem parece travada. Termina o vídeo e me mostra aqui."',
@@ -130,7 +130,7 @@ export const estilos: Estilo[] = [
       onde: 'Muse',
       link: 'https://muse.ai',
       passos: [
-        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta. É grátis, com um limite de vídeos por semana.',
+        'Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta.',
         'Na conversa, toque no clipe e anexe uma foto SUA no consultório, de frente, do peito para cima.',
         'Copie o prompt, cole junto com a foto e envie. Troque o gesto se quiser (por exemplo, "mostra o polegar para cima").',
       ],
