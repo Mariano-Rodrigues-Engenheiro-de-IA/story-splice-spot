@@ -87,7 +87,7 @@ export const estilos: Estilo[] = [
         'Cole na conversa do Muse e envie. Em poucos minutos o vídeo de 10 segundos fica pronto para baixar.',
       ],
       prompt: 'Gera agora, sem me perguntar nada, um vídeo vertical 9:16 de 10 segundos para o Instagram de um dentista. Estilo: animação 3D realista de material odontológico, fundo cinza-claro liso, luz de estúdio suave, sem pessoa, sem rosto, sem texto na tela e sem música. Uma cena só, com a câmera parada, vista de lado, mostrando um corte da gengiva rosa e do osso da mandíbula com um espaço vazio onde falta um dente, entre dois dentes naturais. Siga esta ordem exata: (1) de 0 a 3 segundos, um parafuso de implante de titânio prateado desce girando e entra no osso; (2) de 3 a 6 segundos, um pilar de metal se encaixa em cima do parafuso; (3) de 6 a 10 segundos, uma coroa branca de porcelana desce e encaixa no pilar, ficando alinhada com os dois dentes vizinhos. Não mude o ângulo da câmera, não corte para outra cena e não mostre a boca inteira.',
-      dica: 'Funciona melhor com UMA cena, câmera parada e a ordem em segundos, como está no prompt. Implante e restauração de cárie saem bem nesse estilo. Para lente de contato, use os estilos Cinema.',
+      dica: 'Funciona melhor com UMA cena, câmera parada e a ordem em segundos, como está no prompt. Implante e restauração de cárie saem bem nesse estilo. Para lente de contato, use os estilos "Lentes de contato".',
     },
   },
   {
@@ -118,7 +118,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'dent-lente-narrado',
-    nome: 'Cinema narrado',
+    nome: 'Lentes de contato - narrado',
     grupo: 'voce',
     ias: ['muse'],
     instrucao: '',
@@ -145,7 +145,7 @@ export const estilos: Estilo[] = [
   },
   {
     id: 'dent-lente-trilha',
-    nome: 'Cinema com trilha',
+    nome: 'Lentes de contato - sem narração',
     grupo: 'voce',
     ias: ['muse'],
     instrucao: '',
