@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, Box, Check, ChevronDown, ChevronRight, Download, Film, Fingerprint, FolderClosed, Loader2, Mic, Music, PanelLeft, Play, Plus, Search, Shapes, ShieldCheck, SlidersHorizontal, Sparkles, SquarePen, Type, Rocket } from 'lucide-react';
+import { ArrowDown, ArrowUp, Box, Check, ChevronDown, ChevronRight, Download, Film, Fingerprint, FolderClosed, Loader2, Mic, Music, PanelLeft, Play, Plus, Search, Shapes, ShieldCheck, SlidersHorizontal, Sparkles, SquarePen, Type, Rocket, MousePointerClick } from 'lucide-react';
 import { LogoChatGPT, LogoClaude, LogoWhatsApp } from '@/components/marcas-ia';
 import { siteConfig } from '@/lib/site-config';
 import { eventoProprio } from '@/lib/pixel';
@@ -65,12 +65,13 @@ const passosEditar = [
 const pedidoEditar = 'Tira as pausas, põe legenda e mostra na tela o que eu explicar';
 /** Os mesmos passos sem ChatGPT nem Claude, para a página que promete gerar com IA e começar grátis. */
 const passosGratis = [
-  { titulo: 'Siga a aula do Modo Editor', linha: 'Do zero, começando pelas opções gratuitas.' },
-  { titulo: 'Diga o que quer mostrar', linha: 'Em português, do seu jeito.' },
-  { titulo: 'A IA faz o vídeo', linha: 'Roteiro, cenas, narração e edição.' },
+  { titulo: 'Escolha o tratamento', linha: 'Lente, implante, canal, clareamento, aparelho…' },
+  { titulo: 'Peça o vídeo em português', linha: 'Sem gravar nada e sem precisar aparecer.' },
+  { titulo: 'A IA cria tudo do zero', linha: 'Roteiro, cenas, narração e edição.' },
   { titulo: 'Receba pronto pra postar', linha: 'É só postar no Instagram.' },
 ];
-const pedidoGratis = 'Faz um vídeo explicando o tratamento, com narração e cenas em 3D';
+const pedidoGratis = 'Cria um vídeo explicando a lente de contato, com roteiro, cenas e narração';
+const TRATAMENTOS = ['Implante', 'Canal', 'Lente de contato', 'Clareamento', 'Aparelho'];
 
 /* Efeitos sonoros do "Como funciona", feitos no próprio navegador (sem arquivo): tecla, tique da lista, sininho e vush.
    O navegador só libera som depois que a pessoa toca na página (por exemplo, no vídeo); até lá, fica tudo em silêncio. */
@@ -235,8 +236,8 @@ export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | und
   return (
     <section className="section container p2-como" id="como-funciona">
       <div className="section-heading reveal">
-        <h2>Como funciona a <em>edição com IA?</em></h2>
-        <p>{semIAs ? 'Você diz o que quer mostrar e a IA faz o vídeo.' : 'Você instala uma vez. Depois, é só mandar o vídeo e pedir.'}</p>
+        {semIAs ? <h2>Como funciona o <em>novo método?</em></h2> : <h2>Como funciona a <em>edição com IA?</em></h2>}
+        <p>{semIAs ? 'Não é mais só edição: você escolhe o tratamento e a IA cria o vídeo do zero, sem você gravar nada.' : 'Você instala uma vez. Depois, é só mandar o vídeo e pedir.'}</p>
       </div>
       <div className="p2-como-corpo reveal" ref={caixa}>
         <ol className="p2-etapas" aria-label="Passos">
@@ -252,8 +253,8 @@ export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | und
         <div className="p2-etapa-textos" aria-live="polite">{passos.map((p, i) => <div key={p.titulo} className={`p2-etapa-texto ${i === passo ? 'on' : ''}`} aria-hidden={i !== passo}><strong>{i + 1}. {p.titulo}</strong><span>{p.linha}</span></div>)}</div>
         <div className={`p2-cena passo-${passo}`} ref={cena} style={{ height: Math.round(434 * escala + 108), ['--mac-h' as string]: `${Math.round(434 * escala)}px` }}>
           {/* MacBook Pro (devices.css, MIT) com a tela no estilo do chat do Claude: o pedido e a IA editando, sem mostrar o resultado */}
-          {passo === 0 && inst === 0 && <span className="p2-voa" aria-hidden="true"><span className="brand-icon"><Play /><span className="brand-dot" /></span>Modo Editor</span>}
-          <span className={`p2-instalado ${passo === 0 && inst === 2 ? 'on' : ''}`} aria-hidden={!(passo === 0 && inst === 2)}><Check size={14} /> Modo Editor instalado</span>
+          {!semIAs && passo === 0 && inst === 0 && <span className="p2-voa" aria-hidden="true"><span className="brand-icon"><Play /><span className="brand-dot" /></span>Modo Editor</span>}
+          <span className={`p2-instalado ${passo === 0 && inst === 2 ? 'on' : ''}`} aria-hidden={!(passo === 0 && inst === 2)}><Check size={14} /> {semIAs ? 'Tratamento escolhido' : 'Modo Editor instalado'}</span>
           <div className="p2-mac" aria-hidden="true">
             {!semIAs && <span className="p2-mac-ias"><LogoChatGPT /><small>ou</small><LogoClaude /></span>}
             <div className="device device-macbook-pro" style={{ transform: `scale(${escala})` }}>
@@ -280,6 +281,16 @@ export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | und
                       <div className="p2-cl-inicio">
                         <p className="p2-cl-saudacao">Boa tarde, Mariano</p>
                         <div className="p2-cl-entrada p2-cl-entrada-inicio"><span className="p2-cl-placeholder">Pergunte qualquer coisa</span><span className="p2-cl-barra"><Plus /><Mic className="p2-cl-mic" /><i><ArrowUp /></i></span></div>
+                        {semIAs ? (
+                        <div className={`p2-cl-instalando p2-cl-trat fase-${inst}`}>
+                          <span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>
+                          <div>
+                            <b>Qual tratamento você quer explicar?</b>
+                            <span className="p2-trat-chips">{TRATAMENTOS.map(t => <i key={t} className={t === 'Lente de contato' && inst >= 1 ? 'on' : ''}>{t}</i>)}</span>
+                          </div>
+                          <span className="p2-cl-instalando-ok">{inst === 2 ? <Check /> : <MousePointerClick />}</span>
+                        </div>
+                        ) : (
                         <div className={`p2-cl-instalando fase-${inst}`}>
                           <span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>
                           <div>
@@ -288,19 +299,20 @@ export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | und
                           </div>
                           <span className="p2-cl-instalando-ok">{inst === 2 ? <Check /> : <Loader2 className="p2-girando" />}</span>
                         </div>
+                        )}
                       </div>
                     ) : (
                     <div className="p2-cl-conversa">
                       <div className="p2-cl-coluna">
                         <div className="p2-cl-voce">
-                          <span className="p2-cl-anexo"><img src={capa(siteConfig.videos.cenas.aoVivoBruto)} alt="" width={14} height={25} /><span><b>gravacao.mp4</b><small>MP4 · 2:14</small></span></span>
+                          {!semIAs && <span className="p2-cl-anexo"><img src={capa(siteConfig.videos.cenas.aoVivoBruto)} alt="" width={14} height={25} /><span><b>gravacao.mp4</b><small>MP4 · 2:14</small></span></span>}
                           {letras > 0 && <p>{pedido.slice(0, letras)}{letras < pedido.length && <i className="caret" />}</p>}
                         </div>
                         {passo >= 2 && (
                           <div className="p2-cl-ia">
-                            <p>{passo === 2 ? 'Combinado! Estou editando o seu vídeo agora.' : 'Pronto! O seu vídeo está editado e salvo na pasta.'}</p>
+                            <p>{passo === 2 ? (semIAs ? 'Combinado! Estou criando o seu vídeo agora.' : 'Combinado! Estou editando o seu vídeo agora.') : (semIAs ? 'Pronto! O seu vídeo está criado e salvo na pasta.' : 'Pronto! O seu vídeo está editado e salvo na pasta.')}</p>
                             <ul>
-                              {['Ouvi a gravação inteira', 'Cortei as pausas e os erros', 'Coloquei a legenda', 'Coloquei na tela o que você explicou'].map((t, i) => {
+                              {(semIAs ? ['Escrevi o roteiro', 'Criei as cenas', 'Gravei a narração', 'Montei o vídeo com trilha'] : ['Ouvi a gravação inteira', 'Cortei as pausas e os erros', 'Coloquei a legenda', 'Coloquei na tela o que você explicou']).map((t, i) => {
                                 const feito = passo === 3 || carga >= (i + 1) * 24;
                                 const agora = passo === 2 && !feito && carga >= i * 24;
                                 return <li key={t} className={feito ? 'ok' : agora ? 'agora' : ''}>{feito ? <Check /> : agora ? <Loader2 className="p2-girando" /> : <i />}{t}</li>;
@@ -529,7 +541,7 @@ export function ComeceGratis() {
   return (
     <section className="section container" id="qual-ia">
       <div className="section-heading reveal">
-        <h2>Pode começar <em>grátis.</em></h2>
+        <h2>Te ensino a usar <em>IAs gratuitas.</em></h2>
         <p>Você não precisa assinar nenhuma IA para fazer os seus primeiros vídeos.</p>
       </div>
       <div className="reveal">

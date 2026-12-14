@@ -1241,6 +1241,11 @@ body:has(.pro) { background: oklch(.972 .006 85); }
 :is(.pro2, .geral) .p2-cl-instalando .p2-cl-carga { width: 100%; margin-top: 4px; }
 :is(.pro2, .geral) .p2-cl-instalando .p2-cl-carga i { transition: width .35s ease-out; background: var(--ready); }
 :is(.pro2, .geral) .p2-cl-instalando-ok { flex: none; width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--ready); }
+:is(.pro2, .geral) .p2-cl-trat { opacity: 1; transform: none; }
+:is(.pro2, .geral) .p2-trat-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+:is(.pro2, .geral) .p2-trat-chips i { font-style: normal; font-size: 6px; font-weight: 600; padding: 2px 5px; border-radius: 99px; border: .5px solid rgba(0, 0, 0, .14); color: #444; background: #fafafa; transition: background .25s, color .25s, border-color .25s; }
+:is(.pro2, .geral) .p2-trat-chips i.on { background: var(--ready); border-color: var(--ready); color: #fff; }
+:is(.pro2, .geral) .p2-cl-trat.fase-0 .p2-cl-instalando-ok { background: #e9e9ee; color: #555; }
 :is(.pro2, .geral) .p2-cl-instalando.fase-1 .p2-cl-instalando-ok { background: transparent; color: var(--ready); }
 :is(.pro2, .geral) .p2-cl-instalando-ok svg { width: 8px; height: 8px; }
 :is(.pro2, .geral) .p2-voa { position: absolute; z-index: 5; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 14px; background: #fff; color: var(--foreground); font-size: 15px; font-weight: 800; white-space: nowrap; box-shadow: 0 16px 30px -12px rgba(10, 20, 40, .45); border: 1px solid var(--border); animation: p2-voa .65s cubic-bezier(.45, .05, .35, 1) both; pointer-events: none; }
