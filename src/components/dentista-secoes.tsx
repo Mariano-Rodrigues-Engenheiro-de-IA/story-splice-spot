@@ -147,9 +147,9 @@ export function FotosViramVideos() {
 /* ───────────── 2b. Anuncie mais (no lugar do "E o vídeo do seu anúncio?") ───────────── */
 
 const ANUNCIOS = [
-  { video: `${V}/implantes.mp4`, nome: 'Anúncio 1' },
-  { video: `${V}/escaner-do-sorriso.mp4`, nome: 'Anúncio 2' },
-  { video: `${V}/antes-depois-lentes.mp4`, nome: 'Anúncio 3' },
+  { video: `${V}/dent-lente-completa.mp4`, nome: 'Anúncio 1' },
+  { video: `${V}/implantes.mp4`, nome: 'Anúncio 2' },
+  { video: `${V}/dent-5-tratamentos.mp4`, nome: 'Anúncio 3' },
 ];
 
 /** Três anúncios em leque: o da frente toca e eles trocam de lugar sozinhos. */
@@ -281,9 +281,9 @@ export function PrimeiroGuiado() {
 
 const MUDANCAS = [
   { titulo: 'Perfil com post novo toda semana', linha: 'Cada caso que você termina vira vídeo, sem depender de agência.', video: `${V}/analise-do-sorriso.mp4` },
-  { titulo: 'O paciente entende o tratamento', linha: 'A explicação em 3D mostra o que você faria na cadeira.', video: '/videos/cenas/dente.mp4' },
+  { titulo: 'O paciente entende o tratamento', linha: 'A explicação em 3D mostra o que você faria na cadeira.', video: `${V}/dent-5-tratamentos.mp4` },
   { titulo: 'Seu resultado vira vitrine', linha: 'O antes e depois ganha cara de vídeo profissional.', video: `${V}/antes-depois-lentes.mp4` },
-  { titulo: 'Padrão de clínica grande', linha: 'Vídeo com acabamento de agência, sem você abrir programa de edição.', video: `${V}/implantes.mp4` },
+  { titulo: 'Padrão de clínica grande', linha: 'Vídeo com acabamento de agência, sem você abrir programa de edição.', video: `${V}/dent-implante-passo.mp4` },
 ];
 
 function CartaoMuda({ titulo, linha, video, n }: { titulo: string; linha: string; video: string; n: number }) {
