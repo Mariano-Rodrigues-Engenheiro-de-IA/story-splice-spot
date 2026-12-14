@@ -380,7 +380,7 @@ function Muse() {
         <p className="mu-rodape-nome">{NOME}</p>
         <p>Guia independente, sem vínculo com a Meta. Muse, Instagram, Facebook e WhatsApp são marcas da Meta. Os resultados dependem do uso de cada pessoa.</p>
         <nav aria-label="Links legais">
-          <a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a href={siteConfig.legal.supportUrl.replace('Modo%20Editor', 'Conte%C3%BAdo%20Autom%C3%A1tico%20com%20Muse')}>Suporte</a>
+          <a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl.replace('Modo%20Editor', 'Conte%C3%BAdo%20Autom%C3%A1tico%20com%20Muse')}>Suporte</a>
         </nav>
         <small>© 2026 {NOME}</small>
       </footer>

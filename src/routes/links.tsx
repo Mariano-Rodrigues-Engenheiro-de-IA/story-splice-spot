@@ -72,7 +72,7 @@ function Links() {
           <p className="bio-sub">A IA edita os seus vídeos e o seu clone grava por você. Escolha por onde começar.</p>
         </header>
         <div className="bio-lista">{produtos.map(p => <Cartao key={p.id} p={p} href={hrefs[p.id] ?? p.destino} />)}</div>
-        {whats && <a className="bio-duvida" href={whats} target="_blank" rel="noopener noreferrer" onClick={() => eventoProprio('Bio_WhatsApp', {}, false)}><MessageCircle aria-hidden="true" /> Dúvidas? Fale comigo no WhatsApp</a>}
+        {whats && <a className="bio-duvida zap-link" href={whats} target="_blank" rel="noopener noreferrer" onClick={() => eventoProprio('Bio_WhatsApp', {}, false)}><MessageCircle aria-hidden="true" /> Dúvidas? Fale comigo no WhatsApp</a>}
         <p className="bio-rodape">© 2026 {siteConfig.creator.name}</p>
       </main>
     </div>

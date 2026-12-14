@@ -115,8 +115,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       { children: codigoPixelMeta() },
       { children: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONTES)};document.head.appendChild(l)})()` },
-      // UTMify: guarda as UTMs de quem chegou pelo anúncio e passa para o link da Kiwify (é o script do painel deles, sem o embaralhamento)
-      { src: "https://cdn.utmify.com.br/scripts/utms/latest.js", async: true, defer: true, "data-utmify-prevent-xcod-sck": "", "data-utmify-prevent-subids": "" },
+      // UTMify: guarda as UTMs de quem chegou pelo anúncio e passa para o link da Kiwify (é o script do painel deles, sem o embaralhamento).
+      // Links do WhatsApp levam a classe "zap-link" e ficam de fora: a UTMify enfiava caracteres invisíveis depois do "O" de "Oi"
+      // para rastrear o anúncio, e no iPhone a mensagem chegava estragada ("O่่i! ...") (14/12/2026).
+      { src: "https://cdn.utmify.com.br/scripts/utms/latest.js", async: true, defer: true, "data-utmify-prevent-xcod-sck": "", "data-utmify-prevent-subids": "", "data-utmify-ignore-classes": "zap-link" },
     ],
   }),
   shellComponent: RootShell,

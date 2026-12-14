@@ -10,7 +10,7 @@ import { siteConfig } from '@/lib/site-config';
 export const ATUALIZADO_EM = '1º de dezembro de 2026';
 
 export function LinkSuporte({ children = 'suporte no WhatsApp' }: { children?: ReactNode }) {
-  return <a href={siteConfig.legal.supportUrl} target="_blank" rel="noopener noreferrer">{children}</a>;
+  return <a className="zap-link" href={siteConfig.legal.supportUrl} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
 export function PaginaLegal({ titulo, intro, children }: { titulo: string; intro: ReactNode; children: ReactNode }) {
@@ -27,7 +27,7 @@ export function PaginaLegal({ titulo, intro, children }: { titulo: string; intro
     </main>
     <footer className="footer"><div className="container">
       <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>
-      <nav className="footer-links" aria-label="Links legais"><a href="/termos">Termos de uso</a>·<a href="/privacidade">Política de privacidade</a>·<a href={siteConfig.legal.supportUrl}>Suporte</a></nav>
+      <nav className="footer-links" aria-label="Links legais"><a href="/termos">Termos de uso</a>·<a href="/privacidade">Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl}>Suporte</a></nav>
       <p className="copyright">© 2026 Modo Editor</p>
     </div></footer>
   </div>;

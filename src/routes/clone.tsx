@@ -65,7 +65,7 @@ function Clone() {
     <footer className="cv-rodape">
       <p className="clone-vendas-marca"><img src="/img/clone/icone.webp" width={26} height={26} alt="" />Modo Clone</p>
       <p>A ferramenta usada para criar o clone é de outra empresa e tem planos próprios. Este curso é independente e não promete resultados.</p>
-      <nav aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a href={siteConfig.legal.supportUrl.replace('Modo%20Editor', 'Modo%20Clone')}>Suporte</a></nav>
+      <nav aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl.replace('Modo%20Editor', 'Modo%20Clone')}>Suporte</a></nav>
       <small>© 2026 Modo Clone</small>
     </footer>
     <BarraClone />

@@ -569,7 +569,7 @@ export function Fecho({ preco, precoDe = 0, frase, textoBotao, href = '#oferta',
         {precoDe > preco && <s className="clone-preco-de">de {brl(precoDe)}</s>}
         <strong>{brl(preco)}</strong><span>{parcela > 0 ? <>ou 12x de {brl(parcela)} no cartão · </> : null}pagamento único, sem mensalidade</span>
       </div>
-      <a href={href} className={`clone-sim${sobe ? ' clone-sim-sobe' : ''}`} target={!sobe && href.includes('whatsapp') ? '_blank' : undefined} rel={!sobe ? 'noopener noreferrer' : undefined} onClick={e => aoClicar?.(e.currentTarget)}>{textoBotao} {sobe ? <ArrowUp aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}</a>
+      <a href={href} className={`clone-sim${sobe ? ' clone-sim-sobe' : ''}${href.includes('whatsapp') ? ' zap-link' : ''}`} target={!sobe && href.includes('whatsapp') ? '_blank' : undefined} rel={!sobe ? 'noopener noreferrer' : undefined} onClick={e => aoClicar?.(e.currentTarget)}>{textoBotao} {sobe ? <ArrowUp aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}</a>
       <p className="clone-garantia"><ShieldCheck aria-hidden="true" />7 dias de garantia. Se não gostar, você pede o reembolso.</p>
     </div>
   </section>;
