@@ -64,9 +64,11 @@ export type Nicho = {
   /** depoimentos só com o nome da pessoa, sem a profissão */
   depoimentosNeutros?: boolean;
   /** "O que você vai receber" com a área em níveis e as capas do catálogo deste nicho */
-  recebe?: { niveis: boolean; catalogo?: { capas: string[]; texto: string } };
+  recebe?: { niveis: boolean; catalogo?: { capas: string[]; texto: string }; principal?: string };
   /** itens da oferta [título, texto] (vazio = os da /pro2) */
   ofertaItens?: string[][];
+  /** a página não pede ChatGPT nem Claude pagos: promessa = gerar com IA e começar grátis (sem logos das IAs, sem "plano pago") */
+  iaGratis?: boolean;
 };
 
 export const nichoPadrao: Nicho = {

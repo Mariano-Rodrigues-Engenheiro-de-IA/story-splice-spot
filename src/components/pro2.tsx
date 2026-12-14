@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, Box, Check, ChevronDown, ChevronRight, Download, Film, Fingerprint, FolderClosed, Loader2, Mic, Music, PanelLeft, Play, Plus, Search, Shapes, ShieldCheck, SlidersHorizontal, Sparkles, SquarePen, Type } from 'lucide-react';
+import { ArrowDown, ArrowUp, Box, Check, ChevronDown, ChevronRight, Download, Film, Fingerprint, FolderClosed, Loader2, Mic, Music, PanelLeft, Play, Plus, Search, Shapes, ShieldCheck, SlidersHorizontal, Sparkles, SquarePen, Type, Rocket } from 'lucide-react';
 import { LogoChatGPT, LogoClaude, LogoWhatsApp } from '@/components/marcas-ia';
 import { siteConfig } from '@/lib/site-config';
 import { eventoProprio } from '@/lib/pixel';
@@ -56,13 +56,21 @@ export function Celular({ children, className = '', escura = true, ...resto }: R
 
 /* ───────────── 1. Como funciona? (pedido e edição no notebook, vídeo pronto no celular; anda sozinho) ───────────── */
 
-const passos = [
+const passosEditar = [
   { titulo: 'Instale o Modo Editor no ChatGPT ou no Claude', linha: 'Uma vez só, seguindo a aula.' },
   { titulo: 'Mande o vídeo e peça o que quer', linha: 'No ChatGPT ou no Claude, pelo computador.' },
   { titulo: 'A IA edita sozinha', linha: 'Você pode sair e ir trabalhar.' },
   { titulo: 'Receba pronto pra postar', linha: 'É só passar pro celular e postar.' },
 ];
-const pedido = 'Tira as pausas, põe legenda e mostra na tela o que eu explicar';
+const pedidoEditar = 'Tira as pausas, põe legenda e mostra na tela o que eu explicar';
+/** Os mesmos passos sem ChatGPT nem Claude, para a página que promete gerar com IA e começar grátis. */
+const passosGratis = [
+  { titulo: 'Siga a aula do Modo Editor', linha: 'Do zero, começando pelas opções gratuitas.' },
+  { titulo: 'Diga o que quer mostrar', linha: 'Em português, do seu jeito.' },
+  { titulo: 'A IA faz o vídeo', linha: 'Roteiro, cenas, narração e edição.' },
+  { titulo: 'Receba pronto pra postar', linha: 'É só postar no Instagram.' },
+];
+const pedidoGratis = 'Faz um vídeo explicando o tratamento, com narração e cenas em 3D';
 
 /* Efeitos sonoros do "Como funciona", feitos no próprio navegador (sem arquivo): tecla, tique da lista, sininho e vush.
    O navegador só libera som depois que a pessoa toca na página (por exemplo, no vídeo); até lá, fica tudo em silêncio. */
@@ -172,8 +180,10 @@ function FeedCelular({ ativo, perto, feed = FEED }: { ativo: boolean; perto: boo
 }
 
 /** `feed`: os vídeos prontos que o celular mostra no passo 4 (vazio = um de cada profissão). */
-export function ComoFunciona({ feed }: { feed?: ItemFeed[] | undefined } = {}) {
+export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | undefined; /** sem os logos do ChatGPT e do Claude */ semIAs?: boolean } = {}) {
   const lista = feed?.length ? feed : FEED;
+  const passos = semIAs ? passosGratis : passosEditar;
+  const pedido = semIAs ? pedidoGratis : pedidoEditar;
   const [caixa, naTela] = useNaTela<HTMLDivElement>('0px 0px 120px 0px');
   const [passo, setPasso] = useState(0);
   const cena = useRef<HTMLDivElement>(null);
@@ -226,7 +236,7 @@ export function ComoFunciona({ feed }: { feed?: ItemFeed[] | undefined } = {}) {
     <section className="section container p2-como" id="como-funciona">
       <div className="section-heading reveal">
         <h2>Como funciona a <em>edição com IA?</em></h2>
-        <p>Você instala uma vez. Depois, é só mandar o vídeo e pedir.</p>
+        <p>{semIAs ? 'Você diz o que quer mostrar e a IA faz o vídeo.' : 'Você instala uma vez. Depois, é só mandar o vídeo e pedir.'}</p>
       </div>
       <div className="p2-como-corpo reveal" ref={caixa}>
         <ol className="p2-etapas" aria-label="Passos">
@@ -245,7 +255,7 @@ export function ComoFunciona({ feed }: { feed?: ItemFeed[] | undefined } = {}) {
           {passo === 0 && inst === 0 && <span className="p2-voa" aria-hidden="true"><span className="brand-icon"><Play /><span className="brand-dot" /></span>Modo Editor</span>}
           <span className={`p2-instalado ${passo === 0 && inst === 2 ? 'on' : ''}`} aria-hidden={!(passo === 0 && inst === 2)}><Check size={14} /> Modo Editor instalado</span>
           <div className="p2-mac" aria-hidden="true">
-            <span className="p2-mac-ias"><LogoChatGPT /><small>ou</small><LogoClaude /></span>
+            {!semIAs && <span className="p2-mac-ias"><LogoChatGPT /><small>ou</small><LogoClaude /></span>}
             <div className="device device-macbook-pro" style={{ transform: `scale(${escala})` }}>
               <div className="device-frame">
                 <div className="device-screen p2-claude">
@@ -509,6 +519,26 @@ export function QualIA2({ extra }: { extra?: React.ReactNode } = {}) {
         </div>
         <p className="p2-ias-nota">Você edita no computador (Mac ou Windows). O celular serve pra gravar.</p>
         {extra && <p className="p2-ias-extra">{extra}</p>}
+      </div>
+    </section>
+  );
+}
+
+/** No lugar do "Qual IA você vai usar?" quando a página promete começar grátis: nenhuma IA paga é exigida. */
+export function ComeceGratis() {
+  return (
+    <section className="section container" id="qual-ia">
+      <div className="section-heading reveal">
+        <h2>Pode começar <em>grátis.</em></h2>
+        <p>Você não precisa assinar nenhuma IA para fazer os seus primeiros vídeos.</p>
+      </div>
+      <div className="reveal">
+        <div className="p2-ias">
+          <div className="p2-ia"><Sparkles /><div><strong>Opções gratuitas</strong><span>Pra começar <b>hoje</b></span></div></div>
+          <span className="p2-ias-ou" aria-hidden="true">e</span>
+          <div className="p2-ia"><Rocket /><div><strong>Opções avançadas</strong><span>Quando quiser <b>ir além</b></span></div></div>
+        </div>
+        <p className="p2-ias-nota">No curso eu te mostro o caminho inteiro, passo a passo, das opções gratuitas às mais avançadas.</p>
       </div>
     </section>
   );

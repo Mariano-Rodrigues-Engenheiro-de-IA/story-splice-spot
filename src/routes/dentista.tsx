@@ -24,7 +24,8 @@ const nicho: Nicho = {
     { src: `${V}/antes-depois-lentes.mp4`, profissao: 'Antes e depois', emoji: '✨' },
   ],
   titulo: ['Eleve o nível do conteúdo', 'da sua clínica odontológica.'],
-  frase: 'O Modo Editor coloca um editor de vídeo dentro do ChatGPT ou do Claude. Você grava no consultório e pede: ele corta, legenda e mostra na tela o que você explica, como a lente em 3D e o antes e depois, com trilha e efeitos.',
+  iaGratis: true, // 13/12: o método não exige ChatGPT nem Claude pagos; a promessa é gerar com IA e começar grátis
+  frase: 'Você escolhe o tratamento e a IA gera o vídeo pronto pra postar: roteiro, cenas, narração e edição, como a lente em 3D e o antes e depois. E dá pra começar grátis, sem assinar nenhuma IA.',
   publico: 'Dentistas',
   galeriaPrimeiro: 'Explicação em 3D',
   nome: 'Dentista',
@@ -32,8 +33,8 @@ const nicho: Nicho = {
   regra: '',
   duvida: ['Serve para a minha especialidade?', 'Serve: lente, implante, ortodontia, alinhador, clareamento, harmonização e clínica geral. Você grava explicando o seu tratamento ou manda as fotos do antes e depois, e a IA monta o vídeo pronto.'],
   duvidasExtras: [
-    ['A minha secretária ou o meu social media pode usar?', 'Pode. Quem estiver com o ChatGPT ou o Claude da clínica edita os vídeos.'],
-    ['Serve para o vídeo do anúncio?', 'Serve. Você grava, pede a edição e sobe no anúncio. Quando o vídeo cansar, pede uma versão nova com outro começo.'],
+    ['A minha secretária ou o meu social media pode usar?', 'Pode. Quem cuida do Instagram da clínica segue as aulas e faz os vídeos com a IA.'],
+    ['Serve para o vídeo do anúncio?', 'Serve. A IA faz o vídeo e você sobe no anúncio. Quando ele cansar, pede uma versão nova com outro começo.'],
   ],
   estilos: {
     titulo: ['Vídeos de odontologia', 'editados com IA.'],
@@ -56,22 +57,23 @@ const nicho: Nicho = {
     niveis: true,
     catalogo: {
       capas: ['/videos/catalogo/antes-e-depois-dentes.webp', `${V}/lente-por-lente.webp`, `${V}/analise-do-sorriso.webp`, `${V}/escaner-do-sorriso.webp`, '/videos/cenas/dente.webp'],
-      texto: 'Mais de 10 estilos de edição, cada um com vídeo de exemplo, do antes e depois do sorriso à explicação em 3D. Você escolhe o estilo, toca em Usar e o pedido já sai pronto: é só colar na sua IA e ela edita o seu vídeo naquele estilo.',
+      texto: 'Mais de 10 estilos de vídeo, cada um com vídeo de exemplo, do antes e depois do sorriso à explicação em 3D. Você escolhe o estilo, toca em Usar e o pedido já sai pronto: é só colar na IA e ela faz o seu vídeo naquele estilo.',
     },
+    principal: 'O passo a passo pra gerar os vídeos da sua clínica com IA: roteiro, cenas, narração e edição. Você começa pelas opções gratuitas e vai até as mais avançadas, no seu ritmo.',
   },
   ofertaItens: [
-    ['Modo Editor: o editor dentro da sua IA', 'Você coloca no ChatGPT ou no Claude uma vez e ele edita todos os seus vídeos.'],
+    ['Modo Editor: vídeos da clínica com IA', 'O passo a passo pra gerar os seus vídeos com IA, começando pelas opções gratuitas.'],
     ['Videoaulas que te guiam do zero', 'Curtas, tela por tela, até o seu primeiro vídeo pronto.'],
-    ['Catálogo de Estilos', 'Mais de 10 estilos com vídeo de exemplo: você escolhe um e a IA edita o seu vídeo naquele estilo.'],
+    ['Catálogo de Estilos', 'Mais de 10 estilos com vídeo de exemplo: você escolhe um e a IA faz o seu vídeo naquele estilo.'],
     ['Primeiro vídeo guiado no WhatsApp', 'Você me manda a sua gravação e eu te oriento no que pedir, até ele sair pronto.'],
-    ['Acesso na hora', 'Liberado assim que o pagamento é aprovado. Você precisa de computador e do plano da sua IA.'],
+    ['Acesso na hora', 'Liberado assim que o pagamento é aprovado. Dá pra começar grátis, sem assinar nenhuma IA.'],
   ],
 };
 
 export const Route = createFileRoute('/dentista')({
   head: () => ({ meta: [
     { title: 'Modo Editor — Eleve o nível do conteúdo da sua clínica odontológica.' },
-    { name: 'description', content: `Você grava no consultório e a IA devolve o vídeo pronto: a lente em 3D, o antes e depois, legenda e trilha. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
+    { name: 'description', content: `A IA gera os vídeos da sua clínica: a lente em 3D, o antes e depois, com roteiro, narração e edição. Comece grátis. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
     { property: 'og:title', content: 'Eleve o nível do conteúdo da sua clínica odontológica.' },
     { property: 'og:description', content: `Modo Editor para dentistas: R$ ${siteConfig.price}, pagamento único.` },
     { property: 'og:type', content: 'website' },

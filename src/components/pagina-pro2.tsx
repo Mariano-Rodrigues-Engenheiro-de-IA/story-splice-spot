@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { VslPlayer } from '@/components/vsl-player';
 import { Creator, useReveal } from '@/components/landing-pro';
-import { ComoFunciona, CustoHoje, Faixas, LinhaDoPreco, Mudou, ProvaSocial, QualIA2, RegraConselho, Saidas, Segure, SubAlemDoBasico, tituloAlemDoBasico } from '@/components/pro2';
+import { ComeceGratis, ComoFunciona, CustoHoje, Faixas, LinhaDoPreco, Mudou, ProvaSocial, QualIA2, RegraConselho, Saidas, Segure, SubAlemDoBasico, tituloAlemDoBasico } from '@/components/pro2';
 import { WhatYouGet } from '@/components/landing-extras';
 import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
@@ -77,16 +77,22 @@ const offerItems = [
   ['Acesso na hora', 'Liberado assim que o pagamento é aprovado. Você precisa de computador e do plano da sua IA.'],
 ];
 
-function Offer({ itens = offerItems, faixas }: { itens?: string[][] | undefined; faixas?: string[] | undefined }) {
+function Offer({ itens = offerItems, faixas, iaGratis = false }: { itens?: string[][] | undefined; faixas?: string[] | undefined; iaGratis?: boolean }) {
   const venda = useContext(Venda);
-  return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>Pagamento único. Vídeos sem limite. 7 dias de garantia.</p></div>
-    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>Modo Editor</h3><p>O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
+  return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>{iaGratis ? 'Pagamento único. Começa com IA grátis. 7 dias de garantia.' : 'Pagamento único. Vídeos sem limite. 7 dias de garantia.'}</p></div>
+    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>Modo Editor</h3><p>{iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje'}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
       <div className="offer-price"><p className="preco-rotulo">{siteConfig.priceAfterLaunch ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup><Odometro valor={siteConfig.pro.price} de={siteConfig.priceAfterLaunch || siteConfig.pro.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton label="Quero o Modo Editor" className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
       <div className="guarantee"><SpinningSeal /><div><strong>Garantia de 7 dias</strong><p>Testou e não era pra você? Peça o reembolso dentro de 7 dias e receba tudo de volta.</p></div></div></div>
     <Faixas sempre palavras={faixas} />
     {siteConfig.servico.ativo && siteConfig.whatsapp && <aside className="delegar reveal"><div><strong>Prefere delegar?</strong><p>A nossa equipe edita pra você. Manda a gravação e recebe pronto.</p></div><a className="delegar-link" href={linkServico()} target="_blank" rel="noopener noreferrer" onClick={() => { evento('Contact', { content_name: 'Edição por vídeo' }); eventoProprio('Servico_WhatsApp'); }}><MessageCircle size={15} /> Quero delegar</a></aside>}</section>;
 }
 
+/** Dúvidas da página que não pede IA paga: nada de plano do ChatGPT/Claude. */
+const faqGratis = [
+  ['Preciso pagar alguma IA?', 'Não. Você começa com opções gratuitas. Dentro do curso eu também te mostro as opções mais avançadas, pra quando quiser ir além.'],
+  ['O que exatamente eu estou comprando?', 'O passo a passo pra criar os vídeos da sua clínica com IA: as videoaulas, o Catálogo de Estilos e o seu primeiro vídeo guiado comigo no WhatsApp.'],
+  ['Preciso saber editar vídeo?', 'Não. Você diz o que quer mostrar, em português, e a IA faz. Quem nunca abriu um editor consegue usar.'],
+];
 const faqItems = [
   ['O que exatamente eu estou comprando?', 'Um treinamento pronto pro seu ChatGPT ou Claude, mais as videoaulas pra colocar ele lá e editar o primeiro vídeo. Depois disso, a sua IA edita os seus vídeos: você grava, manda e pede em português.'],
   ['Preciso saber editar vídeo?', 'Não. Você pede em português e a IA faz a edição. Quem nunca abriu um editor consegue usar.'],
@@ -200,7 +206,7 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: 
   useReveal();
   usePausaForaDaTela();
   useSempreNoTopo();
-  const duvidas = [...(nicho.duvida ? [nicho.duvida] : []), ...(nicho.duvidasExtras ?? []), ...faqItems];
+  const duvidas = [...(nicho.duvida ? [nicho.duvida] : []), ...(nicho.duvidasExtras ?? []), ...(nicho.iaGratis ? [...faqGratis, ...faqItems.filter(([q]) => /delegar|editam|acesso|gostar/i.test(q ?? ""))] : faqItems)];
   const [progress, setProgress] = useState(0);
   // a última palavra do título troca sozinha, como no "Vá treinar / almoçar…" da página geral
   const verbos = nicho.verbos;
@@ -238,21 +244,21 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: 
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
         {extra}
         <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} />
-        <ComoFunciona feed={nicho.feed} />
+        <ComoFunciona feed={nicho.feed} semIAs={!!nicho.iaGratis} />
         {depoisComo}
         {!nicho.semSegure && <Segure />}
         <div className="container"><CtaMeio /></div>
         {nicho.regraTitulo && nicho.regra && <RegraConselho titulo={nicho.regraTitulo} texto={nicho.regra} />}
-        <QualIA2 />
+        {nicho.iaGratis ? <ComeceGratis /> : <QualIA2 />}
         <Creator name={siteConfig.creator.name} photo={siteConfig.creator.photo} />
-        <WhatYouGet suporte niveis={!!nicho.recebe?.niveis} catalogo={nicho.recebe?.catalogo} />
+        <WhatYouGet suporte niveis={!!nicho.recebe?.niveis} catalogo={nicho.recebe?.catalogo} principal={nicho.recebe?.principal} />
         {nicho.custo && <CustoHoje {...nicho.custo} preco={siteConfig.pro.price} />}
-        <Offer itens={nicho.ofertaItens} faixas={nicho.faixas} />
+        <Offer itens={nicho.ofertaItens} faixas={nicho.faixas} iaGratis={!!nicho.iaGratis} />
         <section className="section container faq" id="duvidas"><div className="faq-intro reveal"><h2>Dúvidas <em>frequentes.</em></h2></div><Accordion type="single" collapsible className="faq-list">{duvidas.map(([question, answer], i) => <AccordionItem key={question} value={`question-${i}`}><AccordionTrigger>{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></section>
         <section className="lamp"><div className="lamp-light" aria-hidden="true"><span className="lamp-cone left" /><span className="lamp-cone right" /><span className="lamp-glow" /><span className="lamp-line" /></div><div className="lamp-content"><h2 className="p2-fim-titulo"><span>{nicho.fim?.[0] ?? 'Seu próximo vídeo pode sair hoje.'}</span><em>{nicho.fim?.[1] ?? 'A decisão é sua.'}</em></h2><PurchaseButton destino="checkout" /><p className="purchase-note">Pagamento único · 7 dias de garantia</p></div></section>
       </main>
     </div>
-    <footer className="footer"><div className="container"><Brand /><p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p><nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a href={siteConfig.legal.supportUrl}>Suporte</a></nav><p className="copyright">© 2026 Modo Editor</p></div></footer>
+    <footer className="footer"><div className="container"><Brand />{!nicho.iaGratis && <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>}<nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a href={siteConfig.legal.supportUrl}>Suporte</a></nav><p className="copyright">© 2026 Modo Editor</p></div></footer>
     <StickyBar />
     <WhatsAppButton />
   </div></Venda.Provider>;
