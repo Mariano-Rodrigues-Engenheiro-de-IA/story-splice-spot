@@ -236,7 +236,7 @@ export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | und
   return (
     <section className="section container p2-como" id="como-funciona">
       <div className="section-heading reveal">
-        {semIAs ? <h2>Como funciona o <em>novo método?</em></h2> : <h2>Como funciona a <em>edição com IA?</em></h2>}
+        {semIAs ? <h2>Como funciona o <em>método?</em></h2> : <h2>Como funciona a <em>edição com IA?</em></h2>}
         <p>{semIAs ? 'Não é mais só edição: você escolhe o tratamento e a IA cria o vídeo do zero, sem você gravar nada.' : 'Você instala uma vez. Depois, é só mandar o vídeo e pedir.'}</p>
       </div>
       <div className="p2-como-corpo reveal" ref={caixa}>
