@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, Box, Check, ChevronDown, ChevronRight, Download, Film, Fingerprint, FolderClosed, Loader2, Mic, Music, PanelLeft, Play, Plus, Search, Shapes, ShieldCheck, SlidersHorizontal, Sparkles, SquarePen, Type, Rocket, MousePointerClick } from 'lucide-react';
 import { LogoChatGPT, LogoClaude, LogoWhatsApp } from '@/components/marcas-ia';
 import { siteConfig } from '@/lib/site-config';
 import { eventoProprio } from '@/lib/pixel';
+import { IconeMarca, Marca } from '@/components/marca';
 
 /* Página /pro2 (9/11/2026, 2ª versão): tudo anda sozinho (nada de rolar para o lado nem rolagem presa),
    o celular tem proporção de celular de verdade e cada seção responde UMA pergunta do leigo. */
@@ -183,6 +184,7 @@ function FeedCelular({ ativo, perto, feed = FEED }: { ativo: boolean; perto: boo
 /** `feed`: os vídeos prontos que o celular mostra no passo 4 (vazio = um de cada profissão). */
 export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | undefined; /** sem os logos do ChatGPT e do Claude */ semIAs?: boolean } = {}) {
   const lista = feed?.length ? feed : FEED;
+  const marca = useContext(Marca);
   const passos = semIAs ? passosGratis : passosEditar;
   const pedido = semIAs ? pedidoGratis : pedidoEditar;
   const [caixa, naTela] = useNaTela<HTMLDivElement>('0px 0px 120px 0px');
@@ -274,7 +276,7 @@ export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | und
                   <div className="p2-cl-main">
                     <div className="p2-cl-topo">
                       <span className="p2-cl-titulo">Vídeo da semana <ChevronDown /></span>
-                      <span className={`p2-cl-modo ${instalado ? '' : 'oculto'}`}><Check />Modo Editor ativo</span>
+                      <span className={`p2-cl-modo ${instalado ? '' : 'oculto'}`}><Check />{marca.nome} ativo</span>
                       <span className="p2-cl-share">Compartilhar</span>
                     </div>
                     {passo === 0 ? (
@@ -283,7 +285,7 @@ export function ComoFunciona({ feed, semIAs = false }: { feed?: ItemFeed[] | und
                         <div className="p2-cl-entrada p2-cl-entrada-inicio"><span className="p2-cl-placeholder">Pergunte qualquer coisa</span><span className="p2-cl-barra"><Plus /><Mic className="p2-cl-mic" /><i><ArrowUp /></i></span></div>
                         {semIAs ? (
                         <div className={`p2-cl-instalando p2-cl-trat fase-${inst}`}>
-                          <span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>
+                          <IconeMarca />
                           <div>
                             <b>Qual tratamento você quer explicar?</b>
                             <span className="p2-trat-chips">{TRATAMENTOS.map(t => <i key={t} className={t === 'Lente de contato' && inst >= 1 ? 'on' : ''}>{t}</i>)}</span>
@@ -683,15 +685,16 @@ function VideoAberto({ src, nome, fechar }: { src: string; nome: string; fechar:
 
 /** `neutro` (/dentista, 9/12): só o nome da pessoa, sem a profissão (os alunos não são dentistas: nem mentira, nem verdade). */
 const nomeNeutro = (nome: string) => nome.replace(/^Professora? /, '');
-const quemNeutro = (quem: string) => /^Profissional/.test(quem) ? 'Aluno do Modo Editor' : quem.split(' · ')[0]!;
+const quemNeutro = (quem: string, nome = 'Modo Editor') => /^Profissional|^Aluno do Modo Editor/.test(quem) ? `Aluno do ${nome}` : quem.split(' · ')[0]!;
 export function ProvaSocial({ prints: lista, neutro = false }: { prints: { src: string; quem: string }[]; neutro?: boolean }) {
-  const prints = neutro ? lista.map(p => ({ ...p, quem: quemNeutro(p.quem) })) : lista;
+  const marca = useContext(Marca);
+  const prints = neutro ? lista.map(p => ({ ...p, quem: quemNeutro(p.quem, marca.nome) })) : lista;
   const [aberto, setAberto] = useState<Depo | null>(null);
   const [print, setPrint] = useState<string | null>(null);
   const fechar = () => { setAberto(null); setPrint(null); };
   return (
     <section className="p2-prova" id="depoimentos">
-      <div className="section container p2-prova-topo"><div className="section-heading reveal"><h2>Profissionais que já <em>usam o Modo Editor.</em></h2><p>Alunos reais do Modo Editor: o depoimento e o vídeo que eles editaram.</p></div></div>
+      <div className="section container p2-prova-topo"><div className="section-heading reveal"><h2>Profissionais que já <em>usam o {marca.nome}.</em></h2><p>Alunos reais do {marca.nome}: o depoimento e o vídeo que eles editaram.</p></div></div>
       <Esteira itens={DEPOIMENTOS} rotulo="Depoimentos em vídeo" render={(d, i, { copia, ativo, perto }) => (
         <li key={i} className="p2-depo" aria-hidden={copia || undefined}>
           <button type="button" className="p2-depo-tela" style={{ backgroundImage: `url(${capa(d.src)})` }}

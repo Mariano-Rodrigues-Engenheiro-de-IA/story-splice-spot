@@ -12,6 +12,7 @@ import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
 import { LogoChatGPT, LogoClaude } from '@/components/marcas-ia';
 import { Odometro } from '@/components/odometro';
+import { IconeMarca, Marca } from '@/components/marca';
 import { cliqueComprar, evento, eventoProprio, linkCheckout } from '@/lib/pixel';
 
 const brlCents = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
@@ -22,6 +23,8 @@ const Venda = createContext<{ url: string; parcela: number }>({ url: siteConfig.
 
 
 function Brand() {
+  const m = useContext(Marca);
+  if (m.logo) return <a href="#" className="brand brand-logo" aria-label={`${m.nome}, início`}><img src={m.logo} alt={m.nome} /></a>;
   return <a href="#" className="brand" aria-label="Modo Editor, início"><span className="brand-icon"><Play /><span className="brand-dot" /></span>Modo Editor</a>;
 }
 
@@ -34,8 +37,10 @@ function localDoBotao(el: HTMLElement) {
 
 /** Botão de compra. Acima da oferta ele desce até a oferta (a pessoa vê o pacote e a garantia antes de pagar);
  *  só o da oferta e o do fim da página abrem o checkout. */
-function PurchaseButton({ label = 'Quero o Modo Editor', className, destino = 'oferta' }: { label?: string; className?: string; destino?: 'oferta' | 'checkout' }) {
+function PurchaseButton({ label: rotulo, className, destino = 'oferta' }: { label?: string; className?: string; destino?: 'oferta' | 'checkout' }) {
   const venda = useContext(Venda);
+  const marca = useContext(Marca);
+  const label = rotulo ?? `Quero o ${marca.nome}`;
   const purchaseHref = venda.url || '#oferta';
   // o toque precisa de resposta: o botão afunda e mostra que o pagamento está abrindo
   const [abrindo, setAbrindo] = useState(false);
@@ -79,9 +84,10 @@ const offerItems = [
 
 function Offer({ itens = offerItems, faixas, iaGratis = false }: { itens?: string[][] | undefined; faixas?: string[] | undefined; iaGratis?: boolean }) {
   const venda = useContext(Venda);
+  const marca = useContext(Marca);
   return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>{iaGratis ? 'Pagamento único. Começa com IA grátis. 7 dias de garantia.' : 'Pagamento único. Vídeos sem limite. 7 dias de garantia.'}</p></div>
-    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><span className="brand-icon" aria-hidden="true"><Play /><span className="brand-dot" /></span>Modo Editor</h3><p>{iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje'}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
-      <div className="offer-price"><p className="preco-rotulo">{siteConfig.priceAfterLaunch ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup><Odometro valor={siteConfig.pro.price} de={siteConfig.priceAfterLaunch || siteConfig.pro.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton label="Quero o Modo Editor" className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
+    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><IconeMarca />{marca.nome}</h3><p>{iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje'}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
+      <div className="offer-price"><p className="preco-rotulo">{siteConfig.priceAfterLaunch ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup><Odometro valor={siteConfig.pro.price} de={siteConfig.priceAfterLaunch || siteConfig.pro.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
       <div className="guarantee"><SpinningSeal /><div><strong>Garantia de 7 dias</strong><p>Testou e não era pra você? Peça o reembolso dentro de 7 dias e receba tudo de volta.</p></div></div></div>
     <Faixas sempre palavras={faixas} />
     {siteConfig.servico.ativo && siteConfig.whatsapp && <aside className="delegar reveal"><div><strong>Prefere delegar?</strong><p>A nossa equipe edita pra você. Manda a gravação e recebe pronto.</p></div><a className="delegar-link zap-link" href={linkServico()} target="_blank" rel="noopener noreferrer" onClick={() => { evento('Contact', { content_name: 'Edição por vídeo' }); eventoProprio('Servico_WhatsApp'); }}><MessageCircle size={15} /> Quero delegar</a></aside>}</section>;
@@ -126,7 +132,8 @@ function StickyBar() {
     window.addEventListener('scroll', update, { passive: true }); update();
     return () => { observer.disconnect(); window.removeEventListener('scroll', update); };
   }, []);
-  return <div className={`sticky-bar ${show ? 'on' : ''}`} aria-hidden={!show}><div className="p2-barra-marca"><div><strong>Modo Editor</strong><p>7 dias de garantia</p></div></div><PurchaseButton label="Quero" className="sticky-button" /></div>;
+  const marca = useContext(Marca);
+  return <div className={`sticky-bar ${show ? 'on' : ''}`} aria-hidden={!show}><div className="p2-barra-marca"><div><strong>{marca.nome}</strong><p>7 dias de garantia</p></div></div><PurchaseButton label="Quero" className="sticky-button" /></div>;
 }
 
 /** Botão flutuante do WhatsApp, igual ao do checkout: logo redondo no canto, para quem ficou com dúvida. */
@@ -159,9 +166,10 @@ function WhatsAppButton() {
     window.addEventListener('scroll', checar, { passive: true });
     return () => { window.removeEventListener('scroll', checar); window.clearTimeout(some); };
   }, []);
+  const marca = useContext(Marca);
   if (!siteConfig.whatsapp) return null;
-  const href = `https://api.whatsapp.com/send?phone=${siteConfig.whatsapp}&text=${encodeURIComponent('Oi! Tenho uma dúvida sobre o Modo Editor.')}`;
-  return <a className={`whats zap-link ${on ? 'on' : ''}`} aria-hidden={!on} tabIndex={on ? 0 : -1} href={href} target="_blank" rel="noopener noreferrer" aria-label="Tirar dúvidas no WhatsApp" onClick={() => evento('Contact', { content_name: 'Modo Editor' })}>
+  const href = `https://api.whatsapp.com/send?phone=${siteConfig.whatsapp}&text=${encodeURIComponent(`Oi! Tenho uma dúvida sobre o ${marca.nome}.`)}`;
+  return <a className={`whats zap-link ${on ? 'on' : ''}`} aria-hidden={!on} tabIndex={on ? 0 : -1} href={href} target="_blank" rel="noopener noreferrer" aria-label="Tirar dúvidas no WhatsApp" onClick={() => evento('Contact', { content_name: marca.nome })}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="whats-verde" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#20b038" /><stop offset="1" stopColor="#60d66a" /></linearGradient></defs>
       <path fill="url(#whats-verde)" d="M12.051 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884Z" />
       <path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
@@ -223,7 +231,8 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: 
     return () => window.removeEventListener('scroll', scroll);
   }, []);
   const venda = nicho.checkout ?? { url: siteConfig.pro.checkoutUrl, parcela: siteConfig.pro.installmentValue };
-  return <Venda.Provider value={venda}><div className={`page pro pro2 ${nicho.slug ? `nicho-${nicho.slug}` : ''}`}>
+  const marca = nicho.marca ?? { nome: 'Modo Editor' };
+  return <Marca.Provider value={marca}><Venda.Provider value={venda}><div className={`page pro pro2 ${nicho.slug ? `nicho-${nicho.slug}` : ''}`}>
     <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
     <div className="hero-wrap">
       <header className="site-header container"><Brand />{!nicho.semMenu && <nav className="nav" aria-label="Seções da página"><a href="#exemplos">Exemplos</a><a href="#como-funciona">Como funciona</a><a href="#oferta">Comprar</a></nav>}</header>
@@ -258,8 +267,8 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: 
         <section className="lamp"><div className="lamp-light" aria-hidden="true"><span className="lamp-cone left" /><span className="lamp-cone right" /><span className="lamp-glow" /><span className="lamp-line" /></div><div className="lamp-content"><h2 className="p2-fim-titulo"><span>{nicho.fim?.[0] ?? 'Seu próximo vídeo pode sair hoje.'}</span><em>{nicho.fim?.[1] ?? 'A decisão é sua.'}</em></h2><PurchaseButton destino="checkout" /><p className="purchase-note">Pagamento único · 7 dias de garantia</p></div></section>
       </main>
     </div>
-    <footer className="footer"><div className="container"><Brand />{!nicho.iaGratis && <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>}<nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl}>Suporte</a></nav><p className="copyright">© 2026 Modo Editor</p></div></footer>
+    <footer className="footer"><div className="container"><Brand />{!nicho.iaGratis && <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>}<nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl}>Suporte</a></nav><p className="copyright">© 2026 {marca.nome}</p></div></footer>
     <StickyBar />
     <WhatsAppButton />
-  </div></Venda.Provider>;
+  </div></Venda.Provider></Marca.Provider>;
 }

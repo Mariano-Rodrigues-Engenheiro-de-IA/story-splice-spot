@@ -3327,3 +3327,8 @@ html:has(.geral) { scroll-padding-top: 0; }
 .cl-baixar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; padding: 13px 16px; border-radius: 12px; background: #2f7d5b; color: #fff; font-size: 15px; font-weight: 800; text-decoration: none; }
 .cl-baixar svg { width: 18px; height: 18px; }
 .cl-baixar-nota { margin: 8px 0 0; color: var(--cl-mudo); font-size: 12.5px; line-height: 1.45; text-align: center; }
+
+/* 14/12: logo do Insta Odonto na /dentista (imagem no lugar do play + texto do Modo Editor) */
+.brand-logo img { display: block; height: 26px; width: auto; }
+@media (max-width: 760px) { .brand-logo img { height: 22px; } .footer .brand-logo img { height: 18px; } }
+img.marca-icone { padding: 0; background: none; box-shadow: none; transform: none; object-fit: contain; }

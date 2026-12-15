@@ -53,6 +53,8 @@ export type Nicho = {
   feed?: { src: string; profissao: string; emoji: string }[];
   /** sem o selo acima do título ("Funciona no ChatGPT e no Claude"): a primeira dobra fica só marca, promessa e vídeo */
   semSelo?: boolean;
+  /** 14/12: nome e logo do produto nesta página (a /dentista vende o Insta Odonto); sem isso, Modo Editor */
+  marca?: { nome: string; logo: string; icone: string };
   /** checkout e parcela de 12x desta página (vazio = Kiwify da /pro) */
   checkout?: { url: string; parcela: number };
   /** palavras das fitas cruzadas (vazio = as da Black) */

@@ -193,22 +193,23 @@ export function AnuncieMais() {
 /* ───────────── 3. Seu primeiro vídeo guiado ───────────── */
 
 const PASSOS = [
-  { n: 1, titulo: 'Entre no Modo Editor', linha: 'O acesso chega no seu e-mail assim que o pagamento é aprovado.' },
+  { n: 1, titulo: 'Entre no Insta Odonto', linha: 'O acesso chega no seu e-mail assim que o pagamento é aprovado.' },
   { n: 2, titulo: 'Me chama no WhatsApp', linha: 'Me manda o vídeo que você quer editar.' },
   { n: 3, titulo: 'Vamos fazer o primeiro juntos', linha: 'Eu te guio passo a passo até ele ficar pronto.' },
 ];
 
 const MODULOS = [
-  { capa: '/img/recebe/modulo-01.webp', nome: 'Comece aqui' },
-  { capa: '/img/recebe/modulo-02.webp', nome: 'Prepare sua máquina' },
-  { capa: '/img/recebe/modulo-03.webp', nome: 'Seu primeiro vídeo' },
+  // 14/12: as capas e os nomes da área do Insta Odonto na Wiven
+  { capa: '/img/recebe/io-modulo-01.webp', nome: 'Comece aqui' },
+  { capa: '/img/recebe/io-modulo-02.webp', nome: 'Vídeos com IA no Muse' },
+  { capa: '/img/recebe/io-modulo-03.webp', nome: 'Edição com IA' },
 ];
 
 function AreaMembros() {
   return (
     <div className="dx-area">
-      <div className="dx-area-topo"><img src="/img/marca/modo-editor-logo.webp" alt="Modo Editor" /></div>
-      <p className="dx-area-ola">Bem-vindo ao Modo Editor 👋</p>
+      <div className="dx-area-topo"><img src="/img/marca/insta-odonto-logo-branco.webp" alt="Insta Odonto" /></div>
+      <p className="dx-area-ola">Bem-vindo ao Insta Odonto 👋</p>
       <ul>{MODULOS.map((m, k) => (
         <li key={m.nome} style={{ animationDelay: `${0.15 + k * 0.15}s` }}><img src={m.capa} alt="" /><span>{m.nome}</span></li>
       ))}</ul>
@@ -227,9 +228,9 @@ function Conversa({ ativo }: { ativo: boolean }) {
   }, [ativo]);
   return (
     <div className="dx-zap">
-      <div className="dx-zap-topo"><LogoWhatsApp className="dx-zap-logo" /><div><strong>Mariano · Modo Editor</strong><span>online</span></div></div>
+      <div className="dx-zap-topo"><LogoWhatsApp className="dx-zap-logo" /><div><strong>Mariano · Insta Odonto</strong><span>online</span></div></div>
       <div className="dx-zap-corpo">
-        {vistas >= 1 && <p className="dx-msg eu">Entrei no Modo Editor! Quero fazer meu primeiro vídeo 🙌 <CheckCheck size={12} /></p>}
+        {vistas >= 1 && <p className="dx-msg eu">Entrei no Insta Odonto! Quero fazer meu primeiro vídeo 🙌 <CheckCheck size={12} /></p>}
         {vistas >= 2 && <p className="dx-msg ele">Bora! Me manda o vídeo que você quer editar. A gente faz o primeiro juntos, passo a passo 👊</p>}
         {vistas >= 3 && <p className="dx-msg eu">Saiu! Ficou lindo 😍 <CheckCheck size={12} /></p>}
       </div>
@@ -251,7 +252,7 @@ export function PrimeiroGuiado() {
     <section className="section container dx-guiado" id="primeiro-video" ref={secao}>
       <div className="section-heading reveal">
         <h2>Seu primeiro vídeo <em>guiado.</em></h2>
-        <p>Entrou no Modo Editor, me chama no WhatsApp. A gente começa junto.</p>
+        <p>Entrou no Insta Odonto, me chama no WhatsApp. A gente começa junto.</p>
       </div>
       <div className="dx-guiado-grade reveal">
         <ol className="dx-passos">
@@ -301,7 +302,7 @@ export function MudaNaClinica() {
     <section className="section container dx-muda" id="o-que-muda">
       <div className="section-heading reveal">
         <h2>O que muda <em>na sua clínica.</em></h2>
-        <p>O trabalho você já faz. O Modo Editor faz ele aparecer.</p>
+        <p>O trabalho você já faz. O Insta Odonto faz ele aparecer.</p>
       </div>
       <ul className="dx-muda-lista">{MUDANCAS.map((m, k) => <CartaoMuda key={m.titulo} {...m} n={k + 1} />)}</ul>
     </section>

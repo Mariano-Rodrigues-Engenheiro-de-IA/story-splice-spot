@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { IconeMarca, Marca } from '@/components/marca';
 import {
   ArrowUp, Check, Clapperboard, GraduationCap, KeyRound, Megaphone, Play, Power, Presentation, Sparkles, Stethoscope, Users, Wallet,
 } from 'lucide-react';
@@ -287,6 +288,7 @@ export function RequestLibrary() {
 /** `niveis` (9/12, /dentista): a área de membros de hoje, em níveis, com as capas novas e sem o print antigo da área.
  *  `catalogo`: as 5 capas do cartão do Catálogo de Estilos (caminho da imagem .webp) e o texto do cartão. */
 export function WhatYouGet({ suporte = false, niveis = false, catalogo, principal }: { suporte?: boolean; niveis?: boolean; catalogo?: { capas: string[]; texto: React.ReactNode } | undefined; /** texto do item principal sem ChatGPT/Claude (e sem os logos das IAs) */ principal?: string | undefined } = {}) {
+  const marca = useContext(Marca);
   return (
     <section className="section container recebe2" id="recebe">
       <div className="section-heading reveal">
@@ -302,11 +304,11 @@ export function WhatYouGet({ suporte = false, niveis = false, catalogo, principa
         <article className="recebe-item reveal recebe-principal">
           <div className="recebe-arte recebe-arte-editor" aria-hidden="true">
             {!principal && <span className="recebe-ias recebe-ia-1"><LogoChatGPT /></span>}
-            <span className="brand-icon recebe-marca"><Play /><span className="brand-dot" /></span>
+            <IconeMarca className="brand-icon recebe-marca" />
             {!principal && <span className="recebe-ias recebe-ia-2"><LogoClaude /></span>}
-            <span className="recebe-ativo"><Check size={14} /> Modo Editor ativo</span>
+            <span className="recebe-ativo"><Check size={14} /> {marca.nome} ativo</span>
           </div>
-          <div className="recebe-texto"><span className="recebe-tag">O principal</span><h3>Modo Editor</h3><p>{principal ?? 'O editor de vídeo dentro do seu ChatGPT ou Claude. Você instala uma vez e ele edita todos os seus vídeos: corta, legenda, coloca efeitos, ilustrações e trilha, e confere antes de entregar.'}</p></div>
+          <div className="recebe-texto"><span className="recebe-tag">O principal</span><h3>{marca.nome}</h3><p>{principal ?? 'O editor de vídeo dentro do seu ChatGPT ou Claude. Você instala uma vez e ele edita todos os seus vídeos: corta, legenda, coloca efeitos, ilustrações e trilha, e confere antes de entregar.'}</p></div>
         </article>
         <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">

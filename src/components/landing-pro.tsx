@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { Marca } from '@/components/marca';
 import {
   ArrowUp, Brain, Check, Clapperboard, GraduationCap, KeyRound, MonitorPlay, Play, Power, Ruler, Salad, Sparkles, Stethoscope, WandSparkles,
 } from 'lucide-react';
@@ -358,19 +359,20 @@ export function Entenda() {
 /* ───────────── Quem está por trás (foto e a história do produtor) ───────────── */
 
 export function Creator({ name, photo }: { name: string; photo: string }) {
+  const marca = useContext(Marca).nome;
   if (!photo) return null;
   return (
     <section className="section container produtor" id="quem">
       <div className="produtor-foto reveal">
-        <img src={photo} alt={`${name}, criador do Modo Editor`} width={820} height={1024} loading="lazy" decoding="async" />
-        <span className="produtor-tag"><i className="record-dot" />Criador do Modo Editor</span>
+        <img src={photo} alt={`${name}, criador do ${marca}`} width={820} height={1024} loading="lazy" decoding="async" />
+        <span className="produtor-tag"><i className="record-dot" />Criador do {marca}</span>
       </div>
       <div className="produtor-texto reveal">
         <h2>Prazer, eu sou o <em>{name}.</em></h2>
         <p className="produtor-cargo">Creator e estrategista de IA</p>
         <p>Empreendo desde 2021 e, nesse tempo todo, nunca parei de produzir conteúdo. Sempre estive ativo na internet, e todo vídeo esbarrava no mesmo problema: ou eu editava na mão, ou pagava um editor e ficava esperando.</p>
         <p>Quando a IA abriu essa possibilidade, comecei a testar na minha própria operação. Validei, ajustei e uso até hoje. Os vídeos desta página foram editados assim.</p>
-        <p>Aí os meus alunos começaram a pedir pra aprender do mesmo jeito. Foi daí que nasceu o Modo Editor: tudo o que eu sei de edição com IA, no método que eu uso todos os dias.</p>
+        <p>Aí os meus alunos começaram a pedir pra aprender do mesmo jeito. Foi daí que nasceu o {marca}: tudo o que eu sei de edição com IA, no método que eu uso todos os dias.</p>
       </div>
     </section>
   );

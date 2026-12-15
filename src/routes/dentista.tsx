@@ -10,6 +10,7 @@ import type { Nicho } from '@/lib/nichos';
 const V = '/videos/dentista';
 
 const nicho: Nicho = {
+  marca: { nome: 'Insta Odonto', logo: '/img/marca/insta-odonto-logo-escuro.webp', icone: '/img/marca/insta-odonto-icone.webp' }, // 14/12: o produto virou Insta Odonto (mesmo endereço, checkout e pixel)
   semSelo: true, // 10/12: primeira dobra = marca + promessa + vídeo grande
   slug: 'dentista',
   selo: 'Para dentistas e clínicas odontológicas',
@@ -69,7 +70,7 @@ const nicho: Nicho = {
     principal: 'O passo a passo pra gerar os vídeos da sua clínica com IA: roteiro, cenas, narração e edição. Você começa pelas opções gratuitas e vai até as mais avançadas, no seu ritmo.',
   },
   ofertaItens: [
-    ['Modo Editor: vídeos da clínica com IA', 'O passo a passo pra gerar os seus vídeos com IA, começando pelas opções gratuitas.'],
+    ['Insta Odonto: vídeos da clínica com IA', 'O passo a passo pra gerar os seus vídeos com IA, começando pelas opções gratuitas.'],
     ['Videoaulas que te guiam do zero', 'Curtas, tela por tela, até o seu primeiro vídeo pronto.'],
     ['Catálogo de Estilos', 'Mais de 10 estilos com vídeo de exemplo: você escolhe um e a IA faz o seu vídeo naquele estilo.'],
     ['Primeiro vídeo guiado no WhatsApp', 'Você me manda a sua gravação e eu te oriento no que pedir, até ele sair pronto.'],
@@ -79,10 +80,10 @@ const nicho: Nicho = {
 
 export const Route = createFileRoute('/dentista')({
   head: () => ({ meta: [
-    { title: 'Modo Editor — Eleve o nível do conteúdo da sua clínica odontológica.' },
+    { title: 'Insta Odonto — Eleve o nível do conteúdo da sua clínica odontológica.' },
     { name: 'description', content: `A IA gera os vídeos da sua clínica: a lente em 3D, o antes e depois, com roteiro, narração e edição. Comece grátis. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
     { property: 'og:title', content: 'Eleve o nível do conteúdo da sua clínica odontológica.' },
-    { property: 'og:description', content: `Modo Editor para dentistas: R$ ${siteConfig.price}, pagamento único.` },
+    { property: 'og:description', content: `Insta Odonto para dentistas: R$ ${siteConfig.price}, pagamento único.` },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ], links: [{ rel: 'preload', as: 'image', href: nicho.vsl!.poster, fetchPriority: 'high' }] }),
