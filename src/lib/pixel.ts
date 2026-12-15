@@ -15,6 +15,7 @@
 //                                    Se preferir o InitiateCheckout no clique do botão, ligue
 //                                    siteConfig.pixel.initiateCheckoutNoBotao (e desligue na Kiwify para não duplicar).
 import { siteConfig } from './site-config';
+import { marcarAcao, marcarCheckout } from './rastreio';
 
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...args: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown };
 type Ttq = { page: () => void; track: (nome: string, params?: Record<string, unknown>) => void; load: (id: string) => void };
@@ -128,12 +129,16 @@ export function iniciarPixel() {
 
 /** Evento padrão da Meta (ex.: InitiateCheckout). O Contact (WhatsApp) também vai para o TikTok. */
 export function evento(nome: string, params?: Record<string, unknown>) {
+  if (nome === 'Contact') marcarAcao('clicou_whatsapp'); // rastreio próprio (painel, aba Página)
   if (typeof window !== 'undefined' && window.fbq) window.fbq('track', nome, params);
   if (nome === 'Contact') eventoTT('Contact', PRODUTO_TT());
 }
 
 /** Evento personalizado (ex.: VSL_50). `unico` = dispara só uma vez por visita. */
 export function eventoProprio(nome: string, params?: Record<string, unknown>, unico = true) {
+  // rastreio próprio (painel, aba Página): vale mesmo sem o pixel da Meta carregado
+  if (nome === 'ViuOferta') marcarAcao('viu_oferta');
+  else if (nome === 'VSL_AtivouSom') marcarAcao('ativou_som');
   if (typeof window === 'undefined' || !window.fbq) return;
   if (unico) {
     if (disparados.has(nome)) return;
@@ -144,6 +149,7 @@ export function eventoProprio(nome: string, params?: Record<string, unknown>, un
 
 /** Clique num botão de compra: registra de onde veio e (opcional) o InitiateCheckout. */
 export function cliqueComprar(local: string) {
+  marcarAcao('clicou_comprar');
   eventoProprio('CliqueComprar', { local, ...PRODUTO() }, false);
   eventoTT('ClickButton', { ...PRODUTO_TT(), description: local });
   if (siteConfig.pixel.initiateCheckoutNoBotao) evento('InitiateCheckout', PRODUTO());
@@ -159,6 +165,9 @@ export function linkCheckout(base: string) {
     daPagina.forEach((v, k) => {
       if (/^(utm_|src$|sck$|fbclid$|xcod$)/i.test(k) && !url.searchParams.has(k)) url.searchParams.set(k, v);
     });
+    // código da visita: o painel liga a venda ao quanto a pessoa assistiu do vídeo (rastreio próprio, aba Página)
+    const vid = marcarCheckout(url);
+    if (vid) url.searchParams.set('vid', vid);
     return url.toString();
   } catch {
     return base;

@@ -110,6 +110,13 @@ export const siteConfig = {
     pixelId: '1906196780372053' as string, // PIXEL - CONTEÚDO AUTOMÁTICO MUSE (portfólio Zaylo, criado em 7/12)
   },
   /** Pixel da Meta. id vazio = pixel desligado. Mapa dos eventos em src/lib/pixel.ts. */
+  /** Rastreio próprio (15/12/2026): a página avisa o painel "Infoprodutos do Mariano" (aba Página) de cada visita, de
+   *  quem ligou o som, dos segundos assistidos do vídeo de vendas e dos cliques. Vazio = desligado.
+   *  `clarityId`: projeto do Microsoft Clarity (gravação das sessões e mapa de calor). Vazio = não carrega. */
+  rastreio: {
+    url: 'https://pixel-perfect-replay-41988.lovable.app/api/public/rastreio' as string,
+    clarityId: '' as string,
+  },
   pixel: {
     id: '1455677936481047' as string,
     /** true = dispara InitiateCheckout no clique do botão (aí desligue esse evento na Kiwify para não contar duas vezes). */

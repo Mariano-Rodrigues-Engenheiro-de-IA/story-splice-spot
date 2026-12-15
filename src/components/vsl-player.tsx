@@ -1,6 +1,7 @@
 import { Play, RotateCcw, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { eventoProprio } from '@/lib/pixel';
+import { marcarSegundo } from '@/lib/rastreio';
 
 // Player do vídeo de vendas no padrão dos concorrentes (VTurb): começa mudo, aviso grande no centro para ativar o som,
 // sem controles nem duração, barra de progresso que anda rápido no começo e devagar no fim, e "continuar de onde parou".
@@ -67,6 +68,7 @@ export function VslPlayer({ src, poster, chave = CHAVE, aviso = ['Seu vídeo já
         const x = v.currentTime / v.duration;
         setProg(progressoVisivel(x));
         for (const m of [25, 50, 75]) if (x >= m / 100) eventoProprio(`VSL_${m}`); // retenção (com som)
+        marcarSegundo(src, v.currentTime, v.duration); // segundo a segundo, para a curva de retenção do painel
         if (Math.abs(v.currentTime - salva.current) > 2) {
           salva.current = v.currentTime;
           gravarPosicao(v.currentTime, chave);
@@ -85,7 +87,7 @@ export function VslPlayer({ src, poster, chave = CHAVE, aviso = ['Seu vídeo já
       v.removeEventListener('timeupdate', tempo);
       v.removeEventListener('ended', fim);
     };
-  }, [chave, fonte]);
+  }, [chave, fonte, src]);
 
   const tocarComSom = (de: number) => {
     const v = ref.current;

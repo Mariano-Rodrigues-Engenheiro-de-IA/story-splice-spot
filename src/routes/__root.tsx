@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,6 +17,7 @@ const FONTES =
   "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { iniciarPixel } from "../lib/pixel";
+import { iniciarRastreio } from "../lib/rastreio";
 import { siteConfig } from "../lib/site-config";
 
 function NotFoundComponent() {
@@ -144,6 +146,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => iniciarPixel(), []);
+  // rastreio próprio (painel Infoprodutos, aba Página): uma visita por página aberta
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => iniciarRastreio(pathname), [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

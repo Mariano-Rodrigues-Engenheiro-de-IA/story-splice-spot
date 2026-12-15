@@ -15,6 +15,8 @@ function Privacidade() {
     <Secao titulo="1. Quando você visita o site">
       <p>O site usa ferramentas de medição de anúncios: o pixel da Meta (Facebook e Instagram), o pixel do TikTok e a UTMify. Elas usam cookies e identificadores do seu navegador para registrar de qual anúncio você veio e o que fez na página, como assistir ao vídeo ou tocar no botão de compra.</p>
       <p>A página de vendas não tem formulário: ela não pede o seu nome nem o seu e-mail.</p>
+      <p>Também temos uma medição própria: o site guarda no seu navegador um código aleatório e registra, sem nome, e-mail ou telefone, de qual anúncio você veio, quanto do vídeo de vendas foi assistido com som, até onde a página foi rolada e quais botões foram tocados. Serve para entendermos o que funciona na página.</p>
+      {siteConfig.rastreio.clarityId && <p>Usamos ainda o Microsoft Clarity, que registra como a página é usada (cliques, rolagem e movimentos na tela) para melhorarmos o site. Ele esconde o que for digitado.</p>}
     </Secao>
     <Secao titulo="2. Quando você compra">
       <p>A compra é feita na plataforma de pagamento indicada no checkout. É ela que coleta e guarda os dados do pagamento, como cartão ou Pix. Nós não temos acesso ao número do seu cartão.</p>
@@ -35,6 +37,7 @@ function Privacidade() {
       <ul>
         <li>Com a plataforma de pagamento e de área de membros, que processa a compra e libera o acesso.</li>
         <li>Com a Meta, o TikTok e a UTMify, para a medição dos anúncios.</li>
+        {siteConfig.rastreio.clarityId && <li>Com a Microsoft (Clarity), para entender como a página é usada.</li>}
         <li>Com o WhatsApp, quando a conversa acontece por lá.</li>
       </ul>
       <p>Não vendemos os seus dados.</p>
