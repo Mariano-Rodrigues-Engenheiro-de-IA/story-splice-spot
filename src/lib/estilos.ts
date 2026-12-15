@@ -117,6 +117,34 @@ export const estilos: Estilo[] = [
     },
   },
   {
+    id: 'dent-implante-real',
+    nome: 'Implante do começo ao fim',
+    grupo: 'voce',
+    ias: ['muse'],
+    instrucao: '',
+    temExemplo: true,
+    // 15/12 (ele): o vídeo do implante em macro real (feito para a Lumini), SEM a marca da clínica e cortado em "pode durar a
+    // vida toda". testado: false até (1) a cena da escova sair no Muse e (2) o prompt passar num teste no Muse.
+    exemplos: [{ id: 'dent-implante-real', codigo: 'MUS-06', titulo: 'O implante do começo ao fim, na boca real' }],
+    testado: false,
+    novo: true,
+    fora: {
+      onde: 'Muse',
+      link: 'https://muse.ai',
+      passos: [
+        'Quer postar já? Baixe o vídeo pronto aqui embaixo: ele é seu para usar no seu perfil, sem pagar nada a mais.',
+        'Quer um vídeo seu, no mesmo estilo? Entre no site muse.ai (ou no app Muse, da Meta) e crie a sua conta.',
+        'Na conversa do Muse, toque no clipe e anexe o vídeo que você baixou aqui: ele é a referência do estilo.',
+        'Copie o prompt, cole junto com o vídeo e envie. O Muse faz as cenas, junta tudo e confere sozinho.',
+        'Para outro tratamento, peça ao Muse "muda o roteiro e as cenas para falar de clareamento" (ou outro tratamento), ou troque você mesmo a narração entre aspas.',
+        'Se a montagem parar por muitos minutos, mande: "A montagem parece travada. Termina o vídeo e me mostra aqui."',
+      ],
+      prompt: 'Gera agora, sem me perguntar nada, um vídeo NOVO do zero (não anima imagem) para o Instagram de um dentista: vertical 9:16, cerca de 1 minuto, narrado, explicando o implante dentário do começo ao fim. ESTILO, igual ao vídeo que eu anexei: macro realista dentro de uma boca de verdade (dentes, gengiva e brilho de saliva reais, luz quente de estúdio, fundo escuro), alternando com cenas curtas de uma paciente real; UM estilo só do começo ao fim, nada de desenho nem de corte 3D de mentira. CÂMERA EM TRIPÉ, PARADA, sem tremor e sem ficar avançando: o movimento vem da AÇÃO de cada cena (uma peça encaixa, a gengiva fecha, o osso cresce, a pessoa ri). Um corte a cada 2 ou 3 segundos. A MESMA boca (mesmos dentes vizinhos, mesma gengiva, mesmo ângulo) em todas as cenas de boca e a MESMA mulher (uns 45 anos, cabelo castanho ondulado, blusa verde-oliva) em todas as cenas de pessoa. CENAS, nesta ordem, cada uma entrando quando a voz fala daquilo: (1) uma coroa de porcelana desce e encaixa no pilar entre dois dentes; (2) a câmera desliza devagar pela arcada; (3) a coroa sobe de volta, como um vídeo rebobinando; (4) um dente natural sobe e sai da gengiva mostrando as raízes e deixa o buraco; (5) a gengiva no lugar do dente vai afundando; (6) a mulher, num bar com amigos, ri e cobre a boca com a mão; (7) um dente natural e um implante de titânio girando lado a lado sobre uma mesa escura; (8) a tomografia 3D da mandíbula girando no monitor do consultório; (9) uma linha dourada medindo a altura do osso no corte da tomografia; (10) ela na cadeira do dentista fecha os olhos e relaxa; (11) ela abre os olhos e sorri, calma; (12) a gengiva se abre num pequeno acesso; (13) a broca prepara o osso; (14) o implante desce girando e entra no lugar da raiz; (15) a gengiva cicatriza em volta da tampa do implante; (16) raio-X no monitor: o osso enche a sombra em volta das roscas; (17) a tampa de cicatrização sai; (18) o pilar encaixa; (19) a coroa desce e encaixa; (20) close do sorriso dela se abrindo; (21) ela morde uma maçã na cozinha; (22) ela conversa e ri no bar; (23) a câmera desliza pelos dentes vizinhos inteiros; (24) o raio-X aproxima do osso alto em volta do implante; (25) uma escova macia, do tamanho real, escova o dente novo; (26) ela abre os braços rindo num parque. NARRAÇÃO: voz masculina brasileira, natural e corrida de Reels, sem pausas longas, falando EXATAMENTE: "Sabe como um dente perdido volta pro lugar? Firme como se fosse seu? Olha isso aqui. Quando um dente sai, não fica só o buraco. Sem a raiz, o osso ali vai perdendo volume e muita gente passa a esconder o sorriso. O implante resolve isso substituindo a raiz. Primeiro, a tomografia mostra se tem osso suficiente pra ele. No dia, a anestesia deixa tudo dormente e você não sente dor. O dentista abre um pequeno acesso na gengiva e prepara o osso. Aí entra o implante, um pino de titânio, no lugar da raiz. E agora vem a parte mais incrível. Em alguns meses, o osso cresce e se une ao implante. É a osseointegração. Com tudo firme, encaixa o pilar e por cima a coroa feita sob medida pra você. O resultado? Um dente fixo, que não sai do lugar, pra você mastigar, falar e sorrir sem medo. Sem desgastar os dentes vizinhos e ainda ajudando a preservar o osso. Com os cuidados certos, ele pode durar a vida toda." SOM: trilha bem baixa por baixo da voz e um clique suave em cada encaixe; nada de brilho, subida ou efeito de desenho animado. O QUE NÃO PODE: câmera tremendo ou avançando sozinha; dente extra, faltando ou deformado; escova gigante; sangue forte; o rosto dela mudando entre as cenas; texto, legenda ou logo. CONFERÊNCIA: antes de me entregar, confere a duração (cerca de 1 minuto), confere a narração palavra por palavra e refaz qualquer cena que tremer, ficar parada ou sair de outro estilo.',
+      dica: 'Antes de postar, leia a narração: ela tem que valer para a sua clínica. O vídeo pronto já vem com legenda.',
+      baixar: { arquivo: '/videos/catalogo/baixar/implante-do-comeco-ao-fim.mp4', nome: 'implante-do-comeco-ao-fim.mp4' },
+    },
+  },
+  {
     id: 'dent-lente-narrado',
     nome: 'Lentes de contato - narrado',
     grupo: 'voce',
