@@ -124,9 +124,9 @@ export const estilos: Estilo[] = [
     instrucao: '',
     temExemplo: true,
     // 15/12 (ele): o vídeo do implante em macro real (feito para a Lumini), SEM a marca da clínica e cortado em "pode durar a
-    // vida toda". testado: false até (1) a cena da escova sair no Muse e (2) o prompt passar num teste no Muse.
+    // vida toda". Ele mandou deixar aberto para todos já (sem ?previa).
     exemplos: [{ id: 'dent-implante-real', codigo: 'MUS-06', titulo: 'O implante do começo ao fim, na boca real' }],
-    testado: false,
+    testado: true,
     novo: true,
     fora: {
       onde: 'Muse',
