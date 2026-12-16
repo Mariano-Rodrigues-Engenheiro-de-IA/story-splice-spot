@@ -115,7 +115,7 @@ export const siteConfig = {
    *  `clarityId`: projeto do Microsoft Clarity (gravação das sessões e mapa de calor). Vazio = não carrega. */
   rastreio: {
     url: 'https://pixel-perfect-replay-41988.lovable.app/api/public/rastreio' as string,
-    clarityId: '' as string,
+    clarityId: 'ztp0y64s84' as string, // projeto "Mariano" no Clarity (conta Zaylo), 15/12/2026
   },
   pixel: {
     id: '1455677936481047' as string,
