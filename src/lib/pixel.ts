@@ -165,9 +165,14 @@ export function linkCheckout(base: string) {
     daPagina.forEach((v, k) => {
       if (/^(utm_|src$|sck$|fbclid$|xcod$)/i.test(k) && !url.searchParams.has(k)) url.searchParams.set(k, v);
     });
-    // código da visita: o painel liga a venda ao quanto a pessoa assistiu do vídeo (rastreio próprio, aba Página)
+    // código da visita: o painel liga a venda ao quanto a pessoa assistiu do vídeo (rastreio próprio, aba Página).
+    // A Wiven apaga o `vid` (parâmetro que ela não conhece) mas guarda o utm_id: ele leva o código quando o link
+    // ainda não tem um (quem vem do anúncio já tem, e o painel liga essa venda pelo fbclid).
     const vid = marcarCheckout(url);
-    if (vid) url.searchParams.set('vid', vid);
+    if (vid) {
+      url.searchParams.set('vid', vid);
+      if (!url.searchParams.has('utm_id')) url.searchParams.set('utm_id', vid);
+    }
     return url.toString();
   } catch {
     return base;
