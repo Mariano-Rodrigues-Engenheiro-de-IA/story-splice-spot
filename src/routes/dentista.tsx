@@ -37,7 +37,9 @@ const nicho: Nicho = {
   ],
   // 18/12: página genérica ("pega pronto e posta" + narrativa do colega); o procedimento fica só no anúncio
   // 18/12 (ele): o topo é a PROMESSA, com o número em outra cor
-  titulo: ['Tenha acesso a um arsenal de', '+50 vídeos prontos'],
+  // 18/12 (ele escolheu): promessa clara em 2 linhas do mesmo tamanho, o trecho em verde
+  titulo: ['Receba +50 vídeos odontológicos', 'prontos pra postar no Instagram'],
+  destaque: '+50 vídeos odontológicos',
   iaGratis: true, // 13/12: o método não exige ChatGPT nem Claude pagos; a promessa é gerar com IA e começar grátis
   frase: 'Uma biblioteca de vídeos de odontologia feitos com IA, prontos pra postar. Você entra, escolhe, baixa e posta. Sem gravar, sem editar e sem expor paciente. E, se quiser, aprende a criar os seus.',
   publico: 'Dentistas',
@@ -123,7 +125,7 @@ function SoIconeInstaOdonto() {
 
 export const Route = createFileRoute('/dentista')({
   head: () => ({ meta: [
-    { title: 'Insta Odonto — Um arsenal de +50 vídeos prontos de odontologia' },
+    { title: 'Insta Odonto — Receba +50 vídeos odontológicos prontos pra postar no Instagram' },
     { name: 'description', content: `A Biblioteca Insta Odonto: vídeos prontos dos procedimentos odontológicos para baixar e postar, com vídeos novos toda semana. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
     { property: 'og:title', content: 'Vídeos prontos pra sua clínica. É só baixar e postar.' },
     { property: 'og:description', content: 'Biblioteca Insta Odonto: vídeos de odontologia prontos pra baixar e postar.' },

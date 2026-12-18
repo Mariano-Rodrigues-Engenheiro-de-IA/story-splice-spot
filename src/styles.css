@@ -3528,3 +3528,8 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .pro2.nicho-dentista .dx-bib .section-heading h2 { text-wrap: wrap; }
 .pro2.nicho-dentista .dx-bib .section-heading h2 em { display: block; }
 @media (min-width: 901px) { .pro2.nicho-dentista .recebe2 .recebe-itens.recebe-quatro { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1120px; } }
+/* 18/12 (3): "Receba +50 vídeos odontológicos / prontos pra postar no Instagram": 2 linhas do mesmo tamanho, cada uma numa linha só; o trecho em verde na fonte editorial */
+.pro2.nicho-dentista .hero h1.hero-titulo { gap: 0; }
+.pro2.nicho-dentista .hero h1.hero-titulo > span,
+.pro2.nicho-dentista .hero h1.hero-titulo > em { white-space: nowrap; max-width: none; margin: 0; font-family: var(--font-sans); font-style: normal; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(17px, 5.85vw, 46px); line-height: 1.18; color: var(--foreground, #0b1b1a); }
+.pro2.nicho-dentista .hero h1.hero-titulo .hero-destaque { font-family: var(--font-editorial); font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.16em; color: var(--p2-verde, #0f8f6a); background: none; padding: 0; }
