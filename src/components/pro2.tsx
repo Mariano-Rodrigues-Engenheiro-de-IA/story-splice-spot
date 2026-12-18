@@ -687,7 +687,7 @@ function VideoAberto({ src, nome, fechar }: { src: string; nome: string; fechar:
 const nomeNeutro = (nome: string) => nome.replace(/^Professora? /, '');
 // 18/12: no neutro o print vira só "Aluno": eram alunos do Modo Editor, e "Aluno do Insta Odonto" seria falso
 const quemNeutro = (quem: string) => /^Profissional|^Aluno do Modo Editor/.test(quem) ? 'Aluno' : quem.split(' · ')[0]!;
-export function ProvaSocial({ prints: lista, neutro = false, texto }: { prints: { src: string; quem: string }[]; neutro?: boolean; /** 18/12: título (2 partes) e linha do neutro */ texto?: [string, string, string] | undefined }) {
+export function ProvaSocial({ prints: lista, neutro = false, texto }: { prints: { src: string; quem: string; selo?: string }[]; neutro?: boolean; /** 18/12: título (2 partes) e linha do neutro */ texto?: [string, string, string] | undefined }) {
   const marca = useContext(Marca);
   const prints = neutro ? lista.map(p => ({ ...p, quem: quemNeutro(p.quem) })) : lista;
   const [aberto, setAberto] = useState<Depo | null>(null);
@@ -715,7 +715,7 @@ export function ProvaSocial({ prints: lista, neutro = false, texto }: { prints: 
             <button type="button" onClick={() => setPrint(pr.src)} aria-label={`Ver a mensagem de ${pr.quem} maior`}>
               <span className="p2-print-topo"><span className="p2-print-zap"><LogoWhatsApp /></span><span><b>{pr.quem}</b><small>mensagem no WhatsApp</small></span></span>
               <span className="p2-print-conversa"><img src={pr.src} alt={`Mensagem de ${pr.quem} no WhatsApp`} loading="lazy" decoding="async" /></span>
-              <span className="p2-print-selo"><Check /> Aluno real</span>
+              <span className="p2-print-selo"><Check /> {pr.selo ?? 'Aluno real'}</span>
             </button>
           </li>
         )} />

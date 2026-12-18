@@ -253,7 +253,7 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, grati
           ? <Saidas titulo={<>{nicho.estilos.titulo[0]} <em>{nicho.estilos.titulo[1]}</em></>} itens={nicho.estilos.itens} />
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
         {extra}
-        <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} texto={nicho.provaTexto} />
+        <ProvaSocial prints={[...(nicho.printsAntes ?? []), ...siteConfig.pro.prints.filter(Boolean)]} neutro={!!nicho.depoimentosNeutros} texto={nicho.provaTexto} />
         {como === undefined ? <ComoFunciona feed={nicho.feed} semIAs={!!nicho.iaGratis} /> : como}
         {depoisComo}
         {!nicho.semSegure && <Segure />}

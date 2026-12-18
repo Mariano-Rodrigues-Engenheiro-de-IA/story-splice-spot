@@ -72,7 +72,10 @@ const nicho: Nicho = {
     ancora: 'Um editor cobra por vídeo. Uma agência cobra de R$ 2 mil a R$ 8 mil por mês.',
     semLancamento: true,
   },
-  provaTexto: ['Alunos que já fazem vídeo', 'com IA comigo.', 'Profissionais de várias áreas: o depoimento e o vídeo que eles fizeram.'],
+  provaTexto: ['Quem já faz vídeo', 'com IA comigo.', 'Dentistas e profissionais de várias áreas: o que eles disseram e o vídeo que fizeram.'],
+  // 18/12: o Denyson é dentista e CLIENTE do serviço de vídeos (pacote de 6), não aluno: selo "Cliente real".
+  // Print recortado sem a foto de perfil dele (família); a mensagem é sobre o vídeo do implante zigomático com a voz dele.
+  printsAntes: [{ src: '/img/prints/print-denyson.webp', quem: 'Dr. Denyson, dentista', selo: 'Cliente real' }],
   criador: {
     cargo: 'Crio vídeos com IA para clínicas odontológicas',
     textos: [
