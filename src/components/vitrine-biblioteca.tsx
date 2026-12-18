@@ -30,9 +30,9 @@ const ESTETICA = CLIPES.filter(c => !['Implante', 'Canal', 'Ortodontia'].include
 const IMPLANTE = CLIPES.filter(c => ['Implante', 'Canal', 'Ortodontia'].includes(c.cat));
 const MISTURA = [...CLIPES].reverse();
 const FILEIRAS: { titulo: string; itens: Clipe[]; sentido: 'esq' | 'dir'; seg: number }[] = [
-  { titulo: 'Estética: lente, resina e clareamento', itens: ESTETICA, sentido: 'esq', seg: 46 },
-  { titulo: 'Implante, canal e ortodontia', itens: IMPLANTE, sentido: 'dir', seg: 38 },
-  { titulo: 'Novos esta semana', itens: MISTURA, sentido: 'esq', seg: 54 },
+  { titulo: 'Estética: lente, resina e clareamento', itens: ESTETICA, sentido: 'esq', seg: 16 },
+  { titulo: 'Implante, canal e ortodontia', itens: IMPLANTE, sentido: 'dir', seg: 13 },
+  { titulo: 'Novos esta semana', itens: MISTURA, sentido: 'esq', seg: 19 },
 ];
 export const CATEGORIAS_VITRINE = [...new Set(CLIPES.map(c => c.cat))];
 
@@ -84,7 +84,7 @@ export function VitrineBiblioteca() {
     const ids: number[] = [];
     const depois = (ms: number, f: () => void) => ids.push(window.setTimeout(f, ms));
     setFase('indo');
-    depois(1150, () => {
+    depois(650, () => {
       const p = palco.current;
       const a = ALVOS[alvo % ALVOS.length]!;
       let c: Clipe | undefined;
@@ -93,16 +93,16 @@ export function VitrineBiblioteca() {
         const card = document.elementFromPoint(r.left + (r.width * a.x) / 100, r.top + (r.height * a.y) / 100)?.closest<HTMLElement>('[data-clipe]');
         c = card ? porId.get(card.dataset['clipe'] ?? '') : undefined;
         card?.classList.add('vb-tocado');
-        if (card) depois(900, () => card.classList.remove('vb-tocado'));
+        if (card) depois(600, () => card.classList.remove('vb-tocado'));
       }
       c ??= CLIPES[(alvo * 7) % CLIPES.length]!;
       setEscolhido({ c, x: a.x, y: a.y });
       setFase('clicou');
     });
-    depois(2300, () => setFase('baixando'));
-    depois(3700, () => setFase('pronto'));
-    depois(4900, () => setFase('voltando'));
-    depois(5400, () => { setEscolhido(null); setAlvo(n => n + 1); });
+    depois(1350, () => setFase('baixando'));
+    depois(2200, () => setFase('pronto'));
+    depois(2950, () => setFase('voltando'));
+    depois(3300, () => { setEscolhido(null); setAlvo(n => n + 1); });
     return () => ids.forEach(clearTimeout);
   }, [naTela, alvo]);
 

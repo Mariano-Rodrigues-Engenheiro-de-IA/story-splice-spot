@@ -3441,9 +3441,9 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .vb-chips span { flex: none; font-size: clamp(5px, .95vw, 9px); padding: .25em .7em; border-radius: 99px; background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .7); }
 .vb-chips span.on { background: #0d9488; color: #fff; }
 .vb-grade-trilho { flex: 1; overflow: hidden; padding: 0 5%; -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 92%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 92%, transparent); }
-.vb-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; animation: vb-sobe 60s linear infinite; }
+.vb-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; animation: vb-sobe 22s linear infinite; }
 @keyframes vb-sobe { to { transform: translateY(-50%); } }
-.vb-palco.parado .vb-esteira, .vb-palco.parado .vb-grade, .vb-palco:not(.on) .vb-esteira, .vb-palco:not(.on) .vb-grade { animation-play-state: paused; }
+.vb-palco:not(.on) .vb-esteira, .vb-palco:not(.on) .vb-grade { animation-play-state: paused; }
 .vb-cursor { position: absolute; width: clamp(18px, 3vw, 28px); height: auto; z-index: 6; pointer-events: none; transform: translate(-12%, -8%); transition: left 1.05s cubic-bezier(.65, 0, .25, 1), top 1.05s cubic-bezier(.65, 0, .25, 1); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
 .vb-cursor.clique { animation: vb-clique .35s ease; }
 @keyframes vb-clique { 50% { transform: translate(-12%, -8%) scale(.78); } }
@@ -3459,7 +3459,7 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .vb-baixar { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: .4em; padding: .55em; border-radius: 9px; background: #fff; color: #0b1b1a; font-weight: 800; font-size: clamp(8px, 1.35vw, 12.5px); }
 .vb-baixar svg, .vb-baixar { position: relative; }
 .vb-baixar-barra { position: absolute; inset: 0; width: 0; background: rgba(45, 212, 191, .45); }
-.vb-pop.fase-baixando .vb-baixar-barra { width: 100%; transition: width 1.3s ease-in-out; }
+.vb-pop.fase-baixando .vb-baixar-barra { width: 100%; transition: width .75s ease-in-out; }
 .vb-baixar.ok { background: #16a34a; color: #fff; }
 .vb-baixar.ok .vb-baixar-barra { display: none; }
 @media (max-width: 640px) {
@@ -3509,3 +3509,22 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .pro2.nicho-dentista .hero h1.hero-titulo > span { font-size: clamp(30px, 8.6vw, 60px); max-width: 13em; }
 .pro2.nicho-dentista .hero h1.hero-titulo > em { font-size: clamp(22px, 6.2vw, 42px); color: var(--foreground, #0b1b1a); margin-top: 2px; }
 .pro2.nicho-dentista .hero-destaque { background: none; color: var(--p2-verde, #0f8f6a); padding: 0; }
+/* 18/12 (2): headline = "Tenha acesso a um arsenal de / +50 vídeos prontos"; cada linha numa linha só, a 2ª na fonte editorial, verde e grande */
+.pro2.nicho-dentista .hero h1.hero-titulo > span { white-space: nowrap; max-width: none; font-size: clamp(21px, 5.9vw, 40px); line-height: 1.1; color: var(--foreground, #0b1b1a); }
+.pro2.nicho-dentista .hero h1.hero-titulo > em { white-space: nowrap; max-width: none; margin-top: 0; font-family: var(--font-editorial); font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: clamp(44px, 12.6vw, 84px); line-height: 1; color: var(--p2-verde, #0f8f6a); }
+/* 18/12 (2): revisão da /dentista no celular */
+.pro2.nicho-dentista :is(h2, h3) { text-wrap: balance; }
+.pro2 .dx-dor-virada .dx-dor-agora { grid-column: 1 / -1; margin: 4px 0 0; justify-content: center; text-align: left; }
+@media (max-width: 559px) {
+  .pro2 .dx-dor-virada { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 20px 16px; }
+  .pro2 .dx-dor-texto h3 { font-size: 19px; }
+  .pro2 .dx-dor-texto h3 em { display: block; }
+  .pro2 .dx-dor-texto li { font-size: 13.5px; }
+}
+.pro2.nicho-dentista .dx-bib .section-heading h2 em { white-space: nowrap; }
+.pro2.nicho-dentista .offer-price .p2-unico { display: none; }
+.pro2.nicho-dentista .lamp-content h2.p2-fim-titulo > span { white-space: normal; max-width: 17em; font-size: clamp(20px, 5.6vw, 40px); }
+.pro2.nicho-dentista .lamp-content h2.p2-fim-titulo > em { white-space: normal; max-width: 14em; }
+.pro2.nicho-dentista .dx-bib .section-heading h2 { text-wrap: wrap; }
+.pro2.nicho-dentista .dx-bib .section-heading h2 em { display: block; }
+@media (min-width: 901px) { .pro2.nicho-dentista .recebe2 .recebe-itens.recebe-quatro { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1120px; } }

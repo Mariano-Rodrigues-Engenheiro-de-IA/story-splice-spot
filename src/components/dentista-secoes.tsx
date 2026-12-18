@@ -94,8 +94,8 @@ export function DorDentista() {
             <li>Editor ou agência custam caro e demoram.</li>
             <li>E tem que repetir toda semana, senão o perfil para.</li>
           </ul>
-          <p className="dx-dor-agora"><Sparkles size={16} aria-hidden="true" /> Agora não precisa: o vídeo já vem pronto. Você baixa e posta em minutos.</p>
         </div>
+        <p className="dx-dor-agora"><Sparkles size={16} aria-hidden="true" /> Agora não precisa: o vídeo já vem pronto. Você baixa e posta em minutos.</p>
       </div>
     </section>
   );
@@ -351,7 +351,6 @@ const APRENDE = [
   ['O procedimento que ainda não está na biblioteca', 'Você cria o vídeo do tratamento que quiser, do zero, com IA.'],
   ['Com a sua cara', 'A sua voz, a sua logo e o jeito da sua clínica.'],
   ['Os vídeos que você grava, editados pela IA', 'Corte, legenda e o procedimento ilustrado enquanto você explica.'],
-  ['Catálogo de Estilos', 'Mais de 10 modelos de vídeo, cada um com exemplo, pra criar no mesmo estilo.'],
 ];
 export function BonusCriar() {
   return (
@@ -400,10 +399,6 @@ export function RecebeBiblioteca({ capas }: { capas: string[] }) {
         <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-modulos recebe-arte-niveis" aria-hidden="true">{['01', '02', '03'].map(n => <img key={n} src={`/img/recebe/io-pg-modulo-${n}.webp`} alt="" width={400} height={720} loading="lazy" decoding="async" />)}</div>
           <div className="recebe-texto"><span className="recebe-tag">Bônus</span><h3>Videoaulas pra criar os seus</h3><p>Curtas, tela por tela, do primeiro vídeo ao mais avançado. Pra quando quiser um vídeo que ainda não está na biblioteca.</p></div>
-        </article>
-        <article className="recebe-item reveal">
-          <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">{['dent-dente-3d', 'antes-e-depois-dentes', 'dent-lente-por-lente'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}</div>
-          <div className="recebe-texto"><span className="recebe-tag">Bônus</span><h3>Catálogo de Estilos</h3><p>Mais de 10 modelos de vídeo, cada um com exemplo, pra você criar o seu no mesmo estilo.</p></div>
         </article>
         <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-suporte" aria-hidden="true">

@@ -37,8 +37,7 @@ const nicho: Nicho = {
   ],
   // 18/12: página genérica ("pega pronto e posta" + narrativa do colega); o procedimento fica só no anúncio
   // 18/12 (ele): o topo é a PROMESSA, com o número em outra cor
-  titulo: ['Receba 50 vídeos prontos', 'para postar na sua clínica.'],
-  destaque: '50 vídeos prontos',
+  titulo: ['Tenha acesso a um arsenal de', '+50 vídeos prontos'],
   iaGratis: true, // 13/12: o método não exige ChatGPT nem Claude pagos; a promessa é gerar com IA e começar grátis
   frase: 'Uma biblioteca de vídeos de odontologia feitos com IA, prontos pra postar. Você entra, escolhe, baixa e posta. Sem gravar, sem editar e sem expor paciente. E, se quiser, aprende a criar os seus.',
   publico: 'Dentistas',
@@ -49,10 +48,10 @@ const nicho: Nicho = {
   duvida: ['Tem vídeo da minha especialidade?', ESPECIALIDADE],
   duvidasExtras: [],
   duvidasTodas: [
-    ['O que exatamente eu estou comprando?', 'O acesso à Biblioteca Insta Odonto: vídeos prontos dos procedimentos para baixar e postar, com vídeos novos toda semana. De bônus, as videoaulas para criar os seus vídeos e o Catálogo de Estilos.'],
+    ['O que exatamente eu estou comprando?', 'O acesso à Biblioteca Insta Odonto: vídeos prontos dos procedimentos para baixar e postar, com vídeos novos toda semana. De bônus, as videoaulas para criar os seus próprios vídeos.'],
     ['Preciso saber editar vídeo?', 'Não. O vídeo já vem pronto: você baixa e posta. Editar só se quiser, e as aulas mostram como.'],
     ['Tem vídeo da minha especialidade?', ESPECIALIDADE],
-    ['Quantos vídeos tem hoje?', `Hoje são ${totalVideos} vídeos prontos, de ${lista(procedimentos)}. Procedimentos novos entram toda semana, e você vê na própria página quais são os próximos.`],
+    ['Quantos vídeos tem hoje?', `Hoje são ${totalVideos} vídeos prontos, de ${lista(procedimentos)}. Vídeos novos entram toda semana.`],
     ['Funciona no celular?', 'Funciona. Você abre a biblioteca no celular, baixa o vídeo e posta direto no Instagram.'],
     ['Posso colocar a logo da minha clínica?', 'Pode. Você posta como está ou coloca a sua logo e o seu WhatsApp no vídeo.'],
     ['Outros dentistas vão postar o mesmo vídeo?', 'O seu paciente vê o seu perfil, não o de um dentista de outra cidade. E com a sua logo e a sua legenda, o vídeo fica com a cara da sua clínica.'],
@@ -106,7 +105,6 @@ const nicho: Nicho = {
   ofertaItens: [
     ['Biblioteca Insta Odonto', 'Vídeos prontos dos procedimentos, por tratamento, pra baixar e postar.'],
     ['Bônus: videoaulas pra criar os seus', 'Curtas, tela por tela, do primeiro vídeo ao mais avançado.'],
-    ['Bônus: Catálogo de Estilos', 'Mais de 10 modelos de vídeo com exemplo, pra criar no mesmo estilo.'],
     ['Suporte no WhatsApp', 'Ficou com dúvida? Você fala comigo direto.'],
     ['Vídeos novos toda semana', 'Acesso na hora, liberado assim que o pagamento é aprovado.'],
   ],
@@ -125,7 +123,7 @@ function SoIconeInstaOdonto() {
 
 export const Route = createFileRoute('/dentista')({
   head: () => ({ meta: [
-    { title: 'Insta Odonto — Receba 50 vídeos prontos para postar na sua clínica' },
+    { title: 'Insta Odonto — Um arsenal de +50 vídeos prontos de odontologia' },
     { name: 'description', content: `A Biblioteca Insta Odonto: vídeos prontos dos procedimentos odontológicos para baixar e postar, com vídeos novos toda semana. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
     { property: 'og:title', content: 'Vídeos prontos pra sua clínica. É só baixar e postar.' },
     { property: 'og:description', content: 'Biblioteca Insta Odonto: vídeos de odontologia prontos pra baixar e postar.' },
