@@ -3536,3 +3536,18 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 /* 18/12 (4): o destaque fino e verde sumia no fundo; agora é letra grossa branca numa faixa azul da marca (#1d64ec, o azul do ícone) */
 .pro2.nicho-dentista .hero h1.hero-titulo .hero-destaque { font-family: var(--font-sans); font-style: normal; font-weight: 900; letter-spacing: -0.03em; font-size: 1em; color: #fff; background: #1d64ec; padding: 0 .22em .04em; border-radius: .22em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .pro2.nicho-dentista .hero h1.hero-titulo > span, .pro2.nicho-dentista .hero h1.hero-titulo > em { font-size: clamp(16px, 5.4vw, 44px); line-height: 1.32; }
+/* 18/12 (5): o vídeo que salta aparecia borrado e depois nítido: o navegador desenhava o vídeo no tamanho pequeno do
+   começo do "scale" e só redesenhava no fim. Agora ele cresce pela largura (sem scale), já nítido desde o 1º quadro. */
+.vb-palco { --pw: 31%; }
+.vb-pop { width: var(--pw); transform: translate(-50%, -50%); animation: vb-salta2 .5s cubic-bezier(.2, 1.25, .4, 1) both, vb-flutua 2.6s ease-in-out .5s infinite; }
+.vb-pop.fase-voltando { animation: vb-volta2 .4s ease-in both; }
+@keyframes vb-salta2 { from { left: var(--ox); top: var(--oy); width: calc(var(--pw) * .3); opacity: .5; } to { left: 50%; top: 50%; width: var(--pw); opacity: 1; } }
+@keyframes vb-volta2 { from { left: 50%; top: 50%; width: var(--pw); opacity: 1; } to { left: var(--ox); top: var(--oy); width: calc(var(--pw) * .25); opacity: 0; } }
+@media (max-width: 640px) { .vb-palco { --pw: 40%; } .vb-pop { width: var(--pw); } }
+
+/* 18/12 (5): fora a fonte fina e verde nos títulos da /dentista: a palavra destacada fica em letra grossa, no azul da marca */
+.pro2.nicho-dentista :is(h2, h3) em { font-family: var(--font-sans) !important; font-style: normal !important; font-weight: 800 !important; letter-spacing: -0.02em; color: #1d64ec !important; }
+.pro2.nicho-dentista .dx-dor-texto h3 em { color: #b4442f !important; }
+.vb-pop .vb-pop-info { animation: vb-info .25s ease .42s both; }
+.vb-pop.fase-voltando .vb-pop-info { animation: none; opacity: 0; }
+@keyframes vb-info { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
