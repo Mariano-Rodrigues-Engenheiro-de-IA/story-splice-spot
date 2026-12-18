@@ -22,6 +22,7 @@ import { Route as Pro2RouteImport } from './routes/pro2'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as UltimaChanceRouteImport } from './routes/ultima-chance'
 import { Route as CatalogoIndexRouteImport } from './routes/catalogo.index'
+import { Route as DentistaBibliotecaRouteImport } from './routes/dentista_.biblioteca'
 import { Route as DentistaEstilosRouteImport } from './routes/dentista_.estilos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -89,6 +90,11 @@ const CatalogoIndexRoute = CatalogoIndexRouteImport.update({
   path: '/catalogo/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DentistaBibliotecaRoute = DentistaBibliotecaRouteImport.update({
+  id: '/dentista_/biblioteca',
+  path: '/dentista/biblioteca',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DentistaEstilosRoute = DentistaEstilosRouteImport.update({
   id: '/dentista_/estilos',
   path: '/dentista/estilos',
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/pro2': typeof Pro2Route
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
+  '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/pro2': typeof Pro2Route
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
+  '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
   '/catalogo': typeof CatalogoIndexRoute
 }
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/pro2': typeof Pro2Route
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
+  '/dentista_/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista_/estilos': typeof DentistaEstilosRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/pro2'
     | '/termos'
     | '/ultima-chance'
+    | '/dentista/biblioteca'
     | '/dentista/estilos'
     | '/catalogo/'
   fileRoutesByTo: FileRoutesByTo
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/pro2'
     | '/termos'
     | '/ultima-chance'
+    | '/dentista/biblioteca'
     | '/dentista/estilos'
     | '/catalogo'
   id:
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/pro2'
     | '/termos'
     | '/ultima-chance'
+    | '/dentista_/biblioteca'
     | '/dentista_/estilos'
     | '/catalogo/'
   fileRoutesById: FileRoutesById
@@ -208,6 +220,7 @@ export interface RootRouteChildren {
   Pro2Route: typeof Pro2Route
   TermosRoute: typeof TermosRoute
   UltimaChanceRoute: typeof UltimaChanceRoute
+  DentistaBibliotecaRoute: typeof DentistaBibliotecaRoute
   DentistaEstilosRoute: typeof DentistaEstilosRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
 }
@@ -305,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dentista_/biblioteca': {
+      id: '/dentista_/biblioteca'
+      path: '/dentista/biblioteca'
+      fullPath: '/dentista/biblioteca'
+      preLoaderRoute: typeof DentistaBibliotecaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dentista_/estilos': {
       id: '/dentista_/estilos'
       path: '/dentista/estilos'
@@ -328,6 +348,7 @@ const rootRouteChildren: RootRouteChildren = {
   Pro2Route: Pro2Route,
   TermosRoute: TermosRoute,
   UltimaChanceRoute: UltimaChanceRoute,
+  DentistaBibliotecaRoute: DentistaBibliotecaRoute,
   DentistaEstilosRoute: DentistaEstilosRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,
 }

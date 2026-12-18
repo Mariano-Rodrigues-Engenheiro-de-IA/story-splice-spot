@@ -86,13 +86,13 @@ export function DorDentista() {
       <div className="dx-dor-virada reveal">
         <div className="dx-dor-cel"><Celular className="p2-cel-mini" escura={false}><Galeria /></Celular></div>
         <div className="dx-dor-texto">
-          <h3>Mas o seu melhor trabalho está <em>parado na galeria do celular.</em></h3>
+          <h3>Mas fazer vídeo toma tempo, <em>e o perfil fica parado.</em></h3>
           <ul>
-            <li>Você tira as fotos do antes e do depois de cada caso.</li>
-            <li>Não sobra tempo para transformar isso em vídeo.</li>
+            <li>Você sabe que precisa postar.</li>
+            <li>Não sobra tempo para gravar, editar e explicar cada tratamento.</li>
             <li>E o perfil fica dias sem post novo.</li>
           </ul>
-          <p className="dx-dor-agora"><Sparkles size={16} aria-hidden="true" /> Agora a IA transforma essas fotos em vídeo pra você.</p>
+          <p className="dx-dor-agora"><Sparkles size={16} aria-hidden="true" /> Agora você baixa o vídeo pronto e posta em um minuto.</p>
         </div>
       </div>
     </section>
@@ -166,7 +166,7 @@ export function AnuncieMais() {
     <section className="section container dx-anuncie" id="anuncio" ref={secao}>
       <div className="section-heading reveal">
         <h2>Anuncie mais <em>a partir de agora.</em></h2>
-        <p>Com a IA, cada gravação vira várias versões de anúncio. Quando uma cansar, a próxima já está pronta.</p>
+        <p>Os vídeos da biblioteca também servem de anúncio. Quando um cansar, é só baixar o próximo.</p>
       </div>
       <div className="dx-leque reveal">
         {ANUNCIOS.map((a, k) => {
@@ -182,7 +182,7 @@ export function AnuncieMais() {
         })}
       </div>
       <ul className="dx-anuncie-lista reveal">
-        {[['Várias versões', 'do mesmo vídeo, com começos diferentes'], ['Anúncio novo', 'quando o antigo parar de trazer contato'], ['Sem agência', 'você grava, a IA edita']].map(([t, l]) => (
+        {[['Vídeo pronto', 'para impulsionar ou anunciar'], ['Anúncio novo', 'quando o antigo parar de trazer contato'], ['Sem agência', 'você escolhe, baixa e sobe']].map(([t, l]) => (
           <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" /><span><strong>{t}</strong> {l}</span></li>
         ))}
       </ul>
@@ -281,9 +281,9 @@ export function PrimeiroGuiado() {
 /* ───────────── 4. O que muda na sua clínica ───────────── */
 
 const MUDANCAS = [
-  { titulo: 'Perfil com post novo toda semana', linha: 'Cada caso que você termina vira vídeo, sem depender de agência.', video: `${V}/analise-do-sorriso.mp4` },
+  { titulo: 'Perfil com post novo toda semana', linha: 'Sempre tem vídeo novo na biblioteca: o seu Instagram não fica parado.', video: `${V}/analise-do-sorriso.mp4` },
   { titulo: 'O paciente entende o tratamento', linha: 'A explicação em 3D mostra o que você faria na cadeira.', video: `${V}/dent-5-tratamentos.mp4` },
-  { titulo: 'Seu resultado vira vitrine', linha: 'O antes e depois ganha cara de vídeo profissional.', video: `${V}/antes-depois-lentes.mp4` },
+  { titulo: 'Sem perder tempo editando', linha: 'O vídeo já vem pronto: é escolher, baixar e postar.', video: `${V}/antes-depois-lentes.mp4` },
   { titulo: 'Padrão de clínica grande', linha: 'Vídeo com acabamento de agência, sem você abrir programa de edição.', video: `${V}/dent-implante-passo.mp4` },
 ];
 
@@ -302,9 +302,96 @@ export function MudaNaClinica() {
     <section className="section container dx-muda" id="o-que-muda">
       <div className="section-heading reveal">
         <h2>O que muda <em>na sua clínica.</em></h2>
-        <p>O trabalho você já faz. O Insta Odonto faz ele aparecer.</p>
+        <p>O tratamento você já faz. A biblioteca faz ele aparecer.</p>
       </div>
       <ul className="dx-muda-lista">{MUDANCAS.map((m, k) => <CartaoMuda key={m.titulo} {...m} n={k + 1} />)}</ul>
+    </section>
+  );
+}
+
+
+/* ───────────── 19/12: a Biblioteca na frente (vídeo pronto é a promessa; criar é bônus) ───────────── */
+
+/** A biblioteca por dentro: a gravação de verdade da tela (/dentista/biblioteca), os 3 passos e os procedimentos. */
+export function BibliotecaVitrine({ prontos, chegando }: { prontos: string[]; chegando: string[] }) {
+  const [secao, naTela] = useNaTela<HTMLElement>('100px 0px');
+  return (
+    <section className="section container dx-bib" id="biblioteca" ref={secao}>
+      <div className="section-heading reveal">
+        <span className="dx-bib-tag">Biblioteca Insta Odonto</span>
+        <h2>Escolha o procedimento. <em>Baixe e poste.</em></h2>
+        <p>Vídeos prontos de odontologia, organizados por tratamento. Você não grava, não edita e não precisa saber nada de IA.</p>
+      </div>
+      <div className="dx-bib-corpo reveal">
+        <Celular className="dx-bib-cel">
+          <VideoVivo src={`${V}/biblioteca-por-dentro.mp4`} ativo={naTela} perto={naTela} label="A biblioteca por dentro: escolher o procedimento e baixar o vídeo" />
+        </Celular>
+        <ol className="dx-bib-passos">
+          {[['Entre na biblioteca', 'O acesso chega no seu e-mail assim que o pagamento é aprovado.'],
+            ['Escolha o procedimento', 'Implante, lente e os próximos que entram toda semana.'],
+            ['Baixe e poste', 'Em alta qualidade, no formato do Reels. Com a sua legenda e, se quiser, a sua logo.']].map(([t, l], k) => (
+            <li key={t}><span className="dx-bib-n">{k + 1}</span><div><strong>{t}</strong><p>{l}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <div className="dx-bib-procs reveal">
+        <p className="dx-bib-procs-rotulo">Já na biblioteca</p>
+        <div className="dx-bib-chips">{prontos.map(p => <span key={p} className="pronto"><Check size={13} strokeWidth={3} aria-hidden="true" /> {p}</span>)}</div>
+        <p className="dx-bib-procs-rotulo">Entrando nas próximas semanas</p>
+        <div className="dx-bib-chips">{chegando.map(p => <span key={p}>{p}</span>)}</div>
+      </div>
+      <p className="dx-bib-link reveal"><a href="/dentista/biblioteca">Ver a biblioteca por dentro <ArrowRight size={15} aria-hidden="true" /></a></p>
+    </section>
+  );
+}
+
+/** O bônus: aprender a criar os próprios vídeos (o que antes era a promessa principal). */
+export function BonusCriar() {
+  return (
+    <section className="section container dx-bonus" id="bonus">
+      <div className="section-heading reveal">
+        <span className="dx-bib-tag">Bônus</span>
+        <h2>E, se quiser, aprenda a <em>criar os seus.</em></h2>
+        <p>Não achou o procedimento que você queria? Nas videoaulas curtas eu te mostro como gerar os seus vídeos com IA, começando pelas opções gratuitas. E o Catálogo de Estilos te dá o modelo de cada tipo de vídeo.</p>
+      </div>
+      <div className="dx-bonus-capas reveal" aria-hidden="true">
+        {['dent-implante-3d', 'dent-dente-3d', 'antes-e-depois-dentes', 'dent-lente-por-lente', 'dent-analise-sorriso'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
+      </div>
+    </section>
+  );
+}
+
+/** "O que você vai receber", com a biblioteca como o principal e o resto como bônus. */
+export function RecebeBiblioteca({ capas }: { capas: string[] }) {
+  return (
+    <section className="section container recebe2" id="recebe">
+      <div className="section-heading reveal">
+        <h2>O que você <em>vai receber?</em></h2>
+        <p>Acesso na hora: o login chega no seu e-mail assim que o pagamento é aprovado.</p>
+      </div>
+      <div className="recebe-itens recebe-quatro">
+        <article className="recebe-item reveal recebe-principal">
+          <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">{capas.map(src => <img key={src} src={src} alt="" width={360} height={640} loading="lazy" decoding="async" />)}</div>
+          <div className="recebe-texto"><span className="recebe-tag">O principal</span><h3>Biblioteca Insta Odonto</h3><p>Vídeos prontos dos procedimentos, organizados por tratamento, em alta qualidade e no formato do Reels. Você escolhe, baixa e posta. <b>Vídeos novos toda semana.</b></p></div>
+        </article>
+        <article className="recebe-item reveal">
+          <div className="recebe-arte dx-recebe-icone" aria-hidden="true"><Sparkles /></div>
+          <div className="recebe-texto"><span className="recebe-tag">Bônus</span><h3>Videoaulas pra criar os seus</h3><p>Curtas, tela por tela, começando pelas IAs gratuitas. Pra quando quiser um vídeo que ainda não está na biblioteca.</p></div>
+        </article>
+        <article className="recebe-item reveal">
+          <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">{['dent-dente-3d', 'antes-e-depois-dentes', 'dent-lente-por-lente'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}</div>
+          <div className="recebe-texto"><span className="recebe-tag">Bônus</span><h3>Catálogo de Estilos</h3><p>Mais de 10 modelos de vídeo, cada um com exemplo, pra você criar o seu no mesmo estilo.</p></div>
+        </article>
+        <article className="recebe-item reveal">
+          <div className="recebe-arte recebe-arte-suporte" aria-hidden="true">
+            <div className="recebe-zap">
+              <p className="recebe-zap-eu">Qual vídeo eu posto primeiro?</p>
+              <p className="recebe-zap-ele">Me fala o tratamento que você mais faz que eu te indico.</p>
+            </div>
+          </div>
+          <div className="recebe-texto"><h3 className="recebe-h3-zap"><LogoWhatsApp /> Suporte no WhatsApp</h3><p>Ficou com dúvida sobre a biblioteca ou sobre as aulas? Você fala comigo direto.</p></div>
+        </article>
+      </div>
     </section>
   );
 }

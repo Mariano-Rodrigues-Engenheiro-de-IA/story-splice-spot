@@ -71,6 +71,12 @@ export type Nicho = {
   ofertaItens?: string[][];
   /** a página não pede ChatGPT nem Claude pagos: promessa = gerar com IA e começar grátis (sem logos das IAs, sem "plano pago") */
   iaGratis?: boolean;
+  /** 19/12 (/dentista, biblioteca): as dúvidas frequentes inteiras deste nicho (substitui a lista montada) */
+  duvidasTodas?: [string, string][];
+  /** 19/12: a frase sob "Comece hoje." e a linha sob o nome do produto na oferta */
+  oferta?: { topo: string; sub: string };
+  /** 19/12: sem o "Prefere delegar?" (serviço de edição) abaixo do preço */
+  semDelegar?: boolean;
 };
 
 export const nichoPadrao: Nicho = {

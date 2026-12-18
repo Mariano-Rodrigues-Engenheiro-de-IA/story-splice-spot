@@ -82,15 +82,15 @@ const offerItems = [
   ['Acesso na hora', 'Liberado assim que o pagamento é aprovado. Você precisa de computador e do plano da sua IA.'],
 ];
 
-function Offer({ itens = offerItems, faixas, iaGratis = false }: { itens?: string[][] | undefined; faixas?: string[] | undefined; iaGratis?: boolean }) {
+function Offer({ itens = offerItems, faixas, iaGratis = false, textos, semDelegar = false }: { itens?: string[][] | undefined; faixas?: string[] | undefined; iaGratis?: boolean; textos?: { topo: string; sub: string } | undefined; semDelegar?: boolean }) {
   const venda = useContext(Venda);
   const marca = useContext(Marca);
-  return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>{iaGratis ? 'Pagamento único. Começa com IA grátis. 7 dias de garantia.' : 'Pagamento único. Vídeos sem limite. 7 dias de garantia.'}</p></div>
-    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><IconeMarca />{marca.nome}</h3><p>{iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje'}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
+  return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>{textos?.topo ?? (iaGratis ? 'Pagamento único. Começa com IA grátis. 7 dias de garantia.' : 'Pagamento único. Vídeos sem limite. 7 dias de garantia.')}</p></div>
+    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><IconeMarca />{marca.nome}</h3><p>{textos?.sub ?? (iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje')}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
       <div className="offer-price"><p className="preco-rotulo">{siteConfig.priceAfterLaunch ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup><Odometro valor={siteConfig.pro.price} de={siteConfig.priceAfterLaunch || siteConfig.pro.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
       <div className="guarantee"><SpinningSeal /><div><strong>Garantia de 7 dias</strong><p>Testou e não era pra você? Peça o reembolso dentro de 7 dias e receba tudo de volta.</p></div></div></div>
     <Faixas sempre palavras={faixas} />
-    {siteConfig.servico.ativo && siteConfig.whatsapp && <aside className="delegar reveal"><div><strong>Prefere delegar?</strong><p>A nossa equipe edita pra você. Manda a gravação e recebe pronto.</p></div><a className="delegar-link zap-link" href={linkServico()} target="_blank" rel="noopener noreferrer" onClick={() => { evento('Contact', { content_name: 'Edição por vídeo' }); eventoProprio('Servico_WhatsApp'); }}><MessageCircle size={15} /> Quero delegar</a></aside>}</section>;
+    {siteConfig.servico.ativo && siteConfig.whatsapp && !semDelegar && <aside className="delegar reveal"><div><strong>Prefere delegar?</strong><p>A nossa equipe edita pra você. Manda a gravação e recebe pronto.</p></div><a className="delegar-link zap-link" href={linkServico()} target="_blank" rel="noopener noreferrer" onClick={() => { evento('Contact', { content_name: 'Edição por vídeo' }); eventoProprio('Servico_WhatsApp'); }}><MessageCircle size={15} /> Quero delegar</a></aside>}</section>;
 }
 
 /** Dúvidas da página que não pede IA paga: nada de plano do ChatGPT/Claude. */
@@ -210,11 +210,11 @@ function useSempreNoTopo() {
 
 /** A página branca. Na /pro2 o nicho vem do ?p=; cada nicho testado ganha a própria rota (/estetica…) com a ficha dele
  *  em lib/nichos.ts: título, "o conteúdo mudou", estilos, quanto custa hoje, regras e dúvidas do nicho. */
-export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: Nicho; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode; /** seção do nicho antes da galeria */ antesGaleria?: React.ReactNode; /** seção do nicho depois do "Como funciona" */ depoisComo?: React.ReactNode }) {
+export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, gratis, recebe }: { nicho: Nicho; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode; /** seção do nicho antes da galeria */ antesGaleria?: React.ReactNode; /** seção do nicho depois do "Como funciona" */ depoisComo?: React.ReactNode; /** 19/12: no lugar do "Como funciona" (null = sem ele) */ como?: React.ReactNode; /** 19/12: no lugar do "Qual IA" / "IAs gratuitas" */ gratis?: React.ReactNode; /** 19/12: no lugar do "O que você vai receber" */ recebe?: React.ReactNode }) {
   useReveal();
   usePausaForaDaTela();
   useSempreNoTopo();
-  const duvidas = [...(nicho.duvida ? [nicho.duvida] : []), ...(nicho.duvidasExtras ?? []), ...(nicho.iaGratis ? [...faqGratis, ...faqItems.filter(([q]) => /delegar|editam|acesso|gostar/i.test(q ?? ""))] : faqItems)];
+  const duvidas = nicho.duvidasTodas ?? [...(nicho.duvida ? [nicho.duvida] : []), ...(nicho.duvidasExtras ?? []), ...(nicho.iaGratis ? [...faqGratis, ...faqItems.filter(([q]) => /delegar|editam|acesso|gostar/i.test(q ?? ""))] : faqItems)];
   const [progress, setProgress] = useState(0);
   // a última palavra do título troca sozinha, como no "Vá treinar / almoçar…" da página geral
   const verbos = nicho.verbos;
@@ -253,16 +253,16 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo }: { nicho: 
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
         {extra}
         <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} />
-        <ComoFunciona feed={nicho.feed} semIAs={!!nicho.iaGratis} />
+        {como === undefined ? <ComoFunciona feed={nicho.feed} semIAs={!!nicho.iaGratis} /> : como}
         {depoisComo}
         {!nicho.semSegure && <Segure />}
         <div className="container"><CtaMeio /></div>
         {nicho.regraTitulo && nicho.regra && <RegraConselho titulo={nicho.regraTitulo} texto={nicho.regra} />}
-        {nicho.iaGratis ? <ComeceGratis /> : <QualIA2 />}
+        {gratis ?? (nicho.iaGratis ? <ComeceGratis /> : <QualIA2 />)}
         <Creator name={siteConfig.creator.name} photo={siteConfig.creator.photo} />
-        <WhatYouGet suporte niveis={!!nicho.recebe?.niveis} catalogo={nicho.recebe?.catalogo} principal={nicho.recebe?.principal} />
+        {recebe ?? <WhatYouGet suporte niveis={!!nicho.recebe?.niveis} catalogo={nicho.recebe?.catalogo} principal={nicho.recebe?.principal} />}
         {nicho.custo && <CustoHoje {...nicho.custo} preco={siteConfig.pro.price} />}
-        <Offer itens={nicho.ofertaItens} faixas={nicho.faixas} iaGratis={!!nicho.iaGratis} />
+        <Offer itens={nicho.ofertaItens} faixas={nicho.faixas} iaGratis={!!nicho.iaGratis} textos={nicho.oferta} semDelegar={!!nicho.semDelegar} />
         <section className="section container faq" id="duvidas"><div className="faq-intro reveal"><h2>Dúvidas <em>frequentes.</em></h2></div><Accordion type="single" collapsible className="faq-list">{duvidas.map(([question, answer], i) => <AccordionItem key={question} value={`question-${i}`}><AccordionTrigger>{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></section>
         <section className="lamp"><div className="lamp-light" aria-hidden="true"><span className="lamp-cone left" /><span className="lamp-cone right" /><span className="lamp-glow" /><span className="lamp-line" /></div><div className="lamp-content"><h2 className="p2-fim-titulo"><span>{nicho.fim?.[0] ?? 'Seu próximo vídeo pode sair hoje.'}</span><em>{nicho.fim?.[1] ?? 'A decisão é sua.'}</em></h2><PurchaseButton destino="checkout" /><p className="purchase-note">Pagamento único · 7 dias de garantia</p></div></section>
       </main>

@@ -1,0 +1,82 @@
+/* A tela da Biblioteca Insta Odonto (19/12/2026): abas por procedimento, um card por vídeo e, ao tocar, o vídeo grande
+   com o botão Baixar. Com a chave do aluno o Baixar entrega o arquivo; sem ela é vitrine e o botão leva à compra. */
+import { useEffect, useRef, useState } from 'react';
+import { Download, Lock, Mic, Music, Play, X } from 'lucide-react';
+import { CHAVE_ALUNO, emBreve, procedimentos, totalVideos, videos, type VideoBiblioteca } from '@/lib/biblioteca';
+import { eventoProprio } from '@/lib/pixel';
+
+const capa = (src: string) => src.replace(/\.mp4$/, '.webp');
+
+function Card({ v, onAbrir }: { v: VideoBiblioteca; onAbrir: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [perto, setPerto] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => {
+      const na = !!e?.isIntersecting;
+      setPerto(p => p || na);
+      if (na) void el.play().catch(() => undefined); else el.pause();
+    }, { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <button type="button" className="bib-card" onClick={onAbrir} aria-label={`Abrir: ${v.titulo}`}>
+    <video ref={ref} src={perto ? v.previa : undefined} poster={capa(v.previa)} muted loop playsInline preload="none" aria-hidden="true" />
+    <span className="bib-card-tag">{v.procedimento}</span>
+    <span className="bib-card-pe"><strong>{v.titulo}</strong><small>{v.narrado ? <><Mic aria-hidden="true" /> Narrado</> : <><Music aria-hidden="true" /> Sem narração</>}</small></span>
+  </button>;
+}
+
+function Aberto({ v, aluno, onFechar }: { v: VideoBiblioteca; aluno: boolean; onFechar: () => void }) {
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onFechar(); };
+    document.addEventListener('keydown', esc);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', esc); document.body.style.overflow = ''; };
+  }, [onFechar]);
+  return <div className="bib-modal" role="dialog" aria-modal="true" aria-label={v.titulo} onClick={onFechar}>
+    <div className="bib-modal-caixa" onClick={e => e.stopPropagation()}>
+      <button type="button" className="bib-fechar" onClick={onFechar} aria-label="Fechar"><X /></button>
+      <video src={aluno ? v.arquivo : v.previa} poster={capa(v.previa)} controls={aluno} muted={!aluno} autoPlay loop playsInline />
+      <div className="bib-modal-pe">
+        <span className="bib-card-tag">{v.procedimento}</span>
+        <h2>{v.titulo}</h2>
+        <p>{v.narrado ? 'Narrado. É só baixar e postar.' : 'Sem narração: poste assim ou grave a sua voz por cima.'}</p>
+        {aluno
+          ? <a className="bib-baixar" href={v.arquivo} download={v.nome} onClick={() => eventoProprio('Biblioteca_Baixar', { video: v.id }, false)}><Download aria-hidden="true" /> Baixar o vídeo</a>
+          : <a className="bib-baixar" href="/dentista#oferta" onClick={() => eventoProprio('Biblioteca_Vitrine', { video: v.id }, false)}><Lock aria-hidden="true" /> Baixar o vídeo</a>}
+        <small>{aluno ? 'Em alta qualidade, no formato do Reels. Você pode usar no seu perfil e nos seus anúncios.' : 'Disponível para quem tem o Insta Odonto.'}</small>
+      </div>
+    </div>
+  </div>;
+}
+
+export function Biblioteca({ chave }: { chave?: string | undefined }) {
+  const aluno = chave === CHAVE_ALUNO;
+  const [aba, setAba] = useState('Todos');
+  const [aberto, setAberto] = useState<VideoBiblioteca | null>(null);
+  const lista = aba === 'Todos' ? videos : videos.filter(v => v.procedimento === aba);
+  return <div className="bib">
+    <header className="bib-topo">
+      <img src="/img/marca/insta-odonto-logo-branco.webp" alt="Insta Odonto" className="bib-logo" />
+      <span className="bib-topo-rotulo">Biblioteca</span>
+    </header>
+    <section className="bib-hero">
+      <span className="bib-selo">{aluno ? 'Área do aluno' : 'Veja por dentro'}</span>
+      <h1>Biblioteca <em>Insta Odonto</em></h1>
+      <p>Vídeos prontos dos procedimentos. Escolha, baixe e poste no Instagram da sua clínica.</p>
+      <div className="bib-numeros"><span><strong>{totalVideos}</strong> vídeos prontos</span><span><strong>{procedimentos.length}</strong> procedimentos</span><span>Novos toda semana</span></div>
+    </section>
+    <nav className="bib-abas" aria-label="Procedimentos">
+      {['Todos', ...procedimentos].map(p => <button key={p} type="button" className={p === aba ? 'on' : ''} onClick={() => setAba(p)}>{p}{p !== 'Todos' && <small>{videos.filter(v => v.procedimento === p).length}</small>}</button>)}
+    </nav>
+    <section className="bib-grade" aria-label="Vídeos">{lista.map(v => <Card key={v.id} v={v} onAbrir={() => setAberto(v)} />)}</section>
+    {emBreve.length > 0 && <section className="bib-breve">
+      <h2>Chegando <em>nas próximas semanas</em></h2>
+      <div className="bib-breve-lista">{emBreve.map(p => <span key={p}>{p}</span>)}</div>
+    </section>}
+    {!aluno && <a className="bib-cta" href="/dentista#oferta"><Play aria-hidden="true" /> Quero acesso à biblioteca</a>}
+    {aberto && <Aberto v={aberto} aluno={aluno} onFechar={() => setAberto(null)} />}
+  </div>;
+}

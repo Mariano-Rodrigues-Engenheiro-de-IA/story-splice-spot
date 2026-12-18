@@ -1,10 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PaginaPro2 } from '@/components/pagina-pro2';
-import { AnuncieMais, DorDentista, FotosViramVideos, MudaNaClinica, PrimeiroGuiado } from '@/components/dentista-secoes';
+import { AnuncieMais, BibliotecaVitrine, BonusCriar, DorDentista, MudaNaClinica, RecebeBiblioteca } from '@/components/dentista-secoes';
+import { emBreve, procedimentos, videos } from '@/lib/biblioteca';
 import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
 
-/* /dentista (9/12/2026): o Modo Editor de sempre (mesmo produto, preço, checkout da Wiven e pixel da página geral),
+/* 19/12/2026: a promessa virou a BIBLIOTECA de vídeos prontos (baixar e postar); aprender a criar ficou como bônus.
+   O vídeo de vendas não mudou. Os vídeos da biblioteca estão em src/lib/biblioteca.ts.
+   /dentista (9/12/2026): o Modo Editor de sempre (mesmo produto, preço, checkout da Wiven e pixel da página geral),
    na página branca da /estetica, com tudo voltado para o dentista. Os vídeos são os de odontologia que já fizemos
    (public/videos/dentista); quando houver mais, é só somar na lista `estilos`. */
 const V = '/videos/dentista';
@@ -27,21 +30,33 @@ const nicho: Nicho = {
     { src: '/videos/cenas/dente.mp4', profissao: 'Explicação', emoji: '🦷' },
     { src: `${V}/antes-depois-lentes.mp4`, profissao: 'Antes e depois', emoji: '✨' },
   ],
-  titulo: ['Eleve o nível do conteúdo', 'da sua clínica odontológica.'],
+  titulo: ['Vídeos prontos pra sua clínica.', 'É só baixar e postar.'],
   iaGratis: true, // 13/12: o método não exige ChatGPT nem Claude pagos; a promessa é gerar com IA e começar grátis
-  frase: 'Você escolhe o tratamento e a IA gera o vídeo pronto pra postar: roteiro, cenas, narração e edição, como a lente em 3D e o antes e depois. E dá pra começar grátis, sem assinar nenhuma IA.',
+  frase: 'Uma biblioteca de vídeos de odontologia feitos com IA, organizados por procedimento, com vídeos novos toda semana. Você escolhe, baixa e posta. E, se quiser, aprende a criar os seus do zero.',
   publico: 'Dentistas',
   galeriaPrimeiro: 'Explicação em 3D',
   nome: 'Dentista',
   ideias: [],
   regra: '',
-  duvida: ['Serve para a minha especialidade?', 'Serve: lente, implante, ortodontia, alinhador, clareamento, harmonização e clínica geral. Você grava explicando o seu tratamento ou manda as fotos do antes e depois, e a IA monta o vídeo pronto.'],
-  duvidasExtras: [
-    ['A minha secretária ou o meu social media pode usar?', 'Pode. Quem cuida do Instagram da clínica segue as aulas e faz os vídeos com a IA.'],
-    ['Serve para o vídeo do anúncio?', 'Serve. A IA faz o vídeo e você sobe no anúncio. Quando ele cansar, pede uma versão nova com outro começo.'],
+  duvida: ['Tem vídeo da minha especialidade?', 'Hoje a biblioteca tem implante e lentes de contato, e entram procedimentos novos toda semana, como canal, clareamento, implante zigomático e alinhador. Se o seu ainda não estiver lá, as aulas te mostram como criar.'],
+  duvidasExtras: [],
+  duvidasTodas: [
+    ['O que exatamente eu estou comprando?', 'O acesso à Biblioteca Insta Odonto: vídeos prontos dos procedimentos para baixar e postar, com vídeos novos toda semana. De bônus, as videoaulas para criar os seus vídeos e o Catálogo de Estilos.'],
+    ['Preciso saber editar vídeo?', 'Não. O vídeo já vem pronto: você baixa e posta. Editar só se quiser, e as aulas mostram como.'],
+    ['Tem vídeo da minha especialidade?', 'Hoje a biblioteca tem implante e lentes de contato, e entram procedimentos novos toda semana, como canal, clareamento, implante zigomático e alinhador. Se o seu ainda não estiver lá, as aulas te mostram como criar.'],
+    ['Funciona no celular?', 'Funciona. Você abre a biblioteca no celular, baixa o vídeo e posta direto no Instagram.'],
+    ['Posso colocar a logo da minha clínica?', 'Pode. Você posta como está ou coloca a sua logo e o seu WhatsApp no vídeo.'],
+    ['Outros dentistas vão postar o mesmo vídeo?', 'Pode acontecer, mas o seu paciente vê o seu perfil, não o de outro dentista. E com a sua legenda, a sua logo ou a sua voz, o vídeo fica com a cara da sua clínica.'],
+    ['Posso usar no anúncio?', 'Pode, no seu perfil e nos seus anúncios. Os vídeos explicam o procedimento, sem promessa de resultado.'],
+    ['Preciso pagar alguma IA?', 'Para usar a biblioteca, não. Se quiser criar os seus vídeos, as aulas começam pelas opções gratuitas.'],
+    ['A minha secretária ou o meu social media pode usar?', 'Pode. Quem cuida do Instagram da clínica entra na biblioteca, baixa e posta.'],
+    ['Como recebo o acesso?', 'O login chega no seu e-mail assim que o pagamento é aprovado. No PIX e no cartão é na hora.'],
+    ['E se eu não gostar?', 'Você tem 7 dias de garantia. Pede o reembolso e recebe 100% do valor de volta.'],
   ],
+  semDelegar: true,
+  oferta: { topo: 'Pagamento único. Acesso na hora. 7 dias de garantia.', sub: 'A biblioteca de vídeos prontos para dentistas, com os bônus pra criar os seus' },
   estilos: {
-    titulo: ['Vídeos de odontologia', 'feitos com IA.'],
+    titulo: ['Mais vídeos de odontologia', 'feitos com IA.'],
     itens: [
       // 13/12: gerados com IA do zero (sem gravação), os mesmos do criativo 02
       { src: `${V}/dent-lente-completa.mp4`, titulo: 'A lente de contato, do começo ao fim', profissao: 'Lentes', emoji: '✨' },
@@ -55,9 +70,9 @@ const nicho: Nicho = {
       { src: '/videos/cenas/dente.mp4', titulo: 'O dente por dentro, em 3D', profissao: 'Explicação', emoji: '🦷' },
     ],
   },
-  fim: ['O vídeo novo da sua clínica', 'começa hoje.'],
+  fim: ['O Instagram da sua clínica', 'com vídeo novo hoje.'],
   checkout: { url: siteConfig.checkoutUrl, parcela: siteConfig.installmentValue },
-  faixas: ['Odontologia', 'Editado pela IA', 'Vídeo novo toda semana'],
+  faixas: ['Biblioteca de vídeos', 'Baixe e poste', 'Vídeo novo toda semana'],
   semSegure: true,
   semMenu: true,
   depoimentosNeutros: true,
@@ -70,22 +85,28 @@ const nicho: Nicho = {
     principal: 'O passo a passo pra gerar os vídeos da sua clínica com IA: roteiro, cenas, narração e edição. Você começa pelas opções gratuitas e vai até as mais avançadas, no seu ritmo.',
   },
   ofertaItens: [
-    ['Insta Odonto: vídeos da clínica com IA', 'O passo a passo pra gerar os seus vídeos com IA, começando pelas opções gratuitas.'],
-    ['Videoaulas que te guiam do zero', 'Curtas, tela por tela, até o seu primeiro vídeo pronto.'],
-    ['Catálogo de Estilos', 'Mais de 10 estilos com vídeo de exemplo: você escolhe um e a IA faz o seu vídeo naquele estilo.'],
-    ['Primeiro vídeo guiado no WhatsApp', 'Você me manda a sua gravação e eu te oriento no que pedir, até ele sair pronto.'],
-    ['Acesso na hora', 'Liberado assim que o pagamento é aprovado. Dá pra começar grátis, sem assinar nenhuma IA.'],
+    ['Biblioteca Insta Odonto', 'Vídeos prontos dos procedimentos, por tratamento, pra baixar e postar.'],
+    ['Bônus: videoaulas pra criar os seus', 'Curtas, tela por tela, começando pelas IAs gratuitas.'],
+    ['Bônus: Catálogo de Estilos', 'Mais de 10 modelos de vídeo com exemplo, pra criar no mesmo estilo.'],
+    ['Suporte no WhatsApp', 'Ficou com dúvida? Você fala comigo direto.'],
+    ['Vídeos novos toda semana', 'Acesso na hora, liberado assim que o pagamento é aprovado.'],
   ],
 };
 
 export const Route = createFileRoute('/dentista')({
   head: () => ({ meta: [
-    { title: 'Insta Odonto — Eleve o nível do conteúdo da sua clínica odontológica.' },
-    { name: 'description', content: `A IA gera os vídeos da sua clínica: a lente em 3D, o antes e depois, com roteiro, narração e edição. Comece grátis. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
-    { property: 'og:title', content: 'Eleve o nível do conteúdo da sua clínica odontológica.' },
-    { property: 'og:description', content: `Insta Odonto para dentistas: R$ ${siteConfig.price}, pagamento único.` },
+    { title: 'Insta Odonto — Vídeos prontos pra sua clínica. É só baixar e postar.' },
+    { name: 'description', content: `A Biblioteca Insta Odonto: vídeos prontos dos procedimentos odontológicos para baixar e postar, com vídeos novos toda semana. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
+    { property: 'og:title', content: 'Vídeos prontos pra sua clínica. É só baixar e postar.' },
+    { property: 'og:description', content: 'Biblioteca Insta Odonto: vídeos de odontologia prontos pra baixar e postar.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ], links: [{ rel: 'preload', as: 'image', href: nicho.vsl!.poster, fetchPriority: 'high' }] }),
-  component: () => <PaginaPro2 nicho={nicho} antesGaleria={<DorDentista />} extra={<><FotosViramVideos /><AnuncieMais /></>} depoisComo={<><PrimeiroGuiado /><MudaNaClinica /></>} />,
+  component: () => <PaginaPro2 nicho={nicho}
+    antesGaleria={<><DorDentista /><BibliotecaVitrine prontos={procedimentos} chegando={emBreve} /></>}
+    extra={<AnuncieMais />}
+    como={null}
+    depoisComo={<MudaNaClinica />}
+    gratis={<BonusCriar />}
+    recebe={<RecebeBiblioteca capas={videos.map(v => v.previa.replace(/\.mp4$/, '.webp'))} />} />,
 });

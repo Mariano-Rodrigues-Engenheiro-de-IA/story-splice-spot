@@ -694,7 +694,7 @@ export function ProvaSocial({ prints: lista, neutro = false }: { prints: { src: 
   const fechar = () => { setAberto(null); setPrint(null); };
   return (
     <section className="p2-prova" id="depoimentos">
-      <div className="section container p2-prova-topo"><div className="section-heading reveal"><h2>Profissionais que já <em>usam o {marca.nome}.</em></h2><p>Alunos reais do {marca.nome}: o depoimento e o vídeo que eles editaram.</p></div></div>
+      <div className="section container p2-prova-topo"><div className="section-heading reveal">{neutro ? <><h2>Quem já faz vídeo <em>com IA comigo.</em></h2><p>Alunos de outras áreas: o depoimento e o vídeo que eles fizeram.</p></> : <><h2>Profissionais que já <em>usam o {marca.nome}.</em></h2><p>Alunos reais do {marca.nome}: o depoimento e o vídeo que eles editaram.</p></>}</div></div>
       <Esteira itens={DEPOIMENTOS} rotulo="Depoimentos em vídeo" render={(d, i, { copia, ativo, perto }) => (
         <li key={i} className="p2-depo" aria-hidden={copia || undefined}>
           <button type="button" className="p2-depo-tela" style={{ backgroundImage: `url(${capa(d.src)})` }}
