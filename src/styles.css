@@ -3533,3 +3533,6 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .pro2.nicho-dentista .hero h1.hero-titulo > span,
 .pro2.nicho-dentista .hero h1.hero-titulo > em { white-space: nowrap; max-width: none; margin: 0; font-family: var(--font-sans); font-style: normal; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(17px, 5.85vw, 46px); line-height: 1.18; color: var(--foreground, #0b1b1a); }
 .pro2.nicho-dentista .hero h1.hero-titulo .hero-destaque { font-family: var(--font-editorial); font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.16em; color: var(--p2-verde, #0f8f6a); background: none; padding: 0; }
+/* 18/12 (4): o destaque fino e verde sumia no fundo; agora é letra grossa branca numa faixa azul da marca (#1d64ec, o azul do ícone) */
+.pro2.nicho-dentista .hero h1.hero-titulo .hero-destaque { font-family: var(--font-sans); font-style: normal; font-weight: 900; letter-spacing: -0.03em; font-size: 1em; color: #fff; background: #1d64ec; padding: 0 .22em .04em; border-radius: .22em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pro2.nicho-dentista .hero h1.hero-titulo > span, .pro2.nicho-dentista .hero h1.hero-titulo > em { font-size: clamp(16px, 5.4vw, 44px); line-height: 1.32; }
