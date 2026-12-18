@@ -358,7 +358,7 @@ export function Entenda() {
 
 /* ───────────── Quem está por trás (foto e a história do produtor) ───────────── */
 
-export function Creator({ name, photo }: { name: string; photo: string }) {
+export function Creator({ name, photo, cargo, textos }: { name: string; photo: string; /** 18/12: texto próprio da página (a /dentista não fala de edição) */ cargo?: string | undefined; textos?: string[] | undefined }) {
   const marca = useContext(Marca).nome;
   if (!photo) return null;
   return (
@@ -369,10 +369,11 @@ export function Creator({ name, photo }: { name: string; photo: string }) {
       </div>
       <div className="produtor-texto reveal">
         <h2>Prazer, eu sou o <em>{name}.</em></h2>
-        <p className="produtor-cargo">Creator e estrategista de IA</p>
+        <p className="produtor-cargo">{cargo ?? 'Creator e estrategista de IA'}</p>
+        {textos ? textos.map(t => <p key={t}>{t}</p>) : <>
         <p>Empreendo desde 2021 e, nesse tempo todo, nunca parei de produzir conteúdo. Sempre estive ativo na internet, e todo vídeo esbarrava no mesmo problema: ou eu editava na mão, ou pagava um editor e ficava esperando.</p>
         <p>Quando a IA abriu essa possibilidade, comecei a testar na minha própria operação. Validei, ajustei e uso até hoje. Os vídeos desta página foram editados assim.</p>
-        <p>Aí os meus alunos começaram a pedir pra aprender do mesmo jeito. Foi daí que nasceu o {marca}: tudo o que eu sei de edição com IA, no método que eu uso todos os dias.</p>
+        <p>Aí os meus alunos começaram a pedir pra aprender do mesmo jeito. Foi daí que nasceu o {marca}: tudo o que eu sei de edição com IA, no método que eu uso todos os dias.</p></>}
       </div>
     </section>
   );

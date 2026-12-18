@@ -73,8 +73,8 @@ export function DorDentista() {
   return (
     <section className="section container dx-dor" id="paciente">
       <div className="section-heading reveal">
-        <h2>O paciente já procura você <em>no Instagram.</em></h2>
-        <p>Antes de marcar, ele pesquisa. E o que ele quer ver é o que você já faz todo dia no consultório.</p>
+        <h2>Por que o colega cobra mais caro <em>que você?</em></h2>
+        <p><strong>Nem sempre ele é melhor dentista. Ele só parece melhor no Instagram.</strong> Antes de marcar, o paciente pesquisa. E ele não sabe avaliar uma lente bem feita ou um implante bem posicionado: ele avalia o que vê no perfil.</p>
       </div>
       <ul className="dx-numeros reveal" ref={lista}>
         {NUMEROS.map(n => (
@@ -82,17 +82,18 @@ export function DorDentista() {
         ))}
       </ul>
       <p className="dx-fonte reveal">Pesquisa da Simples Dental com 500 pacientes de todo o Brasil (2026), publicada no Mundo do Marketing.</p>
+      <p className="dx-dor-tese reveal">Perfil com vídeo do procedimento passa a imagem de clínica grande, de quem domina a técnica. <span>Perfil com três fotos e o último post de semanas atrás passa a imagem contrária, mesmo quando o trabalho é melhor.</span></p>
 
       <div className="dx-dor-virada reveal">
         <div className="dx-dor-cel"><Celular className="p2-cel-mini" escura={false}><Galeria /></Celular></div>
         <div className="dx-dor-texto">
-          <h3>Mas fazer vídeo toma tempo, <em>e o perfil fica parado.</em></h3>
+          <h3>Por que o seu perfil <em>ainda não é assim?</em></h3>
           <ul>
-            <li>Você sabe que precisa postar.</li>
-            <li>Não sobra tempo para gravar, editar e explicar cada tratamento.</li>
-            <li>E o perfil fica dias sem post novo.</li>
+            <li>Gravar exige paciente que aceite aparecer.</li>
+            <li>Editor ou agência custam caro e demoram.</li>
+            <li>E tem que repetir toda semana, senão o perfil para.</li>
           </ul>
-          <p className="dx-dor-agora"><Sparkles size={16} aria-hidden="true" /> Agora você baixa o vídeo pronto e posta em um minuto.</p>
+          <p className="dx-dor-agora"><Sparkles size={16} aria-hidden="true" /> Agora não precisa: o vídeo já vem pronto. Você baixa e posta em minutos.</p>
         </div>
       </div>
     </section>
@@ -146,10 +147,11 @@ export function FotosViramVideos() {
 
 /* ───────────── 2b. Anuncie mais (no lugar do "E o vídeo do seu anúncio?") ───────────── */
 
+// 18/12: só vídeos que estão na biblioteca (o que a página mostra, o aluno encontra lá dentro)
 const ANUNCIOS = [
-  { video: `${V}/dent-lente-completa.mp4`, nome: 'Anúncio 1' },
-  { video: `${V}/implantes.mp4`, nome: 'Anúncio 2' },
-  { video: `${V}/dent-5-tratamentos.mp4`, nome: 'Anúncio 3' },
+  { video: '/videos/catalogo/dent-lente-trilha.mp4', nome: 'Anúncio 1' },
+  { video: '/videos/catalogo/dent-implante-real.mp4', nome: 'Anúncio 2' },
+  { video: '/videos/catalogo/dent-zigomatico.mp4', nome: 'Anúncio 3' },
 ];
 
 /** Três anúncios em leque: o da frente toca e eles trocam de lugar sozinhos. */
@@ -165,8 +167,8 @@ export function AnuncieMais() {
   return (
     <section className="section container dx-anuncie" id="anuncio" ref={secao}>
       <div className="section-heading reveal">
-        <h2>Anuncie mais <em>a partir de agora.</em></h2>
-        <p>Os vídeos da biblioteca também servem de anúncio. Quando um cansar, é só baixar o próximo.</p>
+        <h2>Também serve <em>pro seu anúncio.</em></h2>
+        <p>Vídeo de procedimento é o tipo de anúncio que mais roda entre as clínicas. Quando um cansar, você baixa o próximo.</p>
       </div>
       <div className="dx-leque reveal">
         {ANUNCIOS.map((a, k) => {
@@ -182,7 +184,7 @@ export function AnuncieMais() {
         })}
       </div>
       <ul className="dx-anuncie-lista reveal">
-        {[['Vídeo pronto', 'para impulsionar ou anunciar'], ['Anúncio novo', 'quando o antigo parar de trazer contato'], ['Sem agência', 'você escolhe, baixa e sobe']].map(([t, l]) => (
+        {[['Vídeo pronto', 'pra impulsionar ou anunciar'], ['Anúncio novo', 'sem esperar agência']].map(([t, l]) => (
           <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" /><span><strong>{t}</strong> {l}</span></li>
         ))}
       </ul>
@@ -280,11 +282,12 @@ export function PrimeiroGuiado() {
 
 /* ───────────── 4. O que muda na sua clínica ───────────── */
 
+// 18/12: na narrativa do "parecer melhor"; vídeos só da biblioteca; sem prometer número de pacientes (CFO)
 const MUDANCAS = [
-  { titulo: 'Perfil com post novo toda semana', linha: 'Sempre tem vídeo novo na biblioteca: o seu Instagram não fica parado.', video: `${V}/analise-do-sorriso.mp4` },
-  { titulo: 'O paciente entende o tratamento', linha: 'A explicação em 3D mostra o que você faria na cadeira.', video: `${V}/dent-5-tratamentos.mp4` },
-  { titulo: 'Sem perder tempo editando', linha: 'O vídeo já vem pronto: é escolher, baixar e postar.', video: `${V}/antes-depois-lentes.mp4` },
-  { titulo: 'Padrão de clínica grande', linha: 'Vídeo com acabamento de agência, sem você abrir programa de edição.', video: `${V}/dent-implante-passo.mp4` },
+  { titulo: 'Perfil de quem domina a técnica', linha: 'Quem entra no seu Instagram vê o procedimento acontecendo, não só o resultado.', video: '/videos/catalogo/dent-implante-real.mp4' },
+  { titulo: 'O paciente chega entendendo o valor', linha: 'Ele já viu o trabalho antes de pedir o orçamento.', video: '/videos/catalogo/dent-explicacao.mp4' },
+  { titulo: 'Perfil sempre movimentado', linha: 'Vídeo pronto pra postar, sem tirar tempo do consultório.', video: '/videos/catalogo/dent-lente-narrado.mp4' },
+  { titulo: 'Padrão de clínica grande', linha: 'Acabamento de agência, sem pagar agência.', video: '/videos/catalogo/dent-zigomatico.mp4' },
 ];
 
 function CartaoMuda({ titulo, linha, video, n }: { titulo: string; linha: string; video: string; n: number }) {
@@ -301,8 +304,8 @@ export function MudaNaClinica() {
   return (
     <section className="section container dx-muda" id="o-que-muda">
       <div className="section-heading reveal">
-        <h2>O que muda <em>na sua clínica.</em></h2>
-        <p>O tratamento você já faz. A biblioteca faz ele aparecer.</p>
+        <h2>O que muda quando o seu perfil <em>mostra o procedimento.</em></h2>
+        <p>O tratamento você já faz. O vídeo faz o paciente enxergar.</p>
       </div>
       <ul className="dx-muda-lista">{MUDANCAS.map((m, k) => <CartaoMuda key={m.titulo} {...m} n={k + 1} />)}</ul>
     </section>
@@ -328,8 +331,8 @@ export function BibliotecaVitrine({ prontos, chegando }: { prontos: string[]; ch
         </Celular>
         <ol className="dx-bib-passos">
           {[['Entre na biblioteca', 'O acesso chega no seu e-mail assim que o pagamento é aprovado.'],
-            ['Escolha o procedimento', 'Implante, zigomático, lente e os próximos que entram toda semana.'],
-            ['Baixe e poste', 'Em alta qualidade, no formato do Reels. Com a sua legenda e, se quiser, a sua logo.']].map(([t, l], k) => (
+            ['Escolha o procedimento', 'Os vídeos ficam separados por tratamento. É só escolher.'],
+            ['Baixe e poste', 'Em alta qualidade, no formato do Reels. Se quiser, com a sua logo.']].map(([t, l], k) => (
             <li key={t}><span className="dx-bib-n">{k + 1}</span><div><strong>{t}</strong><p>{l}</p></div></li>
           ))}
         </ol>
@@ -352,7 +355,7 @@ export function BonusCriar() {
       <div className="section-heading reveal">
         <span className="dx-bib-tag">Bônus</span>
         <h2>E, se quiser, aprenda a <em>criar os seus.</em></h2>
-        <p>Não achou o procedimento que você queria? Nas videoaulas curtas eu te mostro como gerar os seus vídeos com IA, começando pelas opções gratuitas. E o Catálogo de Estilos te dá o modelo de cada tipo de vídeo.</p>
+        <p>Quer um procedimento que ainda não está na biblioteca, ou um vídeo só da sua clínica? Nas videoaulas curtas eu te mostro, tela por tela, como criar os seus vídeos com IA, mesmo que você nunca tenha usado. E o Catálogo de Estilos te dá o modelo de cada tipo de vídeo.</p>
       </div>
       <div className="dx-bonus-capas reveal" aria-hidden="true">
         {['dent-implante-3d', 'dent-dente-3d', 'antes-e-depois-dentes', 'dent-lente-por-lente', 'dent-analise-sorriso'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
@@ -376,7 +379,7 @@ export function RecebeBiblioteca({ capas }: { capas: string[] }) {
         </article>
         <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-modulos recebe-arte-niveis" aria-hidden="true">{['01', '02', '03'].map(n => <img key={n} src={`/img/recebe/io-pg-modulo-${n}.webp`} alt="" width={400} height={720} loading="lazy" decoding="async" />)}</div>
-          <div className="recebe-texto"><span className="recebe-tag">Bônus</span><h3>Videoaulas pra criar os seus</h3><p>Curtas, tela por tela, começando pelas IAs gratuitas. Pra quando quiser um vídeo que ainda não está na biblioteca.</p></div>
+          <div className="recebe-texto"><span className="recebe-tag">Bônus</span><h3>Videoaulas pra criar os seus</h3><p>Curtas, tela por tela, do primeiro vídeo ao mais avançado. Pra quando quiser um vídeo que ainda não está na biblioteca.</p></div>
         </article>
         <article className="recebe-item reveal">
           <div className="recebe-arte recebe-arte-catalogo" aria-hidden="true">{['dent-dente-3d', 'antes-e-depois-dentes', 'dent-lente-por-lente'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}</div>

@@ -3402,3 +3402,11 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .dx-bonus-capas img { width: min(17vw, 110px); aspect-ratio: 9 / 16; height: auto; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
 .dx-recebe-icone { display: grid; place-items: center; }
 .dx-recebe-icone svg { width: 56px; height: 56px; color: var(--p2-verde, #0f8f6a); }
+
+/* 18/12 /dentista (copy da biblioteca): a frase-tese da dor e a âncora de valor acima do preço */
+.pro2 .dx-dor-tese { max-width: 620px; margin: 22px auto 0; text-align: center; font-size: 17px; line-height: 1.45; font-weight: 700; color: var(--foreground); }
+.pro2 .dx-dor-tese span { display: block; margin-top: 6px; font-weight: 500; color: var(--muted-foreground); }
+.pro2 .offer-price .p2-ancora { margin: 0 0 10px; font-size: 13px; line-height: 1.4; color: var(--muted-foreground); }
+/* 18/12: o título novo é mais longo: as duas linhas quebram (equilibradas) e a segunda fica menor, como apoio */
+.pro2.nicho-dentista .hero h1.hero-titulo > span { white-space: normal; text-wrap: balance; max-width: 15em; font-size: clamp(25px, 7.2vw, 50px); }
+.pro2.nicho-dentista .hero h1.hero-titulo > em { white-space: normal; text-wrap: balance; max-width: 22em; margin-top: 6px; font-size: clamp(17px, 4.6vw, 28px); line-height: 1.2; }

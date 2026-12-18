@@ -685,16 +685,17 @@ function VideoAberto({ src, nome, fechar }: { src: string; nome: string; fechar:
 
 /** `neutro` (/dentista, 9/12): só o nome da pessoa, sem a profissão (os alunos não são dentistas: nem mentira, nem verdade). */
 const nomeNeutro = (nome: string) => nome.replace(/^Professora? /, '');
-const quemNeutro = (quem: string, nome = 'Modo Editor') => /^Profissional|^Aluno do Modo Editor/.test(quem) ? `Aluno do ${nome}` : quem.split(' · ')[0]!;
-export function ProvaSocial({ prints: lista, neutro = false }: { prints: { src: string; quem: string }[]; neutro?: boolean }) {
+// 18/12: no neutro o print vira só "Aluno": eram alunos do Modo Editor, e "Aluno do Insta Odonto" seria falso
+const quemNeutro = (quem: string) => /^Profissional|^Aluno do Modo Editor/.test(quem) ? 'Aluno' : quem.split(' · ')[0]!;
+export function ProvaSocial({ prints: lista, neutro = false, texto }: { prints: { src: string; quem: string }[]; neutro?: boolean; /** 18/12: título (2 partes) e linha do neutro */ texto?: [string, string, string] | undefined }) {
   const marca = useContext(Marca);
-  const prints = neutro ? lista.map(p => ({ ...p, quem: quemNeutro(p.quem, marca.nome) })) : lista;
+  const prints = neutro ? lista.map(p => ({ ...p, quem: quemNeutro(p.quem) })) : lista;
   const [aberto, setAberto] = useState<Depo | null>(null);
   const [print, setPrint] = useState<string | null>(null);
   const fechar = () => { setAberto(null); setPrint(null); };
   return (
     <section className="p2-prova" id="depoimentos">
-      <div className="section container p2-prova-topo"><div className="section-heading reveal">{neutro ? <><h2>Quem já faz vídeo <em>com IA comigo.</em></h2><p>Alunos de outras áreas: o depoimento e o vídeo que eles fizeram.</p></> : <><h2>Profissionais que já <em>usam o {marca.nome}.</em></h2><p>Alunos reais do {marca.nome}: o depoimento e o vídeo que eles editaram.</p></>}</div></div>
+      <div className="section container p2-prova-topo"><div className="section-heading reveal">{neutro ? (texto ? <><h2>{texto[0]} <em>{texto[1]}</em></h2><p>{texto[2]}</p></> : <><h2>Quem já faz vídeo <em>com IA comigo.</em></h2><p>Alunos de outras áreas: o depoimento e o vídeo que eles fizeram.</p></>) : <><h2>Profissionais que já <em>usam o {marca.nome}.</em></h2><p>Alunos reais do {marca.nome}: o depoimento e o vídeo que eles editaram.</p></>}</div></div>
       <Esteira itens={DEPOIMENTOS} rotulo="Depoimentos em vídeo" render={(d, i, { copia, ativo, perto }) => (
         <li key={i} className="p2-depo" aria-hidden={copia || undefined}>
           <button type="button" className="p2-depo-tela" style={{ backgroundImage: `url(${capa(d.src)})` }}

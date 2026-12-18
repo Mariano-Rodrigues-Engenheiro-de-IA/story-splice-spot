@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PaginaPro2 } from '@/components/pagina-pro2';
 import { AnuncieMais, BibliotecaVitrine, BonusCriar, DorDentista, MudaNaClinica, RecebeBiblioteca } from '@/components/dentista-secoes';
-import { emBreve, procedimentos, videos } from '@/lib/biblioteca';
+import { emBreve, procedimentos, totalVideos, videos } from '@/lib/biblioteca';
 import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
 
@@ -11,6 +11,10 @@ import type { Nicho } from '@/lib/nichos';
    na página branca da /estetica, com tudo voltado para o dentista. Os vídeos são os de odontologia que já fizemos
    (public/videos/dentista); quando houver mais, é só somar na lista `estilos`. */
 const V = '/videos/dentista';
+/** "a, b e c" */
+const lista = (xs: string[]) => xs.length < 2 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`;
+// 18/12: a resposta acompanha a biblioteca (muda sozinha quando entra procedimento novo)
+const ESPECIALIDADE = `Hoje a biblioteca tem ${lista(procedimentos)}, e entram procedimentos novos toda semana. Se o seu ainda não estiver lá, as aulas te mostram como criar.`;
 
 const nicho: Nicho = {
   marca: { nome: 'Insta Odonto', logo: '/img/marca/insta-odonto-logo-escuro.webp', icone: '/img/marca/insta-odonto-icone.webp' }, // 14/12: o produto virou Insta Odonto (mesmo endereço, checkout e pixel)
@@ -30,49 +34,58 @@ const nicho: Nicho = {
     { src: '/videos/cenas/dente.mp4', profissao: 'Explicação', emoji: '🦷' },
     { src: `${V}/antes-depois-lentes.mp4`, profissao: 'Antes e depois', emoji: '✨' },
   ],
-  titulo: ['Vídeos prontos pra sua clínica.', 'É só baixar e postar.'],
+  // 18/12: página genérica ("pega pronto e posta" + narrativa do colega); o procedimento fica só no anúncio
+  titulo: ['O paciente escolhe quem parece melhor no Instagram.', 'Vídeos prontos pra sua clínica. É só baixar e postar.'],
   iaGratis: true, // 13/12: o método não exige ChatGPT nem Claude pagos; a promessa é gerar com IA e começar grátis
-  frase: 'Uma biblioteca de vídeos de odontologia feitos com IA, organizados por procedimento, com vídeos novos toda semana. Você escolhe, baixa e posta. E, se quiser, aprende a criar os seus do zero.',
+  frase: 'Uma biblioteca de vídeos de odontologia feitos com IA, prontos pra postar. Você entra, escolhe, baixa e posta. Sem gravar, sem editar e sem expor paciente. E, se quiser, aprende a criar os seus.',
   publico: 'Dentistas',
   galeriaPrimeiro: 'Explicação em 3D',
   nome: 'Dentista',
   ideias: [],
   regra: '',
-  duvida: ['Tem vídeo da minha especialidade?', 'Hoje a biblioteca tem implante, implante zigomático e lentes de contato, e entram procedimentos novos toda semana, como canal, clareamento e alinhador. Se o seu ainda não estiver lá, as aulas te mostram como criar.'],
+  duvida: ['Tem vídeo da minha especialidade?', ESPECIALIDADE],
   duvidasExtras: [],
   duvidasTodas: [
     ['O que exatamente eu estou comprando?', 'O acesso à Biblioteca Insta Odonto: vídeos prontos dos procedimentos para baixar e postar, com vídeos novos toda semana. De bônus, as videoaulas para criar os seus vídeos e o Catálogo de Estilos.'],
     ['Preciso saber editar vídeo?', 'Não. O vídeo já vem pronto: você baixa e posta. Editar só se quiser, e as aulas mostram como.'],
-    ['Tem vídeo da minha especialidade?', 'Hoje a biblioteca tem implante, implante zigomático e lentes de contato, e entram procedimentos novos toda semana, como canal, clareamento e alinhador. Se o seu ainda não estiver lá, as aulas te mostram como criar.'],
+    ['Tem vídeo da minha especialidade?', ESPECIALIDADE],
+    ['Quantos vídeos tem hoje?', `Hoje são ${totalVideos} vídeos prontos, de ${lista(procedimentos)}. Procedimentos novos entram toda semana, e você vê na própria página quais são os próximos.`],
     ['Funciona no celular?', 'Funciona. Você abre a biblioteca no celular, baixa o vídeo e posta direto no Instagram.'],
     ['Posso colocar a logo da minha clínica?', 'Pode. Você posta como está ou coloca a sua logo e o seu WhatsApp no vídeo.'],
-    ['Outros dentistas vão postar o mesmo vídeo?', 'Pode acontecer, mas o seu paciente vê o seu perfil, não o de outro dentista. E com a sua legenda, a sua logo ou a sua voz, o vídeo fica com a cara da sua clínica.'],
+    ['Outros dentistas vão postar o mesmo vídeo?', 'O seu paciente vê o seu perfil, não o de um dentista de outra cidade. E com a sua logo e a sua legenda, o vídeo fica com a cara da sua clínica.'],
+    ['Posso postar isso? E o CFO?', 'Os vídeos explicam o procedimento sem paciente real, sem preço e sem promessa de resultado. Ao postar, use o aviso "imagem ilustrativa" e o seu nome e CRO, como pede o CFO para a publicidade.'],
     ['Posso usar no anúncio?', 'Pode, no seu perfil e nos seus anúncios. Os vídeos explicam o procedimento, sem promessa de resultado.'],
-    ['Preciso pagar alguma IA?', 'Para usar a biblioteca, não. Se quiser criar os seus vídeos, as aulas começam pelas opções gratuitas.'],
+    ['Preciso pagar alguma IA?', 'Para usar a biblioteca, não. Você baixa e posta.'],
     ['A minha secretária ou o meu social media pode usar?', 'Pode. Quem cuida do Instagram da clínica entra na biblioteca, baixa e posta.'],
     ['Como recebo o acesso?', 'O login chega no seu e-mail assim que o pagamento é aprovado. No PIX e no cartão é na hora.'],
     ['E se eu não gostar?', 'Você tem 7 dias de garantia. Pede o reembolso e recebe 100% do valor de volta.'],
   ],
   semDelegar: true,
-  oferta: { topo: 'Pagamento único. Acesso na hora. 7 dias de garantia.', sub: 'A biblioteca de vídeos prontos para dentistas, com os bônus pra criar os seus' },
-  estilos: {
-    titulo: ['Mais vídeos de odontologia', 'feitos com IA.'],
-    itens: [
-      // 13/12: gerados com IA do zero (sem gravação), os mesmos do criativo 02
-      { src: `${V}/dent-lente-completa.mp4`, titulo: 'A lente de contato, do começo ao fim', profissao: 'Lentes', emoji: '✨' },
-      { src: `${V}/dent-5-tratamentos.mp4`, titulo: 'Cinco tratamentos, um vídeo', profissao: 'Tratamentos', emoji: '🦷' },
-      { src: `${V}/dent-implante-passo.mp4`, titulo: 'O implante, passo a passo', profissao: 'Implante', emoji: '🦷' },
-      { src: `${V}/implantes.mp4`, titulo: 'O sorriso novo com implantes', profissao: 'Implante', emoji: '🦷' },
-      { src: `${V}/lente-por-lente.mp4`, titulo: 'Um sorriso, lente por lente', profissao: 'Lentes', emoji: '🦷' },
-      { src: `${V}/analise-do-sorriso.mp4`, titulo: 'O sorriso analisado', profissao: 'Antes e depois', emoji: '✨' },
-      { src: `${V}/escaner-do-sorriso.mp4`, titulo: 'O escâner do sorriso', profissao: 'Lentes', emoji: '🦷' },
-      { src: `${V}/antes-depois-lentes.mp4`, titulo: 'Antes e depois das lentes', profissao: 'Antes e depois', emoji: '✨' },
-      { src: '/videos/cenas/dente.mp4', titulo: 'O dente por dentro, em 3D', profissao: 'Explicação', emoji: '🦷' },
+  oferta: {
+    titulo: ['Seu perfil com vídeo de procedimento', 'ainda hoje.'],
+    topo: 'Pagamento único. Acesso na hora. 7 dias de garantia.',
+    sub: 'A biblioteca de vídeos prontos para dentistas, com os bônus pra criar os seus',
+    // 18/12: âncora de valor no lugar do "Preço de lançamento" de 197 (que não tinha prazo e não batia com o checkout)
+    ancora: 'Um editor cobra por vídeo. Uma agência cobra de R$ 2 mil a R$ 8 mil por mês.',
+    semLancamento: true,
+  },
+  provaTexto: ['Alunos que já fazem vídeo', 'com IA comigo.', 'Profissionais de várias áreas: o depoimento e o vídeo que eles fizeram.'],
+  criador: {
+    cargo: 'Crio vídeos com IA para clínicas odontológicas',
+    textos: [
+      'Produzo conteúdo desde 2021 e hoje faço vídeos de procedimento com IA para clínicas odontológicas.',
+      'Uma coisa ficou clara: o dentista não precisa aprender a editar. Ele precisa do vídeo pronto, do jeito certo, pra postar.',
+      'Por isso eu montei a Biblioteca Insta Odonto: os vídeos que eu faria para uma clínica, prontos pra você baixar. E, para quem quiser ir além, eu ensino o caminho que eu uso.',
     ],
   },
-  fim: ['O Instagram da sua clínica', 'com vídeo novo hoje.'],
+  estilos: {
+    // 18/12: a esteira mostra SÓ o que está na biblioteca (o que o dentista vê aqui, ele encontra lá dentro)
+    titulo: ['Alguns vídeos', 'que já estão na biblioteca.'],
+    itens: videos.map(v => ({ src: v.previa, titulo: v.titulo, profissao: v.procedimento, emoji: '🦷' })),
+  },
+  fim: ['O paciente já está olhando o seu perfil.', 'Mostre o seu trabalho a ele hoje.'],
   checkout: { url: siteConfig.checkoutUrl, parcela: siteConfig.installmentValue },
-  faixas: ['Biblioteca de vídeos', 'Baixe e poste', 'Vídeo novo toda semana'],
+  faixas: ['Pronto pra postar', 'Sem gravar', 'Sem editar', 'Sem aparecer'],
   semSegure: true,
   semMenu: true,
   depoimentosNeutros: true,
@@ -86,7 +99,7 @@ const nicho: Nicho = {
   },
   ofertaItens: [
     ['Biblioteca Insta Odonto', 'Vídeos prontos dos procedimentos, por tratamento, pra baixar e postar.'],
-    ['Bônus: videoaulas pra criar os seus', 'Curtas, tela por tela, começando pelas IAs gratuitas.'],
+    ['Bônus: videoaulas pra criar os seus', 'Curtas, tela por tela, do primeiro vídeo ao mais avançado.'],
     ['Bônus: Catálogo de Estilos', 'Mais de 10 modelos de vídeo com exemplo, pra criar no mesmo estilo.'],
     ['Suporte no WhatsApp', 'Ficou com dúvida? Você fala comigo direto.'],
     ['Vídeos novos toda semana', 'Acesso na hora, liberado assim que o pagamento é aprovado.'],
@@ -103,10 +116,9 @@ export const Route = createFileRoute('/dentista')({
     { name: 'twitter:card', content: 'summary_large_image' },
   ], links: [{ rel: 'preload', as: 'image', href: nicho.vsl!.poster, fetchPriority: 'high' }] }),
   component: () => <PaginaPro2 nicho={nicho}
-    antesGaleria={<><DorDentista /><BibliotecaVitrine prontos={procedimentos} chegando={emBreve} /></>}
-    extra={<AnuncieMais />}
+    antesGaleria={<><DorDentista /><BibliotecaVitrine prontos={procedimentos} chegando={emBreve.slice(0, 4)} /></>}
+    extra={<><MudaNaClinica /><AnuncieMais /></>}
     como={null}
-    depoisComo={<MudaNaClinica />}
     gratis={<BonusCriar />}
     recebe={<RecebeBiblioteca capas={videos.map(v => v.previa.replace(/\.mp4$/, '.webp'))} />} />,
 });

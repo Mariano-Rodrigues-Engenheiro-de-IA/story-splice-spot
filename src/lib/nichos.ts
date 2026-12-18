@@ -73,8 +73,14 @@ export type Nicho = {
   iaGratis?: boolean;
   /** 19/12 (/dentista, biblioteca): as dúvidas frequentes inteiras deste nicho (substitui a lista montada) */
   duvidasTodas?: [string, string][];
-  /** 19/12: a frase sob "Comece hoje." e a linha sob o nome do produto na oferta */
-  oferta?: { topo: string; sub: string };
+  /** 19/12: a frase sob "Comece hoje." e a linha sob o nome do produto na oferta.
+   *  18/12 (copy da biblioteca): `titulo` no lugar de "Comece hoje.", `ancora` = comparação de valor acima do preço e
+   *  `semLancamento` = sem "Preço de lançamento" nem o número girando de 197 (o preço aparece parado). */
+  oferta?: { topo: string; sub: string; titulo?: [string, string]; ancora?: string; semLancamento?: boolean };
+  /** 18/12: título e linha dos depoimentos quando `depoimentosNeutros` (os alunos são de outras áreas) */
+  provaTexto?: [string, string, string];
+  /** 18/12: cargo e parágrafos do "Prazer, eu sou o Mariano" desta página (vazio = o texto geral, que fala de edição) */
+  criador?: { cargo: string; textos: string[] };
   /** 19/12: sem o "Prefere delegar?" (serviço de edição) abaixo do preço */
   semDelegar?: boolean;
 };

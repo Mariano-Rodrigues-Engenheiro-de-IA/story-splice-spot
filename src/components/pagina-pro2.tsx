@@ -82,12 +82,13 @@ const offerItems = [
   ['Acesso na hora', 'Liberado assim que o pagamento é aprovado. Você precisa de computador e do plano da sua IA.'],
 ];
 
-function Offer({ itens = offerItems, faixas, iaGratis = false, textos, semDelegar = false }: { itens?: string[][] | undefined; faixas?: string[] | undefined; iaGratis?: boolean; textos?: { topo: string; sub: string } | undefined; semDelegar?: boolean }) {
+function Offer({ itens = offerItems, faixas, iaGratis = false, textos, semDelegar = false }: { itens?: string[][] | undefined; faixas?: string[] | undefined; iaGratis?: boolean; textos?: { topo: string; sub: string; titulo?: [string, string]; ancora?: string; semLancamento?: boolean } | undefined; semDelegar?: boolean }) {
   const venda = useContext(Venda);
   const marca = useContext(Marca);
-  return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>Comece <em>hoje.</em></h2><p>{textos?.topo ?? (iaGratis ? 'Pagamento único. Começa com IA grátis. 7 dias de garantia.' : 'Pagamento único. Vídeos sem limite. 7 dias de garantia.')}</p></div>
+  const lancamento = !textos?.semLancamento && !!siteConfig.priceAfterLaunch;
+  return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>{textos?.titulo ? <>{textos.titulo[0]} <em>{textos.titulo[1]}</em></> : <>Comece <em>hoje.</em></>}</h2><p>{textos?.topo ?? (iaGratis ? 'Pagamento único. Começa com IA grátis. 7 dias de garantia.' : 'Pagamento único. Vídeos sem limite. 7 dias de garantia.')}</p></div>
     <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><IconeMarca />{marca.nome}</h3><p>{textos?.sub ?? (iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje')}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
-      <div className="offer-price"><p className="preco-rotulo">{siteConfig.priceAfterLaunch ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup><Odometro valor={siteConfig.pro.price} de={siteConfig.priceAfterLaunch || siteConfig.pro.price} /><span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
+      <div className="offer-price">{textos?.ancora && <p className="p2-ancora">{textos.ancora}</p>}<p className="preco-rotulo">{lancamento ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup>{textos?.semLancamento ? <span className="p2-preco-fixo">{siteConfig.pro.price}</span> : <Odometro valor={siteConfig.pro.price} de={lancamento ? siteConfig.priceAfterLaunch : siteConfig.pro.price} />}<span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
       <div className="guarantee"><SpinningSeal /><div><strong>Garantia de 7 dias</strong><p>Testou e não era pra você? Peça o reembolso dentro de 7 dias e receba tudo de volta.</p></div></div></div>
     <Faixas sempre palavras={faixas} />
     {siteConfig.servico.ativo && siteConfig.whatsapp && !semDelegar && <aside className="delegar reveal"><div><strong>Prefere delegar?</strong><p>A nossa equipe edita pra você. Manda a gravação e recebe pronto.</p></div><a className="delegar-link zap-link" href={linkServico()} target="_blank" rel="noopener noreferrer" onClick={() => { evento('Contact', { content_name: 'Edição por vídeo' }); eventoProprio('Servico_WhatsApp'); }}><MessageCircle size={15} /> Quero delegar</a></aside>}</section>;
@@ -252,14 +253,14 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, grati
           ? <Saidas titulo={<>{nicho.estilos.titulo[0]} <em>{nicho.estilos.titulo[1]}</em></>} itens={nicho.estilos.itens} />
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
         {extra}
-        <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} />
+        <ProvaSocial prints={siteConfig.pro.prints.filter(Boolean)} neutro={!!nicho.depoimentosNeutros} texto={nicho.provaTexto} />
         {como === undefined ? <ComoFunciona feed={nicho.feed} semIAs={!!nicho.iaGratis} /> : como}
         {depoisComo}
         {!nicho.semSegure && <Segure />}
         <div className="container"><CtaMeio /></div>
         {nicho.regraTitulo && nicho.regra && <RegraConselho titulo={nicho.regraTitulo} texto={nicho.regra} />}
         {gratis ?? (nicho.iaGratis ? <ComeceGratis /> : <QualIA2 />)}
-        <Creator name={siteConfig.creator.name} photo={siteConfig.creator.photo} />
+        <Creator name={siteConfig.creator.name} photo={siteConfig.creator.photo} cargo={nicho.criador?.cargo} textos={nicho.criador?.textos} />
         {recebe ?? <WhatYouGet suporte niveis={!!nicho.recebe?.niveis} catalogo={nicho.recebe?.catalogo} principal={nicho.recebe?.principal} />}
         {nicho.custo && <CustoHoje {...nicho.custo} preco={siteConfig.pro.price} />}
         <Offer itens={nicho.ofertaItens} faixas={nicho.faixas} iaGratis={!!nicho.iaGratis} textos={nicho.oferta} semDelegar={!!nicho.semDelegar} />
