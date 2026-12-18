@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, CheckCheck, ShieldCheck, Sparkles } from 'lucide-react';
 import { Celular, VideoVivo } from '@/components/pro2';
 import { LogoWhatsApp } from '@/components/marcas-ia';
+import { CATEGORIAS_VITRINE, VitrineBiblioteca } from '@/components/vitrine-biblioteca';
 
 /* Seções só da /dentista (10/12/2026), pedidas por ele para "convencer mais":
    1. a dor (o paciente procura no Instagram, os casos ficam parados na galeria), com números de pesquisa CONFERIDOS na fonte;
@@ -315,50 +316,69 @@ export function MudaNaClinica() {
 
 /* ───────────── 19/12: a Biblioteca na frente (vídeo pronto é a promessa; criar é bônus) ───────────── */
 
-/** A biblioteca por dentro: a gravação de verdade da tela (/dentista/biblioteca), os 3 passos e os procedimentos. */
-export function BibliotecaVitrine({ prontos, chegando }: { prontos: string[]; chegando: string[] }) {
-  const [secao, naTela] = useNaTela<HTMLElement>('100px 0px');
+/** 18/12: a vitrine da biblioteca (notebook + celular com os vídeos rodando e o cursor escolhendo), as categorias e os
+ *  3 passos. Saíram a gravação lenta da tela, as etiquetas "já na biblioteca / entrando" e o link para a biblioteca real. */
+export function BibliotecaVitrine() {
   return (
-    <section className="section container dx-bib" id="biblioteca" ref={secao}>
+    <section className="section container dx-bib" id="biblioteca">
       <div className="section-heading reveal">
         <span className="dx-bib-tag">Biblioteca Insta Odonto</span>
-        <h2>Escolha o procedimento. <em>Baixe e poste.</em></h2>
-        <p>Vídeos prontos de odontologia, organizados por tratamento. Você não grava, não edita e não precisa saber nada de IA.</p>
+        <h2>Escolha o vídeo. <em>Baixe e poste.</em></h2>
+        <p>Vídeos prontos de odontologia, separados por procedimento. Você não grava, não edita e não precisa saber nada de IA.</p>
       </div>
-      <div className="dx-bib-corpo reveal">
-        <Celular className="dx-bib-cel">
-          <VideoVivo src={`${V}/biblioteca-por-dentro.mp4`} ativo={naTela} perto={naTela} label="A biblioteca por dentro: escolher o procedimento e baixar o vídeo" />
-        </Celular>
-        <ol className="dx-bib-passos">
-          {[['Entre na biblioteca', 'O acesso chega no seu e-mail assim que o pagamento é aprovado.'],
-            ['Escolha o procedimento', 'Os vídeos ficam separados por tratamento. É só escolher.'],
-            ['Baixe e poste', 'Em alta qualidade, no formato do Reels. Se quiser, com a sua logo.']].map(([t, l], k) => (
-            <li key={t}><span className="dx-bib-n">{k + 1}</span><div><strong>{t}</strong><p>{l}</p></div></li>
-          ))}
-        </ol>
-      </div>
-      <div className="dx-bib-procs reveal">
-        <p className="dx-bib-procs-rotulo">Já na biblioteca</p>
-        <div className="dx-bib-chips">{prontos.map(p => <span key={p} className="pronto"><Check size={13} strokeWidth={3} aria-hidden="true" /> {p}</span>)}</div>
-        <p className="dx-bib-procs-rotulo">Entrando nas próximas semanas</p>
-        <div className="dx-bib-chips">{chegando.map(p => <span key={p}>{p}</span>)}</div>
-      </div>
-      <p className="dx-bib-link reveal"><a href="/dentista/biblioteca">Ver a biblioteca por dentro <ArrowRight size={15} aria-hidden="true" /></a></p>
+      <div className="reveal"><VitrineBiblioteca /></div>
+      <div className="dx-bib-cats reveal">{CATEGORIAS_VITRINE.map(c => <span key={c}>{c}</span>)}<span>e muito mais</span></div>
+      <ol className="dx-bib-passos dx-bib-passos-linha reveal">
+        {[['Entre na biblioteca', 'O acesso chega no seu e-mail assim que o pagamento é aprovado.'],
+          ['Escolha o vídeo', 'Separados por procedimento. É só tocar no que você quer.'],
+          ['Baixe e poste', 'Em alta qualidade, no formato do Reels. Se quiser, com a sua logo.']].map(([t, l], k) => (
+          <li key={t}><span className="dx-bib-n">{k + 1}</span><div><strong>{t}</strong><p>{l}</p></div></li>
+        ))}
+      </ol>
     </section>
   );
 }
 
-/** O bônus: aprender a criar os próprios vídeos (o que antes era a promessa principal). */
+/** O bônus: aprender a criar os próprios vídeos. 18/12, pedido dele: a seção estava fraca ("umas fotinhas"); agora é
+ *  um banner da área de membros (notebook com as aulas do Insta Odonto) e o que a pessoa aprende. */
+const AULAS = [
+  { capa: '/img/recebe/io-pg-modulo-00.webp', nome: 'Comece aqui', aulas: '3 aulas' },
+  { capa: '/img/recebe/io-pg-modulo-01.webp', nome: 'Vídeos com IA', aulas: 'do zero ao pronto' },
+  { capa: '/img/recebe/io-pg-modulo-02.webp', nome: 'Edição · parte 1', aulas: 'tela por tela' },
+  { capa: '/img/recebe/io-pg-modulo-03.webp', nome: 'Edição · parte 2', aulas: 'tela por tela' },
+];
+const APRENDE = [
+  ['O procedimento que ainda não está na biblioteca', 'Você cria o vídeo do tratamento que quiser, do zero, com IA.'],
+  ['Com a sua cara', 'A sua voz, a sua logo e o jeito da sua clínica.'],
+  ['Os vídeos que você grava, editados pela IA', 'Corte, legenda e o procedimento ilustrado enquanto você explica.'],
+  ['Catálogo de Estilos', 'Mais de 10 modelos de vídeo, cada um com exemplo, pra criar no mesmo estilo.'],
+];
 export function BonusCriar() {
   return (
-    <section className="section container dx-bonus" id="bonus">
-      <div className="section-heading reveal">
-        <span className="dx-bib-tag">Bônus</span>
-        <h2>E, se quiser, aprenda a <em>criar os seus.</em></h2>
-        <p>Quer um procedimento que ainda não está na biblioteca, ou um vídeo só da sua clínica? Nas videoaulas curtas eu te mostro, tela por tela, como criar os seus vídeos com IA, mesmo que você nunca tenha usado. E o Catálogo de Estilos te dá o modelo de cada tipo de vídeo.</p>
-      </div>
-      <div className="dx-bonus-capas reveal" aria-hidden="true">
-        {['dent-implante-3d', 'dent-dente-3d', 'antes-e-depois-dentes', 'dent-lente-por-lente', 'dent-analise-sorriso'].map(id => <img key={id} src={`/videos/catalogo/${id}.webp`} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
+    <section className="section container dx-bonus2" id="bonus">
+      <div className="dx-bonus2-grade">
+        <div className="dx-bonus2-arte reveal" aria-hidden="true">
+          <div className="vb-note dx-bonus2-note">
+            <div className="vb-note-tela dx-area2">
+              <aside><img src="/img/marca/insta-odonto-logo-branco.webp" alt="" /><b>Início</b><span>Biblioteca</span><span>Aulas</span><span>Suporte</span></aside>
+              <div className="dx-area2-corpo">
+                <p className="dx-area2-ola">Bem-vindo ao Insta Odonto 👋</p>
+                <div className="dx-area2-cont"><img src="/img/recebe/io-pg-modulo-01.webp" alt="" /><div><small>Continuar assistindo</small><strong>Vídeos com IA · Aula 2</strong><span><i /></span></div></div>
+                <p className="dx-area2-rot">Aprenda a criar os seus</p>
+                <ul>{AULAS.map(a => <li key={a.nome}><img src={a.capa} alt="" loading="lazy" decoding="async" /><b>{a.nome}</b><small>{a.aulas}</small></li>)}</ul>
+              </div>
+            </div>
+            <div className="vb-note-base" />
+          </div>
+          <span className="dx-bonus2-selo">Bônus incluso</span>
+        </div>
+        <div className="dx-bonus2-texto reveal">
+          <span className="dx-bib-tag">Bônus</span>
+          <h2>Quer ir além? <em>Aprenda a criar os seus.</em></h2>
+          <p>Além da biblioteca, você leva as videoaulas do Insta Odonto. Curtas, tela por tela, pra quem nunca usou IA.</p>
+          <ul>{APRENDE.map(([t, l]) => <li key={t}><Check size={17} strokeWidth={3} aria-hidden="true" /><div><strong>{t}</strong><span>{l}</span></div></li>)}</ul>
+          <p className="dx-bonus2-nota">Tudo isso vem junto com a biblioteca, sem pagar nada a mais.</p>
+        </div>
       </div>
     </section>
   );

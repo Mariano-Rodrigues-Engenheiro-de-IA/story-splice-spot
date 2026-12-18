@@ -240,7 +240,7 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, grati
       <main>
         <section className="hero" aria-labelledby="hero-title">
           {!nicho.semSelo && <div className="badge"><span className="record-dot" />{nicho.mudou && !nicho.seloIA ? nicho.selo : <>Funciona no ChatGPT <LogoChatGPT /> e no Claude <LogoClaude /></>}</div>}
-          <h1 id="hero-title" className="hero-titulo"><span>{nicho.titulo[0]}</span>{verbos?.length ? <span className="hero-linha2">enquanto você <em className="hero-verbo"><span key={verbo}>{verbos[verbo]}</span></em></span> : <em>{nicho.titulo[1]}</em>}</h1>
+          <h1 id="hero-title" className="hero-titulo"><span>{nicho.destaque && nicho.titulo[0].includes(nicho.destaque) ? <>{nicho.titulo[0].split(nicho.destaque)[0]}<mark className="hero-destaque">{nicho.destaque}</mark>{nicho.titulo[0].split(nicho.destaque).slice(1).join(nicho.destaque)}</> : nicho.titulo[0]}</span>{verbos?.length ? <span className="hero-linha2">enquanto você <em className="hero-verbo"><span key={verbo}>{verbos[verbo]}</span></em></span> : <em>{nicho.titulo[1]}</em>}</h1>
           <div className="hero-video">{nicho.vsl ? <VslPlayer src={nicho.vsl.src} poster={nicho.vsl.poster} chave={`vsl-posicao:${nicho.vsl.src}`} /> : <VslPlayer src={siteConfig.videos.vsl} poster={siteConfig.videos.vslPoster || undefined} />}</div>
           {!nicho.semCtaTopo && <><div className="hero-cta"><PurchaseButton /></div>
           <p className="purchase-note">Pagamento único · 7 dias de garantia</p></>}

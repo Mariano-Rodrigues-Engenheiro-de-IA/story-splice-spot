@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { PaginaPro2 } from '@/components/pagina-pro2';
 import { AnuncieMais, BibliotecaVitrine, BonusCriar, DorDentista, MudaNaClinica, RecebeBiblioteca } from '@/components/dentista-secoes';
-import { emBreve, procedimentos, totalVideos, videos } from '@/lib/biblioteca';
+import { procedimentos, totalVideos, videos } from '@/lib/biblioteca';
 import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
 
@@ -35,7 +36,9 @@ const nicho: Nicho = {
     { src: `${V}/antes-depois-lentes.mp4`, profissao: 'Antes e depois', emoji: '✨' },
   ],
   // 18/12: página genérica ("pega pronto e posta" + narrativa do colega); o procedimento fica só no anúncio
-  titulo: ['O paciente escolhe quem parece melhor no Instagram.', 'Vídeos prontos pra sua clínica. É só baixar e postar.'],
+  // 18/12 (ele): o topo é a PROMESSA, com o número em outra cor
+  titulo: ['Receba 50 vídeos prontos', 'para postar na sua clínica.'],
+  destaque: '50 vídeos prontos',
   iaGratis: true, // 13/12: o método não exige ChatGPT nem Claude pagos; a promessa é gerar com IA e começar grátis
   frase: 'Uma biblioteca de vídeos de odontologia feitos com IA, prontos pra postar. Você entra, escolhe, baixa e posta. Sem gravar, sem editar e sem expor paciente. E, se quiser, aprende a criar os seus.',
   publico: 'Dentistas',
@@ -106,19 +109,32 @@ const nicho: Nicho = {
   ],
 };
 
+/** 18/12: a raiz do site põe o ícone do Modo Editor (/favicon.svg) e o Chrome prefere o SVG: nesta página ele sai e fica
+ *  só o do Insta Odonto (declarado no head da rota). */
+function SoIconeInstaOdonto() {
+  useEffect(() => {
+    const tirados = [...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"][href="/favicon.svg"]')];
+    tirados.forEach(l => l.remove());
+    return () => tirados.forEach(l => document.head.appendChild(l));
+  }, []);
+  return null;
+}
+
 export const Route = createFileRoute('/dentista')({
   head: () => ({ meta: [
-    { title: 'Insta Odonto — Vídeos prontos pra sua clínica. É só baixar e postar.' },
+    { title: 'Insta Odonto — Receba 50 vídeos prontos para postar na sua clínica' },
     { name: 'description', content: `A Biblioteca Insta Odonto: vídeos prontos dos procedimentos odontológicos para baixar e postar, com vídeos novos toda semana. R$ ${siteConfig.price}, pagamento único e 7 dias de garantia.` },
     { property: 'og:title', content: 'Vídeos prontos pra sua clínica. É só baixar e postar.' },
     { property: 'og:description', content: 'Biblioteca Insta Odonto: vídeos de odontologia prontos pra baixar e postar.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
-  ], links: [{ rel: 'preload', as: 'image', href: nicho.vsl!.poster, fetchPriority: 'high' }] }),
-  component: () => <PaginaPro2 nicho={nicho}
-    antesGaleria={<><DorDentista /><BibliotecaVitrine prontos={procedimentos} chegando={emBreve.slice(0, 4)} /></>}
+  ], links: [{ rel: 'preload', as: 'image', href: nicho.vsl!.poster, fetchPriority: 'high' },
+    // 18/12: ícone da aba do Insta Odonto (o do site é o play do Modo Editor)
+    { rel: 'icon', href: '/img/marca/insta-odonto-icone.webp', type: 'image/webp' }] }),
+  component: () => <><SoIconeInstaOdonto /><PaginaPro2 nicho={nicho}
+    antesGaleria={<><DorDentista /><BibliotecaVitrine /></>}
     extra={<><MudaNaClinica /><AnuncieMais /></>}
     como={null}
     gratis={<BonusCriar />}
-    recebe={<RecebeBiblioteca capas={videos.map(v => v.previa.replace(/\.mp4$/, '.webp'))} />} />,
+    recebe={<RecebeBiblioteca capas={videos.map(v => v.previa.replace(/\.mp4$/, '.webp'))} />} /></>,
 });

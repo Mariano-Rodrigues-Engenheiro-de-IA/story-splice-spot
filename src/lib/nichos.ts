@@ -77,6 +77,8 @@ export type Nicho = {
    *  18/12 (copy da biblioteca): `titulo` no lugar de "Comece hoje.", `ancora` = comparação de valor acima do preço e
    *  `semLancamento` = sem "Preço de lançamento" nem o número girando de 197 (o preço aparece parado). */
   oferta?: { topo: string; sub: string; titulo?: [string, string]; ancora?: string; semLancamento?: boolean };
+  /** 18/12: trecho do título (titulo[0]) pintado de outra cor, ex.: "50 vídeos prontos" */
+  destaque?: string;
   /** 18/12: título e linha dos depoimentos quando `depoimentosNeutros` (os alunos são de outras áreas) */
   provaTexto?: [string, string, string];
   /** 18/12: cargo e parágrafos do "Prazer, eu sou o Mariano" desta página (vazio = o texto geral, que fala de edição) */
