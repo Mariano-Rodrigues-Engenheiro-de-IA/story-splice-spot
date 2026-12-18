@@ -375,7 +375,7 @@ export function RecebeBiblioteca({ capas }: { capas: string[] }) {
           <div className="recebe-texto"><span className="recebe-tag">O principal</span><h3>Biblioteca Insta Odonto</h3><p>Vídeos prontos dos procedimentos, organizados por tratamento, em alta qualidade e no formato do Reels. Você escolhe, baixa e posta. <b>Vídeos novos toda semana.</b></p></div>
         </article>
         <article className="recebe-item reveal">
-          <div className="recebe-arte dx-recebe-icone" aria-hidden="true"><Sparkles /></div>
+          <div className="recebe-arte recebe-arte-modulos recebe-arte-niveis" aria-hidden="true">{['01', '02', '03'].map(n => <img key={n} src={`/img/recebe/io-pg-modulo-${n}.webp`} alt="" width={400} height={720} loading="lazy" decoding="async" />)}</div>
           <div className="recebe-texto"><span className="recebe-tag">Bônus</span><h3>Videoaulas pra criar os seus</h3><p>Curtas, tela por tela, começando pelas IAs gratuitas. Pra quando quiser um vídeo que ainda não está na biblioteca.</p></div>
         </article>
         <article className="recebe-item reveal">
