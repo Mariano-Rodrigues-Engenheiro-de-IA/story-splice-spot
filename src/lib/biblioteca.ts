@@ -22,6 +22,7 @@ export const videos: VideoBiblioteca[] = [
     previa: '/videos/catalogo/dent-explicacao.mp4', arquivo: '/videos/catalogo/baixar/explicacao-implante-dentario.mp4', nome: 'implante-como-funciona.mp4' },
   { id: 'implante-comeco-ao-fim', titulo: 'O implante do começo ao fim', procedimento: 'Implante', narrado: true,
     previa: '/videos/catalogo/dent-implante-real.mp4', arquivo: '/videos/catalogo/baixar/implante-do-comeco-ao-fim.mp4', nome: 'implante-do-comeco-ao-fim.mp4' },
+  { id: 'implante-zigomatico', titulo: 'Implante zigomático: quando falta osso', procedimento: 'Implante zigomático', narrado: true, previa: '/videos/catalogo/dent-zigomatico.mp4', arquivo: '/videos/catalogo/baixar/implante-zigomatico.mp4', nome: 'implante-zigomatico.mp4' },
   { id: 'lente-narrado', titulo: 'Lente de contato: como é colocada', procedimento: 'Lentes', narrado: true,
     previa: '/videos/catalogo/dent-lente-narrado.mp4', arquivo: '/videos/catalogo/baixar/lente-de-contato-narrado.mp4', nome: 'lente-de-contato-narrado.mp4' },
   { id: 'lente-trilha', titulo: 'Lente de contato do começo ao fim', procedimento: 'Lentes', narrado: false,

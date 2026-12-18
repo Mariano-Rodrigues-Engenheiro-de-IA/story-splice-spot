@@ -328,7 +328,7 @@ export function BibliotecaVitrine({ prontos, chegando }: { prontos: string[]; ch
         </Celular>
         <ol className="dx-bib-passos">
           {[['Entre na biblioteca', 'O acesso chega no seu e-mail assim que o pagamento é aprovado.'],
-            ['Escolha o procedimento', 'Implante, lente e os próximos que entram toda semana.'],
+            ['Escolha o procedimento', 'Implante, zigomático, lente e os próximos que entram toda semana.'],
             ['Baixe e poste', 'Em alta qualidade, no formato do Reels. Com a sua legenda e, se quiser, a sua logo.']].map(([t, l], k) => (
             <li key={t}><span className="dx-bib-n">{k + 1}</span><div><strong>{t}</strong><p>{l}</p></div></li>
           ))}
