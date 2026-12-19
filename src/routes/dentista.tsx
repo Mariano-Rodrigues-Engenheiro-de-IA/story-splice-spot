@@ -23,7 +23,7 @@ const nicho: Nicho = {
   slug: 'dentista',
   selo: 'Para dentistas e clínicas odontológicas',
   seloIA: true,
-  vsl: { src: `${V}/vsl-dentista.mp4`, poster: `${V}/vsl-dentista.webp` },
+  vsl: { src: `${V}/vsl-insta-odonto.mp4`, poster: `${V}/vsl-insta-odonto.webp` },
   semCtaTopo: true,
   feed: [
     { src: `${V}/dent-5-tratamentos.mp4`, profissao: 'Tratamentos', emoji: '🦷' },
