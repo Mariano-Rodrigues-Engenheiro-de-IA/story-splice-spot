@@ -51,7 +51,7 @@ export function useVeioDaWiven() {
  *  elemento por outro (`outerHTML`) depois de pôr os dados da compra no endereço dele.
  *  `esperando`: o quadro fica escondido (carregado, mas sem altura) e aparece só o `textoPular`, que mostra os botões na hora
  *  (na Wiven o Não mora dentro do quadro, junto do Sim: não dá para deixar só ele à vista). */
-export function BotoesWiven({ evento, esperando = false, textoPular, aoPular }: { evento: string; esperando?: boolean; textoPular?: string; aoPular?: () => void }) {
+export function BotoesWiven({ evento, esperando = false, textoPular, aoPular, titulo = 'Sim ou não para o Modo Clone' }: { evento: string; esperando?: boolean; textoPular?: string; aoPular?: () => void; titulo?: string }) {
   const { funilId, alturaBotoes, escala, larguraMinima } = siteConfig.clone.wiven;
   useEffect(() => {
     eventoProprio(`${evento}_Wiven`);
@@ -70,7 +70,7 @@ export function BotoesWiven({ evento, esperando = false, textoPular, aoPular }: 
     window.addEventListener('resize', medir);
     return () => window.removeEventListener('resize', medir);
   }, [escala, larguraMinima]);
-  const quadro = `<iframe id="product-funnel-${funilId}" src="https://checkout.wiven.com.br/ext/funnel/${funilId}" title="Sim ou não para o Modo Clone" width="100%" height="${alturaBotoes}" frameborder="0" allowtransparency="true" allow="payment *"></iframe>`;
+  const quadro = `<iframe id="product-funnel-${funilId}" src="https://checkout.wiven.com.br/ext/funnel/${funilId}" title="${titulo}" width="100%" height="${alturaBotoes}" frameborder="0" allowtransparency="true" allow="payment *"></iframe>`;
   return <div className={`clone-wiven${esperando ? ' esperando' : ''}`}>
     <div ref={caixa} className="clone-wiven-quadro" style={{ '--wiven-escala': amplia, '--wiven-altura': `${alturaBotoes}px` } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: quadro }} />
     {esperando && textoPular && <button type="button" className="clone-nao" onClick={aoPular}>{textoPular}</button>}
