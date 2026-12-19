@@ -71,7 +71,7 @@ const nicho: Nicho = {
     sub: 'A biblioteca de vídeos prontos para dentistas, com os bônus pra criar os seus',
     // 18/12: âncora de valor no lugar do "Preço de lançamento" de 197 (que não tinha prazo e não batia com o checkout)
     ancora: 'Um editor cobra por vídeo. Uma agência cobra de R$ 2 mil a R$ 8 mil por mês.',
-    semLancamento: true,
+    // 19/12 (ele): a roleta do preço volta (gira de 197 e para em 97)
   },
   provaTexto: ['Quem já faz vídeo', 'com IA comigo.', 'Dentistas e profissionais de várias áreas: o que eles disseram e o vídeo que fizeram.'],
   // 18/12: o Denyson é dentista e CLIENTE do serviço de vídeos (pacote de 6), não aluno: selo "Cliente real".

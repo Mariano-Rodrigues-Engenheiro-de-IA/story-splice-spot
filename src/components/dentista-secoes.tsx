@@ -74,8 +74,9 @@ export function DorDentista() {
   return (
     <section className="section container dx-dor" id="paciente">
       <div className="section-heading reveal">
-        <h2>Por que o colega cobra mais caro <em>que você?</em></h2>
-        <p><strong>Nem sempre ele é melhor dentista. Ele só parece melhor no Instagram.</strong> Antes de marcar, o paciente pesquisa. E ele não sabe avaliar uma lente bem feita ou um implante bem posicionado: ele avalia o que vê no perfil.</p>
+        {/* 19/12 (ele): sai o "colega cobra mais caro"; o foco é o paciente e a confiança */}
+        <h2>O paciente paga mais <em>pra quem ele confia.</em></h2>
+        <p><strong>E essa confiança começa antes da consulta, no seu Instagram.</strong> Antes de marcar, o paciente pesquisa. Ele não sabe avaliar uma lente bem feita ou um implante bem posicionado: ele avalia o que vê no perfil.</p>
       </div>
       <ul className="dx-numeros reveal" ref={lista}>
         {NUMEROS.map(n => (
