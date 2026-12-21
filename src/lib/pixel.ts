@@ -91,6 +91,7 @@ function eventoTT(nome: string, params?: Record<string, unknown>) {
 
 /** Carrega os pixels (Meta e TikTok) e dispara PageView + ViewContent. Chamar uma vez, no navegador. */
 export function iniciarPixel() {
+  if (typeof window !== 'undefined' && window.location.pathname.startsWith('/dentista/clube')) return; // área de cliente
   iniciarTikTok();
   // a /muse usa o pixel do Conteúdo Automático com Muse (siteConfig.muse.pixelId); sem ele, o do Modo Editor
   const id = naMuse() ? (siteConfig.muse.pixelId || siteConfig.pixel.id) : siteConfig.pixel.id;

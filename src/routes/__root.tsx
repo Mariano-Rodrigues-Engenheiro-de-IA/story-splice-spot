@@ -84,7 +84,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 function codigoPixelMeta() {
   const me = siteConfig.pixel.id, muse = siteConfig.muse.pixelId || me;
   if (!me) return "";
-  return `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',location.pathname.indexOf('/muse')===0?${JSON.stringify(muse)}:${JSON.stringify(me)});fbq('track','PageView');window.__pixelMeta=1;`;
+  // a tela do assinante do Clube é área de cliente: sem pixel
+  return `location.pathname.indexOf('/dentista/clube')===0||function(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',location.pathname.indexOf('/muse')===0?${JSON.stringify(muse)}:${JSON.stringify(me)});fbq('track','PageView');window.__pixelMeta=1;}();`;
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -115,6 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // carregar (vídeo de vendas incluído) e quem saía antes de ~5 s nunca contava como visualização da página.
     // O ViewContent e os eventos da página continuam em src/lib/pixel.ts.
     scripts: [
+      // Clube: guarda o link pessoal no aparelho e limpa o endereço, antes de qualquer script de fora poder ler
+      { children: `(function(){try{if(location.pathname.indexOf('/dentista/clube')===0&&/^#link_[a-z0-9_]{20,80}$/.test(location.hash)){localStorage.setItem('clube-acesso',location.hash.slice(1));history.replaceState(null,'',location.pathname)}}catch(e){}})()` },
       { children: codigoPixelMeta() },
       { children: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONTES)};document.head.appendChild(l)})()` },
       // UTMify: guarda as UTMs de quem chegou pelo anúncio e passa para o link da Kiwify (é o script do painel deles, sem o embaralhamento).

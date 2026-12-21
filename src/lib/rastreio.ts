@@ -155,7 +155,7 @@ function novaVisita(pathname: string) {
 
 /** Ligar uma vez, no navegador (src/routes/__root.tsx). Chamar de novo com outro endereço = visita nova. */
 export function iniciarRastreio(pathname = typeof window !== 'undefined' ? window.location.pathname : '/') {
-  if (typeof window === 'undefined' || !siteConfig.rastreio.url) return;
+  if (typeof window === 'undefined' || !siteConfig.rastreio.url || pathname.startsWith('/dentista/clube')) return;
   if (estado && estado.pagina === caminho(pathname)) return;
   if (estado) enviar(); // fecha a visita da página anterior
   novaVisita(pathname);

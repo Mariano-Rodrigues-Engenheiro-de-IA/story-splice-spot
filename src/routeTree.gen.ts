@@ -24,10 +24,12 @@ import { Route as UltimaChanceRouteImport } from './routes/ultima-chance'
 import { Route as CatalogoIndexRouteImport } from './routes/catalogo.index'
 import { Route as DentistaAcompanhamentoRouteImport } from './routes/dentista_.acompanhamento'
 import { Route as DentistaBibliotecaRouteImport } from './routes/dentista_.biblioteca'
+import { Route as DentistaClubeRouteImport } from './routes/dentista_.clube'
 import { Route as DentistaEstilosRouteImport } from './routes/dentista_.estilos'
 import { Route as ApiClubeCatalogoRouteImport } from './routes/api.clube.catalogo'
 import { Route as ApiClubeConteudoRouteImport } from './routes/api.clube.conteudo'
 import { Route as ApiClubeMcpRouteImport } from './routes/api.clube.mcp'
+import { Route as ApiClubeTelaRouteImport } from './routes/api.clube.tela'
 import { Route as DentistaOfertaCodigoRouteImport } from './routes/dentista_.oferta.$codigo'
 
 const IndexRoute = IndexRouteImport.update({
@@ -105,6 +107,11 @@ const DentistaBibliotecaRoute = DentistaBibliotecaRouteImport.update({
   path: '/dentista/biblioteca',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DentistaClubeRoute = DentistaClubeRouteImport.update({
+  id: '/dentista_/clube',
+  path: '/dentista/clube',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DentistaEstilosRoute = DentistaEstilosRouteImport.update({
   id: '/dentista_/estilos',
   path: '/dentista/estilos',
@@ -123,6 +130,11 @@ const ApiClubeConteudoRoute = ApiClubeConteudoRouteImport.update({
 const ApiClubeMcpRoute = ApiClubeMcpRouteImport.update({
   id: '/api/clube/mcp',
   path: '/api/clube/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClubeTelaRoute = ApiClubeTelaRouteImport.update({
+  id: '/api/clube/tela',
+  path: '/api/clube/tela',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DentistaOfertaCodigoRoute = DentistaOfertaCodigoRouteImport.update({
@@ -146,11 +158,13 @@ export interface FileRoutesByFullPath {
   '/ultima-chance': typeof UltimaChanceRoute
   '/dentista/acompanhamento': typeof DentistaAcompanhamentoRoute
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
+  '/dentista/clube': typeof DentistaClubeRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
   '/catalogo/': typeof CatalogoIndexRoute
   '/api/clube/catalogo': typeof ApiClubeCatalogoRoute
   '/api/clube/conteudo': typeof ApiClubeConteudoRoute
   '/api/clube/mcp': typeof ApiClubeMcpRoute
+  '/api/clube/tela': typeof ApiClubeTelaRoute
   '/dentista/oferta/$codigo': typeof DentistaOfertaCodigoRoute
 }
 export interface FileRoutesByTo {
@@ -168,11 +182,13 @@ export interface FileRoutesByTo {
   '/ultima-chance': typeof UltimaChanceRoute
   '/dentista/acompanhamento': typeof DentistaAcompanhamentoRoute
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
+  '/dentista/clube': typeof DentistaClubeRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
   '/catalogo': typeof CatalogoIndexRoute
   '/api/clube/catalogo': typeof ApiClubeCatalogoRoute
   '/api/clube/conteudo': typeof ApiClubeConteudoRoute
   '/api/clube/mcp': typeof ApiClubeMcpRoute
+  '/api/clube/tela': typeof ApiClubeTelaRoute
   '/dentista/oferta/$codigo': typeof DentistaOfertaCodigoRoute
 }
 export interface FileRoutesById {
@@ -191,11 +207,13 @@ export interface FileRoutesById {
   '/ultima-chance': typeof UltimaChanceRoute
   '/dentista_/acompanhamento': typeof DentistaAcompanhamentoRoute
   '/dentista_/biblioteca': typeof DentistaBibliotecaRoute
+  '/dentista_/clube': typeof DentistaClubeRoute
   '/dentista_/estilos': typeof DentistaEstilosRoute
   '/catalogo/': typeof CatalogoIndexRoute
   '/api/clube/catalogo': typeof ApiClubeCatalogoRoute
   '/api/clube/conteudo': typeof ApiClubeConteudoRoute
   '/api/clube/mcp': typeof ApiClubeMcpRoute
+  '/api/clube/tela': typeof ApiClubeTelaRoute
   '/dentista_/oferta/$codigo': typeof DentistaOfertaCodigoRoute
 }
 export interface FileRouteTypes {
@@ -215,11 +233,13 @@ export interface FileRouteTypes {
     | '/ultima-chance'
     | '/dentista/acompanhamento'
     | '/dentista/biblioteca'
+    | '/dentista/clube'
     | '/dentista/estilos'
     | '/catalogo/'
     | '/api/clube/catalogo'
     | '/api/clube/conteudo'
     | '/api/clube/mcp'
+    | '/api/clube/tela'
     | '/dentista/oferta/$codigo'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -237,11 +257,13 @@ export interface FileRouteTypes {
     | '/ultima-chance'
     | '/dentista/acompanhamento'
     | '/dentista/biblioteca'
+    | '/dentista/clube'
     | '/dentista/estilos'
     | '/catalogo'
     | '/api/clube/catalogo'
     | '/api/clube/conteudo'
     | '/api/clube/mcp'
+    | '/api/clube/tela'
     | '/dentista/oferta/$codigo'
   id:
     | '__root__'
@@ -259,11 +281,13 @@ export interface FileRouteTypes {
     | '/ultima-chance'
     | '/dentista_/acompanhamento'
     | '/dentista_/biblioteca'
+    | '/dentista_/clube'
     | '/dentista_/estilos'
     | '/catalogo/'
     | '/api/clube/catalogo'
     | '/api/clube/conteudo'
     | '/api/clube/mcp'
+    | '/api/clube/tela'
     | '/dentista_/oferta/$codigo'
   fileRoutesById: FileRoutesById
 }
@@ -282,11 +306,13 @@ export interface RootRouteChildren {
   UltimaChanceRoute: typeof UltimaChanceRoute
   DentistaAcompanhamentoRoute: typeof DentistaAcompanhamentoRoute
   DentistaBibliotecaRoute: typeof DentistaBibliotecaRoute
+  DentistaClubeRoute: typeof DentistaClubeRoute
   DentistaEstilosRoute: typeof DentistaEstilosRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
   ApiClubeCatalogoRoute: typeof ApiClubeCatalogoRoute
   ApiClubeConteudoRoute: typeof ApiClubeConteudoRoute
   ApiClubeMcpRoute: typeof ApiClubeMcpRoute
+  ApiClubeTelaRoute: typeof ApiClubeTelaRoute
   DentistaOfertaCodigoRoute: typeof DentistaOfertaCodigoRoute
 }
 
@@ -397,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DentistaBibliotecaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dentista_/clube': {
+      id: '/dentista_/clube'
+      path: '/dentista/clube'
+      fullPath: '/dentista/clube'
+      preLoaderRoute: typeof DentistaClubeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dentista_/estilos': {
       id: '/dentista_/estilos'
       path: '/dentista/estilos'
@@ -425,6 +458,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiClubeMcpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/clube/tela': {
+      id: '/api/clube/tela'
+      path: '/api/clube/tela'
+      fullPath: '/api/clube/tela'
+      preLoaderRoute: typeof ApiClubeTelaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dentista_/oferta/$codigo': {
       id: '/dentista_/oferta/$codigo'
       path: '/dentista/oferta/$codigo'
@@ -450,11 +490,13 @@ const rootRouteChildren: RootRouteChildren = {
   UltimaChanceRoute: UltimaChanceRoute,
   DentistaAcompanhamentoRoute: DentistaAcompanhamentoRoute,
   DentistaBibliotecaRoute: DentistaBibliotecaRoute,
+  DentistaClubeRoute: DentistaClubeRoute,
   DentistaEstilosRoute: DentistaEstilosRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,
   ApiClubeCatalogoRoute: ApiClubeCatalogoRoute,
   ApiClubeConteudoRoute: ApiClubeConteudoRoute,
   ApiClubeMcpRoute: ApiClubeMcpRoute,
+  ApiClubeTelaRoute: ApiClubeTelaRoute,
   DentistaOfertaCodigoRoute: DentistaOfertaCodigoRoute,
 }
 export const routeTree = rootRouteImport

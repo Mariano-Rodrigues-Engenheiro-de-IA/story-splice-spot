@@ -1,4 +1,4 @@
-import { pecaDeHoje, PREVENCAO, type Formato, type Historico } from './clube-fila';
+import { diaDe, PREVENCAO, semanaDe, type Formato, type Historico } from './clube-fila';
 
 /* Clube Insta Odonto: conector em TESTE (21/12/2026). O agente de IA do dentista entra com a chave dele, pede o conteúdo do
    dia e recebe os arquivos já com a logo, para publicar no Instagram do próprio dentista depois que ele aprovar.
@@ -9,7 +9,7 @@ import { pecaDeHoje, PREVENCAO, type Formato, type Historico } from './clube-fil
 const SITE = 'https://modoeditor.zayloia.com';
 const PASTA = '/clube/teste-5422dec6411c6f71';
 
-type Peca = { id: string; ambiente: string; formato: Formato; titulo: string; procedimento: string; arquivos: string[]; legenda: string };
+type Peca = { id: string; ambiente: string; formato: Formato; titulo: string; procedimento: string; arquivos: string[]; legenda: string; capa?: string };
 
 const PECAS: Peca[] = [
   {
@@ -19,6 +19,7 @@ const PECAS: Peca[] = [
     titulo: 'Como funciona o implante zigomático',
     procedimento: 'Implante zigomático',
     arquivos: ['reel-implante-zigomatico.mp4'],
+    capa: 'reel-implante-zigomatico-capa.jpg',
     legenda: 'Você já ouviu falar em implante zigomático?\n\nNo vídeo, o passo a passo de como ele funciona.\n\nCada caso precisa de avaliação e exames com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.\n\n#odontologia #implantedentario #implantezigomatico',
   },
   {
@@ -70,15 +71,20 @@ function pegar(id: unknown, request: Request) {
 
 const PAINEL = 'https://pixel-perfect-replay-41988.lovable.app/api/public/clube';
 type Situacao = Historico & { situacao: string; link: string | null };
-export type Conta = { aluno: { nome: string; ambientes: string[] }; pecas: Situacao[] };
+export type Conta = { aluno: { nome: string; clinica: string; cro: string; ambientes: string[]; temChave: boolean }; pecas: Situacao[]; chave?: string };
+type Aviso =
+  | { acao: 'postado'; peca: string; link?: string }
+  | { acao: 'semana'; pecas: { peca: string; dia: string }[] }
+  | { acao: 'perfil'; nome: string; clinica: string; cro: string; ambientes: string[] }
+  | { acao: 'chave' };
 
-/** Chave em `Authorization: Bearer` ou `x-clube-key`. Nunca na URL, para não ficar em registro de acesso. */
+/** Chave do Muse (clube_…) ou código do link pessoal (link_…), em `Authorization: Bearer` ou `x-clube-key`. Nunca na URL, para não ficar em registro de acesso. */
 const chaveDe = (request: Request) => request.headers.get('x-clube-key') ?? request.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
 
 /** Consulta o painel, ou avisa e consulta. 'negado' = chave errada ou pausada; null = o painel não respondeu. */
-async function painel(request: Request, aviso?: { acao: 'entregue' | 'postado'; peca: string; link?: string }): Promise<Conta | 'negado' | null> {
+async function painel(request: Request, aviso?: Aviso): Promise<Conta | 'negado' | null> {
   const chave = chaveDe(request)?.trim();
-  if (!chave || !/^clube_[\w-]{20,80}$/.test(chave)) return 'negado';
+  if (!chave || !/^(clube|link)_[\w-]{20,80}$/.test(chave)) return 'negado';
   const local = base(request) !== SITE;
   try {
     const r = await fetch(local ? 'http://127.0.0.1:8099/api/public/clube' : PAINEL, {
@@ -118,7 +124,8 @@ export function listar(conta: Conta) {
 }
 
 function comPendentes(peca: NonNullable<ReturnType<typeof pegar>>, conta: Conta) {
-  const pendentes = conta.pecas.filter((s) => s.peca !== peca.id && !jaPostada(s) && temPeca(s.peca)).map((s) => ({ id: s.peca, situacao: s.situacao }));
+  const hoje = diaDe(new Date());
+  const pendentes = conta.pecas.filter((s) => s.peca !== peca.id && !jaPostada(s) && temPeca(s.peca) && (s.dia ?? diaDe(new Date(s.entregue_em ?? 0))) < hoje).map((s) => ({ id: s.peca, situacao: s.situacao }));
   return {
     ...peca,
     ja_postada: conta.pecas.some((s) => s.peca === peca.id && jaPostada(s)),
@@ -131,21 +138,72 @@ function comPendentes(peca: NonNullable<ReturnType<typeof pegar>>, conta: Conta)
 
 type Resposta = { ok: true; dado: unknown } | { ok: false; status: number; mensagem: string };
 
-/** A peça do dia. Só sai depois que o painel registrou a entrega: é o que garante que ela nunca se repete. */
-export async function deHoje(conta: Conta, request: Request): Promise<Resposta> {
-  const hoje = pecaDeHoje(PECAS, conta.aluno.ambientes, conta.pecas);
-  if (hoje.tipo === 'descanso') return { ok: true, dado: { peca_de_hoje: null, aviso: 'Domingo não tem peça nova. Amanhã tem.' } };
-  if (hoje.tipo === 'acabou') return { ok: true, dado: { peca_de_hoje: null, aviso: 'Você já recebeu todas as peças prontas dos seus procedimentos. Novas peças estão a caminho.' } };
-  const depois = hoje.tipo === 'mesma' ? conta : await painel(request, { acao: 'entregue', peca: hoje.peca.id });
-  if (!depois || depois === 'negado') return { ok: false, status: 503, mensagem: 'Não consegui separar a peça de hoje. Tente de novo em um minuto.' };
-  const peca = comPendentes(pegar(hoje.peca.id, request)!, depois);
-  return { ok: true, dado: { peca_de_hoje: peca, ...(peca.ja_postada && { aviso: 'A peça de hoje já foi postada. Não publique outra vez: a próxima sai no próximo dia.' }) } };
+/** Separa a semana do dentista e registra no painel. Só vale depois do registro: é o que garante que nada se repete. Null = não registrou. */
+export async function abrirSemana(conta: Conta, request: Request) {
+  const novas = semanaDe(PECAS, conta.aluno.ambientes, conta.pecas).flatMap((d) => (d.nova && d.peca ? [{ peca: d.peca.id, dia: d.dia }] : []));
+  const depois = novas.length ? await painel(request, { acao: 'semana', pecas: novas }) : conta;
+  if (!depois || depois === 'negado') return null;
+  return { conta: depois, dias: semanaDe(PECAS, depois.aluno.ambientes, depois.pecas).map((d) => ({ dia: d.dia, id: d.nova ? null : (d.peca?.id ?? null) })) };
+}
+
+const SEM_AMBIENTES = 'Falta dizer o que a clínica atende. Abra o Clube pelo link pessoal e preencha os dados da clínica.';
+
+/** A peça do dia para o agente, e o que ficou da semana sem postar. */
+export async function deHoje(antes: Conta, request: Request): Promise<Resposta> {
+  if (!antes.aluno.ambientes.length) return { ok: false, status: 409, mensagem: SEM_AMBIENTES };
+  const semana = await abrirSemana(antes, request);
+  if (!semana) return { ok: false, status: 503, mensagem: 'Não consegui separar as peças da semana. Tente de novo em um minuto.' };
+  const { conta, dias } = semana;
+  const hoje = diaDe(new Date());
+  const id = dias.find((d) => d.dia === hoje)?.id;
+  const semPostar = dias.filter((d) => d.id && d.id !== id && !conta.pecas.some((s) => s.peca === d.id && jaPostada(s))).map((d) => ({ id: d.id, dia: d.dia, titulo: PECAS.find((p) => p.id === d.id)?.titulo }));
+  const outras = semPostar.length > 0 && { outras_da_semana: semPostar, sobre_as_outras: 'Já estão liberadas. Se o dono da conta quiser postar uma delas, use pegar_conteudo com o id.' };
+  if (!id) {
+    const domingo = !dias.some((d) => d.dia === hoje);
+    return { ok: true, dado: { peca_de_hoje: null, aviso: domingo ? 'Domingo não tem peça nova. Na segunda chega a semana inteira.' : 'As peças prontas dos seus procedimentos acabaram. Novas peças estão a caminho.', ...outras } };
+  }
+  const peca = comPendentes(pegar(id, request)!, conta);
+  return { ok: true, dado: { peca_de_hoje: peca, ...(peca.ja_postada && { aviso: 'A peça de hoje já foi postada. Não publique outra vez.' }), ...outras } };
 }
 
 /** Rever uma peça que o dentista já recebeu. Peça nova só pela fila. */
 export function rever(id: unknown, conta: Conta, request: Request): Resposta {
   const peca = conta.pecas.some((s) => s.peca === id) ? pegar(id, request) : null;
   return peca ? { ok: true, dado: comPendentes(peca, conta) } : { ok: false, status: 404, mensagem: 'Essa peça ainda não foi entregue. Para receber a próxima, chame conteudo_de_hoje.' };
+}
+
+/* ---------- Tela do dentista (/dentista/clube) ---------- */
+
+export type PecaDaTela = { id: string; formato: Formato; ambiente: string; titulo: string; legenda: string; capa: string; arquivos: { url: string; nome: string; video: boolean }[]; dia: string | null; postada: boolean };
+export type Tela = { aluno: Conta['aluno']; hoje: string; semana: { dia: string; id: string | null }[]; pecas: PecaDaTela[]; chave?: string };
+export type PedidoDaTela = { acao: 'abrir' } | { acao: 'postei'; id: string } | { acao: 'perfil'; nome: string; clinica: string; cro: string; ambientes: string[] } | { acao: 'chave' };
+
+/** Faz o pedido da tela e devolve a tela inteira de novo. */
+export async function telaDoDentista(pedido: PedidoDaTela, request: Request): Promise<Tela | Response> {
+  let conta: Conta | Response | 'negado' | null = await entrar(request);
+  if (conta instanceof Response) return conta;
+  if (pedido.acao === 'postei' && !conta.pecas.some((s) => s.peca === pedido.id)) return json({ erro: 'Essa peça não é desta conta.' }, 404);
+  if (pedido.acao === 'postei') conta = await painel(request, { acao: 'postado', peca: pedido.id });
+  if (pedido.acao === 'perfil') conta = await painel(request, { acao: 'perfil', nome: pedido.nome, clinica: pedido.clinica, cro: pedido.cro, ambientes: pedido.ambientes });
+  if (pedido.acao === 'chave') conta = await painel(request, { acao: 'chave' });
+  const chave = conta && typeof conta === 'object' && 'chave' in conta ? conta.chave : undefined;
+  const semana = conta && conta !== 'negado' ? await abrirSemana(conta as Conta, request) : null;
+  if (!semana) return json({ erro: 'Não consegui salvar agora. Tente de novo em um minuto.' }, 503);
+  const recebidas = new Map(semana.conta.pecas.map((s) => [s.peca, s]));
+  const pasta = `${base(request)}${PASTA}`;
+  return {
+    aluno: semana.conta.aluno,
+    hoje: diaDe(new Date()),
+    semana: semana.dias,
+    pecas: PECAS.filter((p) => recebidas.has(p.id)).map((p) => ({
+      id: p.id, formato: p.formato, ambiente: p.ambiente, titulo: p.titulo, legenda: p.legenda,
+      capa: `${pasta}/${p.capa ?? p.arquivos[0]}`,
+      arquivos: p.arquivos.map((nome) => ({ url: `${pasta}/${nome}`, nome, video: nome.endsWith('.mp4') })),
+      dia: recebidas.get(p.id)!.dia ?? null,
+      postada: jaPostada(recebidas.get(p.id)!),
+    })),
+    ...(chave && { chave }),
+  };
 }
 
 export async function confirmar(id: unknown, link: unknown, conta: Conta, request: Request): Promise<{ ok: boolean; mensagem: string }> {
@@ -170,7 +228,7 @@ const FERRAMENTAS = [
   {
     name: 'conteudo_de_hoje',
     title: 'Pegar o conteúdo de hoje',
-    description: `Devolve a peça de hoje desta clínica: arquivos finais (links diretos, na ordem) e legenda. Nunca repete peça; pedir de novo no mesmo dia devolve a mesma. ${AVISO} ${CONFIRMAR}`,
+    description: `Devolve a peça de hoje desta clínica: arquivos finais (links diretos, na ordem) e legenda, e quais outras da semana ainda não foram postadas. Nunca repete peça. ${AVISO} ${CONFIRMAR}`,
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -224,7 +282,7 @@ export async function responderMcp(conta: Conta, request: Request) {
       return ok({
         protocolVersion: VERSOES.includes(pedida) ? pedida : VERSOES[0],
         capabilities: { tools: {} },
-        serverInfo: { name: 'clube-insta-odonto', title: 'Clube Insta Odonto', version: '0.3.0' },
+        serverInfo: { name: 'clube-insta-odonto', title: 'Clube Insta Odonto', version: '0.4.0' },
         instructions: `Conteúdo pronto para o Instagram de clínicas odontológicas. Quando o dono da conta pedir o conteúdo do dia, chame conteudo_de_hoje. ${AVISO} ${CONFIRMAR}`,
       });
     }
