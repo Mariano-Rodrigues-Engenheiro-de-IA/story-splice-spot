@@ -3,7 +3,7 @@
    Só entra aqui o que o Clube entrega hoje: o ritmo é o de src/lib/clube-fila.ts (2 Reels, 1 carrossel, 3 stories por
    semana). A logo da clínica nas peças ainda não existe: não prometer. */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Check, ChevronDown, Layers, Loader2, Play, ShieldCheck, Smartphone, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Clock, Copy, Layers, Link2, Loader2, Play, ShieldCheck, Smartphone, Sparkles, UserCheck, VideoOff, X } from 'lucide-react';
 import { VslPlayer } from '@/components/vsl-player';
 import { LogoWhatsApp } from '@/components/marcas-ia';
 import { cliqueComprar, evento, eventoProprio, linkCheckout } from '@/lib/pixel';
@@ -18,8 +18,20 @@ const SEMANA = [['Seg', 'Reels'], ['Ter', 'Story'], ['Qua', 'Carrossel'], ['Qui'
 const DIFERENCA = [
   ['Quem monta o post', 'Você, no Canva', 'Chega pronto'],
   ['Reels', 'Modelo para você gravar e editar', 'Vídeo pronto, com o procedimento explicado'],
-  ['Conteúdo novo', 'Comprou, acabou', 'Toda segunda'],
+  ['Legenda', 'Você escreve', 'Já vem escrita'],
+  ['Conteúdo novo', 'Comprou, acabou', 'Toda semana, de segunda a sábado'],
 ] as const;
+const FAIXA = ['Sem gravar', 'Sem editar', 'Legenda pronta', 'Cancele quando quiser'];
+const BENEFICIOS = [
+  [VideoOff, 'Sem gravar nada', 'Você não precisa aparecer, montar cenário nem tirar tempo da agenda.'],
+  [Sparkles, 'Sem editar nada', 'O vídeo, o carrossel e o story chegam prontos para subir.'],
+  [Clock, 'Sem pensar no que postar', 'Cada dia da semana já tem o seu conteúdo separado.'],
+  [Copy, 'Legenda escrita', 'Nos Reels e no carrossel, é só copiar e colar.'],
+  [Smartphone, 'Tudo pelo celular', 'Abre, baixa e posta em poucos minutos, de onde estiver.'],
+  [UserCheck, 'A secretária pode postar', 'Passe o link para quem cuida do Instagram e pronto.'],
+] as const;
+const ANTES = ['Pensar no tema do post', 'Gravar e regravar', 'Editar o vídeo', 'Escrever a legenda', 'Começar tudo de novo na semana seguinte'];
+const DEPOIS = ['Abrir o link', 'Baixar o conteúdo do dia', 'Postar'];
 const PARA_QUEM: [boolean, string][] = [
   [true, 'Quer o perfil da clínica ativo sem gravar nem editar'],
   [true, 'Atende prevenção ou implante, os primeiros temas do Clube'],
@@ -32,7 +44,7 @@ const zap = (texto: string) => `https://api.whatsapp.com/send?phone=${siteConfig
 const contato = () => evento('Contact', { content_name: 'Clube Insta Odonto' });
 
 const DUVIDAS: [string, ReactNode][] = [
-  ['Como eu recebo o conteúdo?', 'Depois da assinatura, você recebe um link pessoal no WhatsApp informado na compra. Ele abre a sua tela do Clube, sem senha. Toda segunda entram mais 6 conteúdos nela.'],
+  ['Como eu recebo o conteúdo?', 'Depois da assinatura, você recebe um link pessoal no WhatsApp informado na compra. Ele abre a sua tela do Clube, sem senha. A cada dia, de segunda a sábado, tem um conteúdo novo nela.'],
   ['Tem fidelidade ou multa?', `Não. São R$ ${price} por mês no cartão, com renovação automática. Para cancelar, chame no WhatsApp. Você continua com acesso até o fim do mês que já pagou.`],
   ['Tem conteúdo da minha especialidade?', <>O Clube abre com {lista(procedimentos).toLowerCase()}. Outros procedimentos entram aos poucos. Se o seu não está aí, <a className="zap-link" href={zap('Oi! Quero saber se o Clube Insta Odonto já tem conteúdo do procedimento que eu atendo.')} target="_blank" rel="noopener noreferrer" onClick={contato}>pergunte antes de assinar</a>.</>],
   ['Preciso saber editar?', 'Não. Tudo chega pronto. Você baixa o arquivo e posta.'],
@@ -128,14 +140,14 @@ export function ClubeVendas() {
         <img className="ckv-logo" src="/img/marca/insta-odonto-logo-branco.webp" alt="Insta Odonto" width={150} height={34} />
         <div className="ckv-hero-grade">
           <div className="ckv-hero-texto">
-            <h1><span>O Instagram da sua clínica</span> <mark>pronto toda segunda</mark></h1>
-            <p className="ckv-frase">Todo começo de semana chegam 6 conteúdos de odontologia: 2 Reels, 1 carrossel e 3 stories. Você abre no celular, baixa e posta.</p>
+            <h1><span>O Instagram da sua clínica</span> <mark>no automático</mark></h1>
             <div className="ckv-vsl">
               {vsl
                 ? <VslPlayer src={vsl} poster={vslPoster || undefined} chave={`vsl-posicao:${vsl}`} aviso={['Seu vídeo já começou', 'Toque para ouvir']} />
                 : <div className="ckv-vsl-vazio" role="img" aria-label="Espaço do vídeo de apresentação do Clube"><span className="ckv-play"><Play aria-hidden="true" /></span><b>Vídeo de apresentação</b><small>Em breve</small></div>}
             </div>
-            <Botao local="topo">Quero assinar o Clube</Botao>
+            <p className="ckv-frase">Reels, stories e carrossel de odontologia chegam prontos todos os dias, de segunda a sábado. Você não grava, não edita e não pensa no que postar: só baixa e posta.</p>
+            <Botao local="topo">Quero o meu Instagram no automático</Botao>
             <p className="ckv-nota">R$ {price} por mês. Cancele quando quiser. 7 dias de garantia.</p>
           </div>
         </div>
@@ -143,25 +155,45 @@ export function ClubeVendas() {
     </header>
 
     <main>
-      <section className="ckv-semana" aria-label="O que chega em cada dia da semana">
-        <ol className="ckv-largura">{SEMANA.map(([dia, f]) => { const I = ICONE[f]; return <li key={dia}><b>{dia}</b><I aria-hidden="true" /><span>{f}</span></li>; })}</ol>
+      <section className="ckv-faixa" aria-label="Benefícios">
+        <ul className="ckv-largura">{FAIXA.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}</ul>
       </section>
 
       <section className="ckv-secao">
         <div className="ckv-largura">
-          <h2>A semana inteira, em três formatos</h2>
-          <p className="ckv-sub">Estes são conteúdos reais do Clube.</p>
+          <h2>Reels, stories e carrossel no automático</h2>
+          <p className="ckv-sub">Um conteúdo novo por dia, de segunda a sábado. Estes são conteúdos reais do Clube.</p>
           <div className="ckv-formatos">
-            <article><div className="ckv-midia"><ReelsVivo /></div><h3>2 Reels</h3><p>O procedimento explicado em vídeo, de um jeito que o paciente entende.</p></article>
-            <article><div className="ckv-midia"><CarrosselVivo /></div><h3>1 carrossel</h3><p>O passo a passo em imagens, para o paciente arrastar e acompanhar.</p></article>
-            <article><div className="ckv-midia"><img src={`${IMG}/story.webp`} alt="Story: você sabia que o implante faz o papel da raiz do dente?" width={540} height={960} loading="lazy" /></div><h3>3 stories</h3><p>Uma informação rápida por vez, para o perfil não ficar parado.</p></article>
+            <article><div className="ckv-midia"><ReelsVivo /></div><h3>2 Reels por semana</h3><p>O procedimento explicado em vídeo, do jeito que o paciente entende. Pronto para subir.</p></article>
+            <article><div className="ckv-midia"><CarrosselVivo /></div><h3>1 carrossel por semana</h3><p>O passo a passo em imagens, com a legenda já escrita.</p></article>
+            <article><div className="ckv-midia"><img src={`${IMG}/story.webp`} alt="Story: você sabia que o implante faz o papel da raiz do dente?" width={540} height={960} loading="lazy" /></div><h3>3 stories por semana</h3><p>Uma informação rápida por vez, para o perfil nunca ficar parado.</p></article>
+          </div>
+          <h3 className="ckv-dias-titulo">A sua semana já vem montada</h3>
+          <ol className="ckv-dias" aria-label="O que chega em cada dia da semana">{SEMANA.map(([dia, f]) => { const I = ICONE[f]; return <li key={dia}><b>{dia}</b><I aria-hidden="true" /><span>{f}</span></li>; })}</ol>
+        </div>
+      </section>
+
+      <section className="ckv-secao ckv-azul">
+        <div className="ckv-largura">
+          <h2>Rápido, fácil e sem dor de cabeça</h2>
+          <div className="ckv-beneficios">{BENEFICIOS.map(([I, t, d]) => <div key={t}><I aria-hidden="true" /><h3>{t}</h3><p>{d}</p></div>)}</div>
+          <Botao local="beneficios">Quero o meu Instagram no automático</Botao>
+        </div>
+      </section>
+
+      <section className="ckv-secao">
+        <div className="ckv-largura">
+          <h2>A sua rotina de Instagram, antes e depois do Clube</h2>
+          <div className="ckv-rotina">
+            <div className="antes"><h3>Sem o Clube</h3><ol>{ANTES.map((t) => <li key={t}><X aria-hidden="true" />{t}</li>)}</ol></div>
+            <div className="depois"><h3>Com o Clube</h3><ol>{DEPOIS.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}</ol><p>E amanhã tem outro conteúdo esperando.</p></div>
           </div>
         </div>
       </section>
 
       <section className="ckv-secao ckv-clara">
         <div className="ckv-largura">
-          <h2>Pronto para postar, não modelo para editar</h2>
+          <h2>Pronto para postar. Não é modelo para editar.</h2>
           <div className="ckv-tabela" role="table" aria-label="Pacote de artes para editar comparado ao Clube">
             <div role="row" className="ckv-tabela-topo"><span role="columnheader" /><span role="columnheader">Pacote de artes para editar</span><span role="columnheader">Clube Insta Odonto</span></div>
             {DIFERENCA.map(([o, pacote, clube]) => <div role="row" key={o}><span role="rowheader">{o}</span><span role="cell"><X aria-hidden="true" />{pacote}</span><span role="cell"><Check aria-hidden="true" />{clube}</span></div>)}
@@ -173,7 +205,7 @@ export function ClubeVendas() {
         <div className="ckv-largura ckv-dor">
           <div>
             <h2>O paciente olha o seu Instagram antes de marcar</h2>
-            <p>Só que gravar toma o tempo da agenda, editor cobra por vídeo e, na semana seguinte, começa tudo de novo. No Clube, a semana já começa resolvida.</p>
+            <p>Perfil parado passa a impressão de clínica parada. Com o Clube, o seu perfil recebe conteúdo novo todos os dias, sem você parar o atendimento para gravar.</p>
           </div>
           <dl>
             <div><dt>47,8%</dt><dd>citam o Instagram na hora de escolher o dentista</dd></div>
@@ -185,7 +217,7 @@ export function ClubeVendas() {
 
       <section className="ckv-secao" id="como-funciona">
         <div className="ckv-largura">
-          <h2>Abriu, baixou, postou</h2>
+          <h2>Do WhatsApp ao seu feed em 3 passos</h2>
           <ol className="ckv-passos">
             <li>
               <div className="ckv-cena"><div className="ckv-zap"><p><b>Mariano · Insta Odonto</b>Sua assinatura do Clube está ativa ✅ Este é o seu link pessoal. É por ele que você entra, sem senha:<u>modoeditor.zayloia.com/…</u></p></div></div>
@@ -197,7 +229,7 @@ export function ClubeVendas() {
             </li>
             <li>
               <div className="ckv-cena"><Celular src={`${IMG}/tela-peca.webp`} alt="Tela do Clube com o conteúdo do dia pronto para baixar" /></div>
-              <h3>3. Baixe e poste</h3><p>Cada dia já tem o seu conteúdo. Nos Reels e carrosséis, é só copiar a legenda.</p>
+              <h3>3. Baixe e poste</h3><p>Cada dia já tem o seu conteúdo. Toque em baixar, copie a legenda e poste.</p>
             </li>
           </ol>
         </div>
@@ -231,7 +263,8 @@ export function ClubeVendas() {
             <div className="ckv-oferta-lista">
               <h2>Clube Insta Odonto</h2>
               <ul>{[
-                '6 conteúdos novos toda semana: 2 Reels, 1 carrossel e 3 stories',
+                'Um conteúdo novo por dia, de segunda a sábado',
+                '2 Reels, 1 carrossel e 3 stories toda semana',
                 'Legenda pronta nos Reels e no carrossel',
                 `Conteúdo de ${lista(procedimentos).toLowerCase()}, e novos procedimentos aos poucos`,
                 'Tela só sua, com o que postar em cada dia',
@@ -241,10 +274,19 @@ export function ClubeVendas() {
             <div className="ckv-preco">
               <p className="ckv-valor"><small>R$</small>{price}<span>por mês</span></p>
               <p>São 24 conteúdos a cada 4 semanas. Dá cerca de R$ 4 por conteúdo.</p>
-              <Botao local="oferta" checkout>Assinar o Clube</Botao>
+              <Botao local="oferta" checkout>Assinar agora</Botao>
               <p className="ckv-miudo">No cartão de crédito. Renova todo mês até você cancelar, sem fidelidade e sem multa.</p>
             </div>
-            <p className="ckv-garantia"><ShieldCheck aria-hidden="true" /><span><b>7 dias de garantia.</b> Entre, baixe e poste. Se não for para você, peça o reembolso nesse prazo e receba tudo de volta.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ckv-secao ckv-clara">
+        <div className="ckv-largura ckv-garantia">
+          <ShieldCheck aria-hidden="true" />
+          <div>
+            <h2>7 dias para testar sem risco</h2>
+            <p>Assine, entre na sua tela, baixe e poste. Se em 7 dias achar que não é para você, peça o reembolso pelo WhatsApp e receba todo o valor de volta. Sem burocracia.</p>
           </div>
         </div>
       </section>
@@ -258,8 +300,8 @@ export function ClubeVendas() {
 
       <section className="ckv-secao ckv-azul ckv-fim" id="fim">
         <div className="ckv-largura">
-          <h2>Na próxima segunda, a sua semana já pode estar pronta</h2>
-          <Botao local="fim">Quero assinar o Clube</Botao>
+          <h2>Amanhã o seu Instagram já pode estar no automático</h2>
+          <Botao local="fim">Quero o meu Instagram no automático</Botao>
           <a className="ckv-zap-link zap-link" href={zap('Oi! Tenho uma dúvida sobre o Clube Insta Odonto.')} target="_blank" rel="noopener noreferrer" onClick={contato}><LogoWhatsApp /> Tirar uma dúvida no WhatsApp</a>
         </div>
       </section>

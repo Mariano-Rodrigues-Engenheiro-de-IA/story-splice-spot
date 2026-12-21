@@ -19,10 +19,10 @@ function Pagina() {
 export const Route = createFileRoute('/clube')({
   head: () => ({ meta: [
     { name: 'robots', content: 'noindex, nofollow' },
-    { title: 'Clube Insta Odonto: 6 conteúdos prontos por semana' },
-    { name: 'description', content: `2 Reels, 1 carrossel e 3 stories de odontologia toda segunda, prontos para postar. R$ ${siteConfig.clube.price} por mês, cancele quando quiser.` },
-    { property: 'og:title', content: 'O Instagram da sua clínica pronto toda segunda' },
-    { property: 'og:description', content: '6 conteúdos de odontologia por semana, prontos para postar.' },
+    { title: 'Clube Insta Odonto: o Instagram da sua clínica no automático' },
+    { name: 'description', content: `De segunda a sábado, um conteúdo novo de odontologia pronto para postar: Reels, carrossel ou story. R$ ${siteConfig.clube.price} por mês, cancele quando quiser.` },
+    { property: 'og:title', content: 'O Instagram da sua clínica no automático' },
+    { property: 'og:description', content: 'De segunda a sábado, um conteúdo novo de odontologia pronto para postar.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:image', content: OG },
     { property: 'og:image:width', content: '1200' },
