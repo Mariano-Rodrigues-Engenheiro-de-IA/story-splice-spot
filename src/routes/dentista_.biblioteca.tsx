@@ -9,6 +9,12 @@ export const Route = createFileRoute('/dentista_/biblioteca')({
     { name: 'robots', content: 'noindex, nofollow' },
     { title: 'Biblioteca Insta Odonto' },
     { name: 'description', content: 'Vídeos prontos dos procedimentos odontológicos: escolha, baixe e poste.' },
+    { property: 'og:title', content: 'Biblioteca Insta Odonto' },
+    { property: 'og:description', content: 'Vídeos prontos dos procedimentos: escolha, baixe e poste.' },
+    { property: 'og:image', content: 'https://modoeditor.zayloia.com/img/marca/insta-odonto-og.jpg' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { name: 'twitter:image', content: 'https://modoeditor.zayloia.com/img/marca/insta-odonto-og.jpg' },
   ] }),
   component: Pagina,
 });

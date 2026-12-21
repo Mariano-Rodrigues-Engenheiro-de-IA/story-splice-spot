@@ -27,6 +27,12 @@ export const Route = createFileRoute('/dentista_/acompanhamento')({
   head: () => ({ meta: [
     { title: 'Falta uma etapa · Insta Odonto' },
     { name: 'robots', content: 'noindex, nofollow' },
+    { property: 'og:title', content: 'Acompanhamento Insta Odonto' },
+    { property: 'og:description', content: '30 dias com o Mariano no seu WhatsApp.' },
+    { property: 'og:image', content: 'https://modoeditor.zayloia.com/img/marca/insta-odonto-og.jpg' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { name: 'twitter:image', content: 'https://modoeditor.zayloia.com/img/marca/insta-odonto-og.jpg' },
   ] }),
   component: Acompanhamento,
 });

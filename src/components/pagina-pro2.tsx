@@ -1,7 +1,7 @@
 /* A página branca dos profissionais (9/11/2026), separada da rota em 14/11 para cada nicho testado ter a sua
    página (/estetica, depois /dentista…) com o mesmo checkout de R$ 97, o mesmo pixel e o mesmo vídeo de vendas. */
 import { createContext, useContext, useEffect, useState } from 'react';
-import { ArrowRight, Loader2, Play, MessageCircle, Clapperboard, MonitorPlay, MousePointerClick, Clock, Lock } from 'lucide-react';
+import { ArrowRight, Loader2, Play, MessageCircle, CalendarPlus, Clapperboard, MonitorPlay, MousePointerClick, Clock, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { VslPlayer } from '@/components/vsl-player';
@@ -74,6 +74,14 @@ const IconeWhats = () => <svg viewBox="0 0 24 24" aria-hidden="true" className="
 /** Um ícone por item, na ordem da lista abaixo: editor, aulas, gerador, suporte, acesso. */
 const offerIcons = [<Clapperboard key="e" />, <MonitorPlay key="a" />, <MousePointerClick key="g" />, <IconeWhats key="w" />, <Clock key="r" />];
 
+/** O ícone segue o assunto do item (cada página tem a sua lista, em outra ordem). */
+function iconeDoItem(titulo: string, i: number) {
+  if (/whatsapp|suporte/i.test(titulo)) return offerIcons[3];
+  if (/toda semana/i.test(titulo)) return <CalendarPlus />;
+  if (/^acesso/i.test(titulo)) return offerIcons[4];
+  return offerIcons[i];
+}
+
 const offerItems = [
   ['Modo Editor: o editor dentro da sua IA', 'Você coloca no ChatGPT ou no Claude uma vez e ele edita todos os seus vídeos.'],
   ['Videoaulas que te guiam do zero', 'Curtas, tela por tela, até o seu primeiro vídeo pronto.'],
@@ -87,7 +95,7 @@ function Offer({ itens = offerItems, faixas, iaGratis = false, textos, semDelega
   const marca = useContext(Marca);
   const lancamento = !textos?.semLancamento && !!siteConfig.priceAfterLaunch;
   return <section className="section container" id="oferta"><div className="section-heading reveal"><h2>{textos?.titulo ? <>{textos.titulo[0]} <em>{textos.titulo[1]}</em></> : <>Comece <em>hoje.</em></>}</h2><p>{textos?.topo ?? (iaGratis ? 'Pagamento único. Começa com IA grátis. 7 dias de garantia.' : 'Pagamento único. Vídeos sem limite. 7 dias de garantia.')}</p></div>
-    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><IconeMarca />{marca.nome}</h3><p>{textos?.sub ?? (iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje')}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{offerIcons[i]}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
+    <div className="offer border-beam beam-teal"><div className="offer-main"><div className="offer-details"><h3 className="offer-marca"><IconeMarca />{marca.nome}</h3><p>{textos?.sub ?? (iaGratis ? 'Os vídeos da sua clínica feitos com IA, com as aulas pra começar hoje' : 'O editor de vídeo dentro do seu ChatGPT ou Claude, com as aulas pra começar hoje')}</p><ul className="offer-list">{itens.map(([title, copy], i) => <li key={title}>{iconeDoItem(title ?? '', i)}<div><strong>{title}</strong><p>{copy}</p></div></li>)}</ul></div>
       <div className="offer-price">{textos?.ancora && <p className="p2-ancora">{textos.ancora}</p>}<p className="preco-rotulo">{lancamento ? 'Preço de lançamento' : 'Pagamento único'}</p><div className="price"><sup>R$</sup>{textos?.semLancamento ? <span className="p2-preco-fixo">{siteConfig.pro.price}</span> : <Odometro valor={siteConfig.pro.price} de={lancamento ? siteConfig.priceAfterLaunch : siteConfig.pro.price} />}<span className="p2-avista">à vista</span></div><LinhaDoPreco>{venda.parcela > 0 ? <>ou <strong>12x de {brlCents(venda.parcela)}</strong> no cartão</> : 'ou parcelado no cartão'}</LinhaDoPreco><p className="p2-unico">Pagamento único</p><PurchaseButton className="offer-button" destino="checkout" /><span className="fine-print p2-seguro">PIX, cartão ou boleto · <Lock aria-hidden="true" /> Compra segura</span></div></div>
       <div className="guarantee"><SpinningSeal /><div><strong>Garantia de 7 dias</strong><p>Testou e não era pra você? Peça o reembolso dentro de 7 dias e receba tudo de volta.</p></div></div></div>
     <Faixas sempre palavras={faixas} />
@@ -268,7 +276,7 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, grati
         <section className="lamp"><div className="lamp-light" aria-hidden="true"><span className="lamp-cone left" /><span className="lamp-cone right" /><span className="lamp-glow" /><span className="lamp-line" /></div><div className="lamp-content"><h2 className="p2-fim-titulo"><span>{nicho.fim?.[0] ?? 'Seu próximo vídeo pode sair hoje.'}</span><em>{nicho.fim?.[1] ?? 'A decisão é sua.'}</em></h2><PurchaseButton destino="checkout" /><p className="purchase-note">Pagamento único · 7 dias de garantia</p></div></section>
       </main>
     </div>
-    <footer className="footer"><div className="container"><Brand />{!nicho.iaGratis && <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>}<nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl}>Suporte</a></nav><p className="copyright">© 2026 {marca.nome}</p></div></footer>
+    <footer className="footer"><div className="container"><Brand />{!nicho.iaGratis && <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>}<nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl.replace('Modo%20Editor', encodeURIComponent(marca.nome))}>Suporte</a></nav><p className="copyright">© 2026 {marca.nome}</p></div></footer>
     <StickyBar />
     <WhatsAppButton />
   </div></Venda.Provider></Marca.Provider>;

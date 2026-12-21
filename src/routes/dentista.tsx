@@ -108,7 +108,8 @@ const nicho: Nicho = {
     ['Biblioteca Insta Odonto', 'Vídeos prontos dos procedimentos, por tratamento, pra baixar e postar.'],
     ['Bônus: videoaulas pra criar os seus', 'Curtas, tela por tela, do primeiro vídeo ao mais avançado.'],
     ['Suporte no WhatsApp', 'Ficou com dúvida? Você fala comigo direto.'],
-    ['Vídeos novos toda semana', 'Acesso na hora, liberado assim que o pagamento é aprovado.'],
+    ['Vídeos novos toda semana', 'Entram na biblioteca assim que ficam prontos.'],
+    ['Acesso na hora', 'Liberado assim que o pagamento é aprovado.'],
   ],
 };
 
@@ -130,7 +131,11 @@ export const Route = createFileRoute('/dentista')({
     { property: 'og:title', content: 'Vídeos prontos pra sua clínica. É só baixar e postar.' },
     { property: 'og:description', content: 'Biblioteca Insta Odonto: vídeos de odontologia prontos pra baixar e postar.' },
     { property: 'og:type', content: 'website' },
+    { property: 'og:image', content: 'https://modoeditor.zayloia.com/img/marca/insta-odonto-og.jpg' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
     { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:image', content: 'https://modoeditor.zayloia.com/img/marca/insta-odonto-og.jpg' },
   ], links: [{ rel: 'preload', as: 'image', href: nicho.vsl!.poster, fetchPriority: 'high' },
     // 18/12: ícone da aba do Insta Odonto (o do site é o play do Modo Editor)
     { rel: 'icon', href: '/img/marca/insta-odonto-icone.webp', type: 'image/webp' }] }),
