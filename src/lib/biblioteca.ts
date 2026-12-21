@@ -49,6 +49,19 @@ export function pedidoDe(id: string | undefined): Pedido | null {
 export const comSuasFotos = { id: 'antes-e-depois', titulo: 'Antes e depois do sorriso', procedimento: 'Com as suas fotos', previa: '/videos/catalogo/antes-e-depois-dentes.mp4', pedido: 'dent-antes-depois' };
 
 export const videos: VideoBiblioteca[] = [
+  /* 21/12: varredura no computador e no Instagram dele. Canal e faceta foram remontados sem marca e sem nome de cliente. */
+  { id: 'canal', titulo: 'O que acontece no tratamento de canal', procedimento: 'Canal', narrado: true,
+    previa: '/videos/biblioteca/canal.mp4', arquivo: '/videos/biblioteca/canal-baixar.mp4', nome: 'tratamento-de-canal.mp4' },
+  { id: 'clareamento', titulo: 'Clareamento do começo ao fim', procedimento: 'Clareamento', narrado: false,
+    previa: '/videos/biblioteca/clareamento.mp4', arquivo: '/videos/biblioteca/clareamento-baixar.mp4', nome: 'clareamento-sem-narracao.mp4' },
+  { id: 'faceta-em-resina', titulo: 'Faceta em resina passo a passo', procedimento: 'Faceta em resina', narrado: true,
+    previa: '/videos/biblioteca/faceta-em-resina.mp4', arquivo: '/videos/biblioteca/faceta-em-resina-baixar.mp4', nome: 'faceta-em-resina.mp4' },
+  { id: 'porcelana-ou-resina', titulo: 'Lente de porcelana ou de resina?', procedimento: 'Lentes', narrado: true,
+    previa: '/videos/biblioteca/porcelana-ou-resina.mp4', arquivo: '/videos/biblioteca/porcelana-ou-resina-baixar.mp4', nome: 'lente-porcelana-ou-resina.mp4' },
+  { id: 'lente-de-resina', titulo: 'Lente de resina do começo ao fim', procedimento: 'Lentes', narrado: false,
+    previa: '/videos/biblioteca/lente-de-resina.mp4', arquivo: '/videos/biblioteca/lente-de-resina-baixar.mp4', nome: 'lente-de-resina-sem-narracao.mp4' },
+  { id: 'implante-rapido', titulo: 'Implante explicado em 28 segundos', procedimento: 'Implante', narrado: true,
+    previa: '/videos/biblioteca/implante-rapido.mp4', arquivo: '/videos/biblioteca/implante-rapido-baixar.mp4', nome: 'implante-em-28-segundos.mp4' },
   { id: 'implante-explicacao', titulo: 'Como funciona o implante', procedimento: 'Implante', narrado: true,
     previa: '/videos/catalogo/dent-explicacao.mp4', arquivo: '/videos/catalogo/baixar/explicacao-implante-dentario.mp4', nome: 'implante-como-funciona.mp4', pedido: 'dent-explicacao' },
   { id: 'implante-comeco-ao-fim', titulo: 'O implante do começo ao fim', procedimento: 'Implante', narrado: true,
