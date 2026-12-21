@@ -33,7 +33,10 @@ const disparados = new Set<string>();
 const naPro = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/pro');
 const naClone = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/clone');
 const naMuse = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/muse');
-const PRODUTO = () => naMuse()
+const naClube = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/clube');
+const PRODUTO = () => naClube()
+  ? ({ content_name: 'Clube Insta Odonto', content_type: 'product', content_ids: ['clube-insta-odonto'], value: siteConfig.clube.price, currency: 'BRL' })
+  : naMuse()
   ? ({ content_name: 'Conteúdo Automático com Muse', content_type: 'product', content_ids: ['conteudo-automatico-muse'], value: siteConfig.muse.price, currency: 'BRL' })
   : naClone()
   ? ({ content_name: 'Modo Clone', content_type: 'product', content_ids: ['modo-clone'], value: siteConfig.clone.vendas.price, currency: 'BRL' })

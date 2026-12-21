@@ -109,6 +109,16 @@ export const siteConfig = {
     checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmxcsddut044q01q0e92m05ow?offer=VO08B77',
     pixelId: '1906196780372053' as string, // PIXEL - CONTEÚDO AUTOMÁTICO MUSE (portfólio Zaylo, criado em 7/12)
   },
+  /** Clube Insta Odonto (21/12/2026): assinatura de R$ 97 por mês, vendida na /clube. Produto separado do curso, no cartão, pela
+   *  Wiven (oferta IMNI7F5). O preço tem que bater com o checkout. `vsl`: o vídeo de vendas; vazio = a tela do Clube ocupa o topo.
+   *  `procedimentos`: SÓ os que têm peça em estoque para começar (painel, aba Clube). */
+  clube: {
+    price: 97,
+    checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmxxo8u9m00jt01on83s3rgwb?offer=IMNI7F5',
+    vsl: '' as string,
+    vslPoster: '' as string,
+    procedimentos: ['prevenção', 'implante'],
+  },
   /** Pixel da Meta. id vazio = pixel desligado. Mapa dos eventos em src/lib/pixel.ts. */
   /** Rastreio próprio (15/12/2026): a página avisa o painel "Infoprodutos do Mariano" (aba Página) de cada visita, de
    *  quem ligou o som, dos segundos assistidos do vídeo de vendas e dos cliques. Vazio = desligado.
