@@ -133,7 +133,7 @@ export function ClubeVendas() {
             <div className="ckv-vsl">
               {vsl
                 ? <VslPlayer src={vsl} poster={vslPoster || undefined} chave={`vsl-posicao:${vsl}`} aviso={['Seu vídeo já começou', 'Toque para ouvir']} />
-                : <div className="ckv-vsl-vazio"><img src={`${IMG}/tela-peca.webp`} alt="Tela do Clube com o conteúdo do dia, o botão de baixar e o de copiar a legenda" width={585} height={1200} fetchPriority="high" /><span><Play aria-hidden="true" />Vídeo em breve</span></div>}
+                : <div className="ckv-vsl-vazio" role="img" aria-label="Espaço do vídeo de apresentação do Clube"><span className="ckv-play"><Play aria-hidden="true" /></span><b>Vídeo de apresentação</b><small>Em breve</small></div>}
             </div>
             <Botao local="topo">Quero assinar o Clube</Botao>
             <p className="ckv-nota">R$ {price} por mês. Cancele quando quiser. 7 dias de garantia.</p>
