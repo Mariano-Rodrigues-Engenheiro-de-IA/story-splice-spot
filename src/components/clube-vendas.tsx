@@ -3,7 +3,7 @@
    Só entra aqui o que o Clube entrega hoje: o ritmo é o de src/lib/clube-fila.ts (2 Reels, 1 carrossel, 3 stories por
    semana). A logo da clínica nas peças ainda não existe: não prometer. */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Check, ChevronDown, Layers, Loader2, Play, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Layers, Loader2, Play, ShieldCheck, Smartphone, X } from 'lucide-react';
 import { VslPlayer } from '@/components/vsl-player';
 import { LogoWhatsApp } from '@/components/marcas-ia';
 import { cliqueComprar, evento, eventoProprio, linkCheckout } from '@/lib/pixel';
@@ -13,6 +13,20 @@ const { price, checkoutUrl, vsl, vslPoster, procedimentos } = siteConfig.clube;
 const IMG = '/img/clube';
 const ICONE = { Reels: Play, Carrossel: Layers, Story: Smartphone } as const;
 const SEMANA = [['Seg', 'Reels'], ['Ter', 'Story'], ['Qua', 'Carrossel'], ['Qui', 'Story'], ['Sex', 'Reels'], ['Sáb', 'Story']] as const;
+
+/** Sem preço de concorrente: só o que muda no trabalho de quem posta. */
+const DIFERENCA = [
+  ['Quem monta o post', 'Você, no Canva', 'Chega pronto'],
+  ['Reels', 'Modelo para você gravar e editar', 'Vídeo pronto, com o procedimento explicado'],
+  ['Conteúdo novo', 'Comprou, acabou', 'Toda segunda'],
+] as const;
+const PARA_QUEM: [boolean, string][] = [
+  [true, 'Quer o perfil da clínica ativo sem gravar nem editar'],
+  [true, 'Atende prevenção ou implante, os primeiros temas do Clube'],
+  [true, 'Posta pelo celular, você mesmo ou a sua secretária'],
+  [false, 'Quer vídeos gravados na sua clínica, com você aparecendo'],
+  [false, 'Quer alguém que poste e responda os pacientes por você'],
+];
 
 const zap = (texto: string) => `https://api.whatsapp.com/send?phone=${siteConfig.whatsapp}&text=${encodeURIComponent(texto)}`;
 const contato = () => evento('Contact', { content_name: 'Clube Insta Odonto' });
@@ -116,15 +130,14 @@ export function ClubeVendas() {
           <div className="ckv-hero-texto">
             <h1><span>O Instagram da sua clínica</span> <mark>pronto toda segunda</mark></h1>
             <p className="ckv-frase">Todo começo de semana chegam 6 conteúdos de odontologia: 2 Reels, 1 carrossel e 3 stories. Você abre no celular, baixa e posta.</p>
-            {vsl && <div className="ckv-vsl"><VslPlayer src={vsl} poster={vslPoster || undefined} chave={`vsl-posicao:${vsl}`} aviso={['Seu vídeo já começou', 'Toque para ouvir']} /></div>}
+            <div className="ckv-vsl">
+              {vsl
+                ? <VslPlayer src={vsl} poster={vslPoster || undefined} chave={`vsl-posicao:${vsl}`} aviso={['Seu vídeo já começou', 'Toque para ouvir']} />
+                : <div className="ckv-vsl-vazio"><img src={`${IMG}/tela-peca.webp`} alt="Tela do Clube com o conteúdo do dia, o botão de baixar e o de copiar a legenda" width={585} height={1200} fetchPriority="high" /><span><Play aria-hidden="true" />Vídeo em breve</span></div>}
+            </div>
             <Botao local="topo">Quero assinar o Clube</Botao>
             <p className="ckv-nota">R$ {price} por mês. Cancele quando quiser. 7 dias de garantia.</p>
           </div>
-          {!vsl && <div className="ckv-arte">
-            <img className="ckv-arte-a" src={`${IMG}/story.webp`} alt="Story sobre implante" width={540} height={960} />
-            <div className="ckv-cel"><img src={`${IMG}/tela-peca.webp`} alt="Tela do Clube com o conteúdo do dia, o botão de baixar e o de copiar a legenda" width={585} height={1200} fetchPriority="high" /></div>
-            <img className="ckv-arte-b" src={`${IMG}/reel.webp`} alt="Reels sobre implante zigomático" width={540} height={960} />
-          </div>}
         </div>
       </div>
     </header>
@@ -142,6 +155,16 @@ export function ClubeVendas() {
             <article><div className="ckv-midia"><ReelsVivo /></div><h3>2 Reels</h3><p>O procedimento explicado em vídeo, de um jeito que o paciente entende.</p></article>
             <article><div className="ckv-midia"><CarrosselVivo /></div><h3>1 carrossel</h3><p>O passo a passo em imagens, para o paciente arrastar e acompanhar.</p></article>
             <article><div className="ckv-midia"><img src={`${IMG}/story.webp`} alt="Story: você sabia que o implante faz o papel da raiz do dente?" width={540} height={960} loading="lazy" /></div><h3>3 stories</h3><p>Uma informação rápida por vez, para o perfil não ficar parado.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="ckv-secao ckv-clara">
+        <div className="ckv-largura">
+          <h2>Pronto para postar, não modelo para editar</h2>
+          <div className="ckv-tabela" role="table" aria-label="Pacote de artes para editar comparado ao Clube">
+            <div role="row" className="ckv-tabela-topo"><span role="columnheader" /><span role="columnheader">Pacote de artes para editar</span><span role="columnheader">Clube Insta Odonto</span></div>
+            {DIFERENCA.map(([o, pacote, clube]) => <div role="row" key={o}><span role="rowheader">{o}</span><span role="cell"><X aria-hidden="true" />{pacote}</span><span role="cell"><Check aria-hidden="true" />{clube}</span></div>)}
           </div>
         </div>
       </section>
@@ -187,6 +210,17 @@ export function ClubeVendas() {
             <h2>Quem prepara a sua semana</h2>
             <p>Sou o Mariano e faço vídeos de procedimento para clínicas odontológicas. No Clube, eu preparo o conteúdo e você só confere e posta.</p>
             <figure><img src="/img/prints/print-denyson.webp" alt="Mensagem no WhatsApp: perfeito amigo, muito bom, top demais" width={800} height={650} loading="lazy" /><figcaption>Dr. Denyson, dentista, ao receber um vídeo feito por mim</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="ckv-secao">
+        <div className="ckv-largura ckv-quem-e">
+          <h2>Para quem é o Clube</h2>
+          <div>
+            <ul>{PARA_QUEM.filter(([sim]) => sim).map(([, t]) => <li key={t}><Check aria-hidden="true" />{t}</li>)}</ul>
+            <p>Não é para você se:</p>
+            <ul className="nao">{PARA_QUEM.filter(([sim]) => !sim).map(([, t]) => <li key={t}><X aria-hidden="true" />{t}</li>)}</ul>
           </div>
         </div>
       </section>
