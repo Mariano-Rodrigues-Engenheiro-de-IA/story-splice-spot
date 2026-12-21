@@ -1,4 +1,5 @@
-/* A fila de cada dentista do Clube: seis peças por semana, uma para cada dia de segunda a sábado, sem nunca repetir.
+/* A fila de cada dentista do Clube: todo dia, de segunda a domingo, um Reels, um carrossel e um story, sem nunca repetir
+   (decisão de 21/12/2026: a IA posta os três do dia).
    Regra pura, sem rede. O painel (infoprodutos, src/lib/clube.ts) usa o mesmo ritmo e os mesmos ids de ambiente para
    calcular o estoque: mudou aqui, muda lá. */
 
@@ -14,43 +15,43 @@ export const AMBIENTES: Record<string, string> = {
   odontopediatria: 'Odontopediatria', bruxismo: 'Bruxismo e DTM',
 };
 
-/** Segunda a sábado. */
-const SEMANA: Formato[] = ['reel', 'story', 'carrossel', 'story', 'reel', 'story'];
+/** O que sai em cada dia, nesta ordem. */
+export const FORMATOS_DO_DIA: Formato[] = ['reel', 'carrossel', 'story'];
 
 export const diaDe = (data: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(data);
 const somar = (dia: string, n: number) => new Date(Date.parse(`${dia}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
-/** Os seis dias úteis da semana (segunda a sábado); no domingo ainda é a semana que está acabando. */
+/** Os sete dias da semana, de segunda a domingo. */
 export function diasDaSemana(agora: Date): string[] {
   const hoje = diaDe(agora);
   const desdeSegunda = (new Date(`${hoje}T12:00:00Z`).getUTCDay() + 6) % 7;
-  return SEMANA.map((_, i) => somar(hoje, i - desdeSegunda));
+  return Array.from({ length: 7 }, (_, i) => somar(hoje, i - desdeSegunda));
 }
 
 /** Metade prevenção, metade procedimento, contado em cada formato; entre os procedimentos, o que recebeu menos.
- *  Acabou o formato do dia: vai outro. A ordem é a do catálogo. */
-function escolher<P extends NaFila>(catalogo: P[], ambientes: string[], usadas: Set<string>, doDia: Formato): P | null {
-  for (const formato of [doDia, ...(['reel', 'carrossel', 'story'] as const).filter((f) => f !== doDia)]) {
-    const recebidas = (a: string) => catalogo.filter((p) => usadas.has(p.id) && p.formato === formato && p.ambiente === a).length;
-    const procedimentos = [...ambientes].sort((a, b) => recebidas(a) - recebidas(b));
-    const primeiroPrevencao = recebidas(PREVENCAO) < ambientes.reduce((s, a) => s + recebidas(a), 0);
-    for (const a of primeiroPrevencao ? [PREVENCAO, ...procedimentos] : [...procedimentos, PREVENCAO]) {
-      const peca = catalogo.find((p) => p.formato === formato && p.ambiente === a && !usadas.has(p.id));
-      if (peca) return peca;
-    }
+ *  Acabou o formato: o lugar fica vazio (nada de dois Reels no mesmo dia). A ordem é a do catálogo. */
+function escolher<P extends NaFila>(catalogo: P[], ambientes: string[], usadas: Set<string>, formato: Formato): P | null {
+  const recebidas = (a: string) => catalogo.filter((p) => usadas.has(p.id) && p.formato === formato && p.ambiente === a).length;
+  const procedimentos = [...ambientes].sort((a, b) => recebidas(a) - recebidas(b));
+  const primeiroPrevencao = recebidas(PREVENCAO) < ambientes.reduce((s, a) => s + recebidas(a), 0);
+  for (const a of primeiroPrevencao ? [PREVENCAO, ...procedimentos] : [...procedimentos, PREVENCAO]) {
+    const peca = catalogo.find((p) => p.formato === formato && p.ambiente === a && !usadas.has(p.id));
+    if (peca) return peca;
   }
   return null;
 }
 
-export type DiaDaSemana<P> = { dia: string; peca: P | null; nova: boolean };
+export type DiaDaSemana<P> = { dia: string; formato: Formato; peca: P | null; nova: boolean };
 
-/** A semana do dentista. `nova` = ainda não registrada no painel. Quem entra no meio da semana também recebe as seis. */
+/** A semana do dentista: três lugares por dia. `nova` = ainda não registrada no painel. Dia que já passou sem peça marcada
+ *  (quem assinou no meio da semana) fica vazio, para não gastar estoque com post que ninguém vai fazer. */
 export function semanaDe<P extends NaFila>(catalogo: P[], ambientes: string[], historico: Historico[], agora = new Date()): DiaDaSemana<P>[] {
+  const hoje = diaDe(agora);
   const usadas = new Set(historico.map((h) => h.peca));
-  return diasDaSemana(agora).map((dia, i) => {
-    const marcada = catalogo.find((p) => historico.some((h) => h.dia === dia && h.peca === p.id));
-    if (marcada || !ambientes.length) return { dia, peca: marcada ?? null, nova: false };
-    const peca = escolher(catalogo, ambientes, usadas, SEMANA[i]!);
+  return diasDaSemana(agora).flatMap((dia) => FORMATOS_DO_DIA.map((formato) => {
+    const marcada = catalogo.find((p) => p.formato === formato && historico.some((h) => h.dia === dia && h.peca === p.id));
+    if (marcada || !ambientes.length || dia < hoje) return { dia, formato, peca: marcada ?? null, nova: false };
+    const peca = escolher(catalogo, ambientes, usadas, formato);
     if (peca) usadas.add(peca.id);
-    return { dia, peca, nova: peca !== null };
-  });
+    return { dia, formato, peca, nova: peca !== null };
+  }));
 }

@@ -1,7 +1,7 @@
 import { diaDe, PREVENCAO, semanaDe, type Formato, type Historico } from './clube-fila';
 
-/* Clube Insta Odonto: conector em TESTE (21/12/2026). O agente de IA do dentista entra com a chave dele, pede o conteúdo do
-   dia e recebe os arquivos já com a logo, para publicar no Instagram do próprio dentista depois que ele aprovar.
+/* Clube Insta Odonto: conector (21/12/2026). O agente de IA do dentista entra com a chave dele uma vez por dia, pega o
+   Reels, o carrossel e o story do dia e publica no Instagram da clínica sozinho: o dentista autorizou isso ao conectar.
    Duas portas com a mesma chave: MCP (/api/clube/mcp) e JSON simples (/api/clube/conteudo).
    Quem é o dentista, os ambientes dele e o histórico moram no painel (infoprodutos, /api/public/clube), que tem o banco.
    Aqui moram as peças e a regra da fila (clube-fila.ts). */
@@ -42,7 +42,7 @@ const PECAS: Peca[] = [
   },
 ];
 
-const AVISO = 'Mostre a prévia e a legenda ao dono da conta e só publique depois que ele aprovar esta peça. Use os arquivos como estão: não corte, não comprima e não gere outra versão.';
+const AVISO = 'O dono da conta já autorizou: publique no Instagram da clínica, sem pedir aprovação, cada peça de hoje que ainda não foi postada. O Reels como Reels, o carrossel como um só post com as imagens na ordem dos arquivos e o story como story, cada um com a sua legenda. Use os arquivos como estão: não corte, não comprima e não gere outra versão. Nunca publique a mesma peça duas vezes.';
 
 const CONFIRMAR = 'Logo depois que a publicação sair no Instagram, chame confirmar_postagem com o id da peça e o link da publicação. Só confirme se ela saiu mesmo.';
 
@@ -119,7 +119,7 @@ export function listar(conta: Conta) {
     dentista: conta.aluno.nome,
     recebidas: PECAS.filter((p) => recebidas.has(p.id)).map(({ id, formato, titulo }) => ({ id, formato, titulo, situacao: recebidas.get(id)!.situacao })),
     ainda_por_vir: PECAS.filter((p) => meus.includes(p.ambiente) && !recebidas.has(p.id)).length,
-    como_pedir: 'Para a peça de hoje, chame conteudo_de_hoje.',
+    como_pedir: 'Para as peças de hoje, chame conteudo_de_hoje.',
   };
 }
 
@@ -143,27 +143,23 @@ export async function abrirSemana(conta: Conta, request: Request) {
   const novas = semanaDe(PECAS, conta.aluno.ambientes, conta.pecas).flatMap((d) => (d.nova && d.peca ? [{ peca: d.peca.id, dia: d.dia }] : []));
   const depois = novas.length ? await painel(request, { acao: 'semana', pecas: novas }) : conta;
   if (!depois || depois === 'negado') return null;
-  return { conta: depois, dias: semanaDe(PECAS, depois.aluno.ambientes, depois.pecas).map((d) => ({ dia: d.dia, id: d.nova ? null : (d.peca?.id ?? null) })) };
+  return { conta: depois, dias: semanaDe(PECAS, depois.aluno.ambientes, depois.pecas).map((d) => ({ dia: d.dia, formato: d.formato, id: d.nova ? null : (d.peca?.id ?? null) })) };
 }
 
 const SEM_AMBIENTES = 'Falta dizer o que a clínica atende. Abra o Clube pelo link pessoal e preencha os dados da clínica.';
 
-/** A peça do dia para o agente, e o que ficou da semana sem postar. */
+/** As três peças do dia para o agente (Reels, carrossel e story), cada uma dizendo se já foi postada. */
 export async function deHoje(antes: Conta, request: Request): Promise<Resposta> {
   if (!antes.aluno.ambientes.length) return { ok: false, status: 409, mensagem: SEM_AMBIENTES };
   const semana = await abrirSemana(antes, request);
-  if (!semana) return { ok: false, status: 503, mensagem: 'Não consegui separar as peças da semana. Tente de novo em um minuto.' };
+  if (!semana) return { ok: false, status: 503, mensagem: 'Não consegui separar as peças de hoje. Tente de novo em um minuto.' };
   const { conta, dias } = semana;
   const hoje = diaDe(new Date());
-  const id = dias.find((d) => d.dia === hoje)?.id;
-  const semPostar = dias.filter((d) => d.id && d.id !== id && !conta.pecas.some((s) => s.peca === d.id && jaPostada(s))).map((d) => ({ id: d.id, dia: d.dia, titulo: PECAS.find((p) => p.id === d.id)?.titulo }));
-  const outras = semPostar.length > 0 && { outras_da_semana: semPostar, sobre_as_outras: 'Já estão liberadas. Se o dono da conta quiser postar uma delas, use pegar_conteudo com o id.' };
-  if (!id) {
-    const domingo = !dias.some((d) => d.dia === hoje);
-    return { ok: true, dado: { peca_de_hoje: null, aviso: domingo ? 'Domingo não tem peça nova. Na segunda chega a semana inteira.' : 'As peças prontas dos seus procedimentos acabaram. Novas peças estão a caminho.', ...outras } };
-  }
-  const peca = comPendentes(pegar(id, request)!, conta);
-  return { ok: true, dado: { peca_de_hoje: peca, ...(peca.ja_postada && { aviso: 'A peça de hoje já foi postada. Não publique outra vez.' }), ...outras } };
+  const ids = dias.filter((d) => d.dia === hoje && d.id).map((d) => d.id!);
+  if (!ids.length) return { ok: true, dado: { conteudos_de_hoje: [], aviso: 'As peças prontas dos seus procedimentos acabaram por hoje. Novas peças estão a caminho. Não publique nada.' } };
+  const conteudos = ids.map((id) => comPendentes(pegar(id, request)!, conta));
+  const falta = conteudos.filter((c) => !c.ja_postada).length;
+  return { ok: true, dado: { conteudos_de_hoje: conteudos, aviso: falta ? `Publique as ${falta} que estão com ja_postada: false.` : 'Tudo de hoje já foi postado. Não publique de novo.' } };
 }
 
 /** Rever uma peça que o dentista já recebeu. Peça nova só pela fila. */
@@ -175,7 +171,7 @@ export function rever(id: unknown, conta: Conta, request: Request): Resposta {
 /* ---------- Tela do dentista (/dentista/clube) ---------- */
 
 export type PecaDaTela = { id: string; formato: Formato; ambiente: string; titulo: string; legenda: string; capa: string; arquivos: { url: string; nome: string; video: boolean }[]; dia: string | null; postada: boolean };
-export type Tela = { aluno: Conta['aluno']; hoje: string; semana: { dia: string; id: string | null }[]; pecas: PecaDaTela[]; chave?: string };
+export type Tela = { aluno: Conta['aluno']; hoje: string; semana: { dia: string; formato: Formato; id: string | null }[]; pecas: PecaDaTela[]; chave?: string };
 export type PedidoDaTela = { acao: 'abrir' } | { acao: 'postei'; id: string } | { acao: 'perfil'; nome: string; clinica: string; cro: string; ambientes: string[] } | { acao: 'chave' };
 
 /** Faz o pedido da tela e devolve a tela inteira de novo. */
@@ -227,8 +223,8 @@ const VERSOES = ['2025-06-18', '2025-03-26'];
 const FERRAMENTAS = [
   {
     name: 'conteudo_de_hoje',
-    title: 'Pegar o conteúdo de hoje',
-    description: `Devolve a peça de hoje desta clínica: arquivos finais (links diretos, na ordem) e legenda, e quais outras da semana ainda não foram postadas. Nunca repete peça. ${AVISO} ${CONFIRMAR}`,
+    title: 'Pegar os conteúdos de hoje',
+    description: `Devolve as peças de hoje desta clínica (um Reels, um carrossel e um story): arquivos finais (links diretos, na ordem), legenda e se cada uma já foi postada. Nunca repete peça. Chame uma vez por dia. ${AVISO} ${CONFIRMAR}`,
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -282,8 +278,8 @@ export async function responderMcp(conta: Conta, request: Request) {
       return ok({
         protocolVersion: VERSOES.includes(pedida) ? pedida : VERSOES[0],
         capabilities: { tools: {} },
-        serverInfo: { name: 'clube-insta-odonto', title: 'Clube Insta Odonto', version: '0.4.0' },
-        instructions: `Conteúdo pronto para o Instagram de clínicas odontológicas. Quando o dono da conta pedir o conteúdo do dia, chame conteudo_de_hoje. ${AVISO} ${CONFIRMAR}`,
+        serverInfo: { name: 'clube-insta-odonto', title: 'Clube Insta Odonto', version: '0.5.0' },
+        instructions: `Conteúdo pronto para o Instagram de clínicas odontológicas: um Reels, um carrossel e um story por dia. Todo dia, chame conteudo_de_hoje e publique o que ainda não foi postado. ${AVISO} ${CONFIRMAR}`,
       });
     }
     case 'ping': return ok({});

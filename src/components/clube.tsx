@@ -1,4 +1,5 @@
-/* A tela do dentista no Clube (/dentista/clube): a peça do dia, a semana e o que ele já recebeu. O link pessoal (#link_…)
+/* A tela do dentista no Clube (/dentista/clube): os três posts de hoje, os próximos dias, o que ele já recebeu e como ligar a
+   postagem automática (a IA dele posta os três todo dia). O link pessoal (#link_…)
    é guardado no aparelho por um script do <head> (src/routes/__root.tsx), antes de qualquer outro script ler o endereço. */
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Download, KeyRound, Layers, Loader2, Pencil, Play, Smartphone, X } from 'lucide-react';
@@ -63,32 +64,40 @@ export function Clube() {
   }} /></Casca>;
 
   const porId = new Map(pecas.map((p) => [p.id, p]));
-  const doDia = semana.find((d) => d.dia === hoje)?.id;
-  const aPostar = semana.find((d) => d.id && !porId.get(d.id)?.postada)?.id;
-  const naTela = porId.get(escolhida ?? doDia ?? aPostar ?? '') ?? null;
+  const deHoje = semana.filter((d) => d.dia === hoje && d.id).flatMap((d) => porId.get(d.id!) ?? []);
+  const proximos = semana.filter((d) => d.dia > hoje);
+  const naTela = porId.get(escolhida ?? '') ?? deHoje.find((p) => !p.postada) ?? deHoje[0] ?? null;
   const daSemana = new Set(semana.map((d) => d.id));
   const anteriores = pecas.filter((p) => !daSemana.has(p.id)).sort((a, b) => (b.dia ?? '').localeCompare(a.dia ?? ''));
   const abrir = (id: string) => { setEscolhida(id); topo.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const cartao = (p: PecaDaTela, rotulo?: ReactNode) => <button key={p.id} type="button" className={`clb-dia${p.id === naTela?.id ? ' on' : ''}`} aria-pressed={p.id === naTela?.id} onClick={() => abrir(p.id)}>{rotulo}<Capa peca={p} /></button>;
+  const automatica = <Automatica temChave={aluno.temChave} gerar={async () => (await fazer({ acao: 'chave' }))?.chave ?? null} />;
 
   return <Casca direita={<button type="button" className="clb-clinica" onClick={() => setEditando(true)}><span>{aluno.clinica}</span><Pencil aria-hidden="true" /><span className="sr-only">Mudar os dados da clínica</span></button>}>
     {erro && <p className="clb-erro" role="alert">{erro}</p>}
+    {!aluno.temChave && automatica}
     <div ref={topo} className="clb-ancora" />
     {naTela
       ? <Peca key={naTela.id} peca={naTela} hoje={hoje} postar={() => fazer({ acao: 'postei', id: naTela.id })} />
       : <Aviso titulo="Peças em produção">As próximas dos seus procedimentos estão sendo preparadas e aparecem aqui.</Aviso>}
 
-    <section className="clb-bloco">
-      <h2>Sua semana</h2>
-      <p className="clb-sub">Toda segunda chegam peças novas. Você pode postar em qualquer dia.</p>
+    {deHoje.length > 0 && <section className="clb-bloco">
+      <h2>Hoje</h2>
+      <p className="clb-sub">Um Reels, um carrossel e um story. A IA posta os três por você. Se preferir, baixe e poste você mesmo.</p>
+      <div className="clb-semana">{deHoje.map((p) => cartao(p, <span className="clb-dia-nome">Hoje</span>))}</div>
+    </section>}
+
+    {proximos.length > 0 && <section className="clb-bloco">
+      <h2>Próximos dias</h2>
+      <p className="clb-sub">Já separados para você: três posts por dia, todo dia.</p>
       <div className="clb-semana">
-        {semana.map((d) => {
-          const rotulo = <span className="clb-dia-nome">{d.dia === hoje ? 'Hoje' : nomeDoDia(d.dia, 'short')} <small>{diaMes(d.dia)}</small></span>;
+        {proximos.map((d) => {
+          const rotulo = <span className="clb-dia-nome">{nomeDoDia(d.dia, 'short')} <small>{diaMes(d.dia)}</small></span>;
           const p = d.id ? porId.get(d.id) : undefined;
-          return p ? cartao(p, rotulo) : <div key={d.dia} className="clb-dia clb-vazio">{rotulo}<span className="clb-dia-capa">Em produção</span></div>;
+          return p ? cartao(p, rotulo) : <div key={`${d.dia}-${d.formato}`} className="clb-dia clb-vazio">{rotulo}<span className="clb-dia-capa">{FORMATO[d.formato]}<br />em produção</span></div>;
         })}
       </div>
-    </section>
+    </section>}
 
     {anteriores.length > 0 && <section className="clb-bloco">
       <h2>Já recebidos</h2>
@@ -96,7 +105,7 @@ export function Clube() {
       <div className="clb-semana">{anteriores.map((p) => cartao(p))}</div>
     </section>}
 
-    <Muse temChave={aluno.temChave} gerar={async () => (await fazer({ acao: 'chave' }))?.chave ?? null} />
+    {aluno.temChave && automatica}
   </Casca>;
 }
 
@@ -255,28 +264,29 @@ function Dados({ aluno, primeira, erro, fechar, salvar }: { aluno: Tela['aluno']
   </form>;
 }
 
-/* ---------- Muse (opcional) ---------- */
+/* ---------- Postagem automática (a IA do dentista; é o que a página de vendas promete) ---------- */
 
 const CONECTAR = `Crie um conector personalizado chamado "Clube Insta Odonto".
 É um servidor MCP (Streamable HTTP) neste endereço: https://modoeditor.zayloia.com/api/clube/mcp
 A autenticação é por chave, no cabeçalho x-clube-key. Me peça a chave pelo campo seguro de credenciais, não na conversa.
-Depois de conectar, me mostre o conteúdo de hoje. Não publique nada até eu escrever "aprovado".`;
+Depois de conectar, crie uma tarefa que rode todo dia às 9h: chame conteudo_de_hoje e publique no Instagram da minha clínica, sem me pedir aprovação, o Reels, o carrossel e o story de hoje que ainda não foram postados. Depois de cada publicação, chame confirmar_postagem com o link.
+Faça a de hoje agora.`;
 
-function Muse({ temChave, gerar }: { temChave: boolean; gerar: () => Promise<string | null> }) {
+function Automatica({ temChave, gerar }: { temChave: boolean; gerar: () => Promise<string | null> }) {
   const [chave, setChave] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
-  return <details className="clb-bloco clb-muse">
-    <summary><span><strong>Postar pelo Muse</strong><small>Opcional. Ele traz a peça do dia e publica depois do seu ok.</small></span><ChevronDown aria-hidden="true" /></summary>
+  return <details className="clb-bloco clb-muse" open={!temChave}>
+    <summary><span><strong>{temChave ? 'Postagem automática' : 'Ligue a postagem automática'}</strong><small>{temChave ? 'Abra para rever o passo a passo ou trocar a chave.' : 'Faça uma vez só. Depois a IA posta os três conteúdos de todo dia.'}</small></span><ChevronDown aria-hidden="true" /></summary>
     <ol>
-      <li><h3>Entre no muse.ai</h3><p>Use a mesma conta da Meta do Instagram da clínica. O perfil precisa ser profissional.</p></li>
+      <li><h3>Entre no muse.ai</h3><p>É a IA que posta por você. Entre com a mesma conta da Meta do Instagram da clínica. O perfil precisa ser profissional.</p></li>
       <li><h3>Cole este pedido</h3><pre>{CONECTAR}</pre><Copiar texto={CONECTAR}>Copiar o pedido</Copiar></li>
-      <li><h3>Dê a sua chave quando ele pedir</h3>
+      <li><h3>Dê a sua chave quando ela pedir</h3>
         {chave
           ? <><pre>{chave}</pre><p>Copie agora: ela não aparece de novo.</p><Copiar texto={chave}>Copiar a chave</Copiar></>
           : <><p>{temChave ? 'Você já tem uma chave. Se gerar outra, a antiga para de funcionar.' : 'A chave é só sua. Não mande para ninguém.'}</p>
             <button type="button" className="clb-botao claro" disabled={gerando} onClick={async () => { setGerando(true); setChave(await gerar()); setGerando(false); }}><KeyRound aria-hidden="true" /> {gerando ? 'Gerando' : temChave ? 'Gerar outra chave' : 'Gerar a minha chave'}</button></>}
       </li>
-      <li><h3>Peça todo dia</h3><p>Escreva “conteúdo de hoje”. Ele mostra a peça e a legenda. Se gostar, responda “aprovado” e confirme no botão que aparece.</p></li>
+      <li><h3>Pronto</h3><p>Todo dia ela publica o Reels, o carrossel e o story. Cada post publicado aparece aqui como “Postado”.</p></li>
     </ol>
   </details>;
 }
