@@ -10,13 +10,14 @@ import { eventoProprio } from '@/lib/pixel';
    19/12 (ele): a página é SÓ o vídeo. Nada de texto, seção ou "compra aprovada": uma faixa de atenção ("falta uma
    etapa", verdade: o upsell é uma etapa do funil), o vídeo sem controles e os botões da Wiven, que só aparecem quando
    ele fala o preço no vídeo (`revelarEm`). Não dizemos que a compra não foi aprovada: quem confirma a aprovação é ele,
-   no começo do vídeo. Roteiro: dentista/upsell-acompanhamento/ROTEIRO-VSL.md. */
+   no começo do vídeo. 21/12: saíram do vídeo os dois trechos "só nesta página", porque o mesmo preço também vai
+   pelo WhatsApp até o dia seguinte. Roteiro: dentista/upsell-acompanhamento/ROTEIRO-VSL.md. */
 const OFERTA = {
   /** O vídeo de vendas. Vazio = os botões aparecem direto (para não travar o funil enquanto o vídeo não chega). */
-  vsl: '/videos/dentista/vsl-acompanhamento.mp4' as string,
+  vsl: '/videos/dentista/vsl-acompanhamento-2.mp4' as string,
   vslPoster: '/videos/dentista/vsl-acompanhamento.webp' as string,
   /** Segundo do vídeo em que ele fala o preço ("apenas 12 vezes de 15 reais e 15 centavos"): os botões aparecem aí. */
-  revelarEm: 188,
+  revelarEm: 178,
   /** Redes de segurança: vídeo que não carrega libera os botões depois deste tempo de página; quem nunca liga o som,
    *  depois de `revelarEm` + 30 s. */
   semVideoDepois: 45,

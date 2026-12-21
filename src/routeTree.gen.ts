@@ -25,6 +25,7 @@ import { Route as CatalogoIndexRouteImport } from './routes/catalogo.index'
 import { Route as DentistaAcompanhamentoRouteImport } from './routes/dentista_.acompanhamento'
 import { Route as DentistaBibliotecaRouteImport } from './routes/dentista_.biblioteca'
 import { Route as DentistaEstilosRouteImport } from './routes/dentista_.estilos'
+import { Route as DentistaOfertaCodigoRouteImport } from './routes/dentista_.oferta.$codigo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -106,6 +107,11 @@ const DentistaEstilosRoute = DentistaEstilosRouteImport.update({
   path: '/dentista/estilos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DentistaOfertaCodigoRoute = DentistaOfertaCodigoRouteImport.update({
+  id: '/dentista_/oferta/$codigo',
+  path: '/dentista/oferta/$codigo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
   '/catalogo/': typeof CatalogoIndexRoute
+  '/dentista/oferta/$codigo': typeof DentistaOfertaCodigoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
   '/catalogo': typeof CatalogoIndexRoute
+  '/dentista/oferta/$codigo': typeof DentistaOfertaCodigoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/dentista_/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista_/estilos': typeof DentistaEstilosRoute
   '/catalogo/': typeof CatalogoIndexRoute
+  '/dentista_/oferta/$codigo': typeof DentistaOfertaCodigoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/dentista/biblioteca'
     | '/dentista/estilos'
     | '/catalogo/'
+    | '/dentista/oferta/$codigo'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/dentista/biblioteca'
     | '/dentista/estilos'
     | '/catalogo'
+    | '/dentista/oferta/$codigo'
   id:
     | '__root__'
     | '/'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/dentista_/biblioteca'
     | '/dentista_/estilos'
     | '/catalogo/'
+    | '/dentista_/oferta/$codigo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   DentistaBibliotecaRoute: typeof DentistaBibliotecaRoute
   DentistaEstilosRoute: typeof DentistaEstilosRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
+  DentistaOfertaCodigoRoute: typeof DentistaOfertaCodigoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,6 +365,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DentistaEstilosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dentista_/oferta/$codigo': {
+      id: '/dentista_/oferta/$codigo'
+      path: '/dentista/oferta/$codigo'
+      fullPath: '/dentista/oferta/$codigo'
+      preLoaderRoute: typeof DentistaOfertaCodigoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   DentistaBibliotecaRoute: DentistaBibliotecaRoute,
   DentistaEstilosRoute: DentistaEstilosRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,
+  DentistaOfertaCodigoRoute: DentistaOfertaCodigoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
