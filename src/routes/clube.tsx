@@ -20,9 +20,9 @@ export const Route = createFileRoute('/clube')({
   head: () => ({ meta: [
     { name: 'robots', content: 'noindex, nofollow' },
     { title: 'Clube Insta Odonto: o Instagram da sua clínica no automático' },
-    { name: 'description', content: `De segunda a sábado, um conteúdo novo de odontologia pronto para postar: Reels, carrossel ou story. R$ ${siteConfig.clube.price} por mês, cancele quando quiser.` },
+    { name: 'description', content: `Todo dia, uma IA posta no Instagram da sua clínica um Reels, um carrossel e um story de odontologia. R$ ${siteConfig.clube.price} por mês, cancele quando quiser.` },
     { property: 'og:title', content: 'O Instagram da sua clínica no automático' },
-    { property: 'og:description', content: 'De segunda a sábado, um conteúdo novo de odontologia pronto para postar.' },
+    { property: 'og:description', content: 'Todo dia, uma IA posta no seu perfil um Reels, um carrossel e um story de odontologia.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:image', content: OG },
     { property: 'og:image:width', content: '1200' },
