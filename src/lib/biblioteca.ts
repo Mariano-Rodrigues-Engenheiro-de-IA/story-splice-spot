@@ -49,6 +49,13 @@ export function pedidoDe(id: string | undefined): Pedido | null {
 export const comSuasFotos = { id: 'antes-e-depois', titulo: 'Antes e depois do sorriso', procedimento: 'Com as suas fotos', previa: '/videos/catalogo/antes-e-depois-dentes.mp4', pedido: 'dent-antes-depois' };
 
 export const videos: VideoBiblioteca[] = [
+  /* 21/12: três procedimentos que estavam "em breve", explicados do começo ao fim, com narração e legenda. */
+  { id: 'siso', titulo: 'Precisa mesmo tirar o siso?', procedimento: 'Extração do siso', narrado: true,
+    previa: '/videos/biblioteca/siso.mp4', arquivo: '/videos/biblioteca/siso-baixar.mp4', nome: 'extracao-do-siso.mp4' },
+  { id: 'alinhador', titulo: 'Como o alinhador invisível alinha os dentes', procedimento: 'Alinhador invisível', narrado: true,
+    previa: '/videos/biblioteca/alinhador.mp4', arquivo: '/videos/biblioteca/alinhador-baixar.mp4', nome: 'alinhador-invisivel.mp4' },
+  { id: 'protocolo', titulo: 'Protocolo: dentes fixos sobre implantes', procedimento: 'Protocolo sobre implantes', narrado: true,
+    previa: '/videos/biblioteca/protocolo.mp4', arquivo: '/videos/biblioteca/protocolo-baixar.mp4', nome: 'protocolo-sobre-implantes.mp4' },
   /* 21/12: varredura no computador e no Instagram dele. Canal e faceta foram remontados sem marca e sem nome de cliente. */
   { id: 'canal', titulo: 'O que acontece no tratamento de canal', procedimento: 'Canal', narrado: true,
     previa: '/videos/biblioteca/canal.mp4', arquivo: '/videos/biblioteca/canal-baixar.mp4', nome: 'tratamento-de-canal.mp4' },
