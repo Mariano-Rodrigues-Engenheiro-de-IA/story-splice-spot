@@ -1,13 +1,39 @@
 /* A tela da Biblioteca Insta Odonto (19/12/2026): abas por procedimento, um card por vídeo e, ao tocar, o vídeo grande
    com o botão Baixar. Com a chave do aluno o Baixar entrega o arquivo; sem ela é vitrine e o botão leva à compra. */
 import { useEffect, useRef, useState } from 'react';
-import { Download, Lock, Mic, Music, Play, X } from 'lucide-react';
-import { CHAVE_ALUNO, emBreve, procedimentos, totalVideos, videos, type VideoBiblioteca } from '@/lib/biblioteca';
+import { Check, Copy, Download, ExternalLink, Images, Lock, Mic, Music, Play, Sparkles, X } from 'lucide-react';
+import { CHAVE_ALUNO, comSuasFotos, emBreve, pedidoDe, procedimentos, totalVideos, videos, type Pedido, type VideoBiblioteca } from '@/lib/biblioteca';
 import { eventoProprio } from '@/lib/pixel';
 
 const capa = (src: string) => src.replace(/\.mp4$/, '.webp');
 
-function Card({ v, onAbrir }: { v: VideoBiblioteca; onAbrir: () => void }) {
+/** O que a tela mostra: um vídeo pronto (com arquivo) ou o que é feito com as fotos da pessoa (sem arquivo). */
+type Item = Pick<VideoBiblioteca, 'id' | 'titulo' | 'procedimento' | 'previa' | 'pedido'> & Partial<VideoBiblioteca>;
+
+/** "Fazer um igual": os passos e o prompt para copiar (era o que o Catálogo de Estilos entregava até 21/12). */
+function FazerIgual({ id, pedido }: { id: string; pedido: Pedido }) {
+  const [copiado, setCopiado] = useState(false);
+  async function copiar() {
+    try { await navigator.clipboard.writeText(pedido.prompt); }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = pedido.prompt; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } finally { t.remove(); }
+    }
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 4000);
+    eventoProprio('Biblioteca_Copiar', { video: id }, false);
+  }
+  return <div className="bib-igual">
+    <h3>Faça o seu no {pedido.onde}</h3>
+    <ol>{pedido.passos.map(p => <li key={p}>{p}</li>)}</ol>
+    <button type="button" className={`bib-copiar ${copiado ? 'ok' : ''}`} onClick={copiar}>{copiado ? <><Check aria-hidden="true" /> Copiado</> : <><Copy aria-hidden="true" /> Copiar prompt</>}</button>
+    {pedido.link && <a className="bib-abrir" href={pedido.link} target="_blank" rel="noopener noreferrer">Abrir o {pedido.onde} <ExternalLink aria-hidden="true" /></a>}
+    <details><summary>Ver o prompt</summary><p className="bib-prompt">{pedido.prompt}</p></details>
+  </div>;
+}
+
+function Card({ v, onAbrir }: { v: Item; onAbrir: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [perto, setPerto] = useState(false);
   useEffect(() => {
@@ -24,11 +50,15 @@ function Card({ v, onAbrir }: { v: VideoBiblioteca; onAbrir: () => void }) {
   return <button type="button" className="bib-card" onClick={onAbrir} aria-label={`Abrir: ${v.titulo}`}>
     <video ref={ref} src={perto ? v.previa : undefined} poster={capa(v.previa)} muted loop playsInline preload="none" aria-hidden="true" />
     <span className="bib-card-tag">{v.procedimento}</span>
-    <span className="bib-card-pe"><strong>{v.titulo}</strong><small>{v.narrado ? <><Mic aria-hidden="true" /> Narrado</> : <><Music aria-hidden="true" /> Sem narração</>}</small></span>
+    <span className="bib-card-pe"><strong>{v.titulo}</strong><small>{!v.arquivo ? <><Images aria-hidden="true" /> Você manda duas fotos</> : v.narrado ? <><Mic aria-hidden="true" /> Narrado</> : <><Music aria-hidden="true" /> Sem narração</>}</small></span>
   </button>;
 }
 
-function Aberto({ v, aluno, onFechar }: { v: VideoBiblioteca; aluno: boolean; onFechar: () => void }) {
+function Aberto({ v, aluno, onFechar }: { v: Item; aluno: boolean; onFechar: () => void }) {
+  const pedido = aluno ? pedidoDe(v.pedido) : null;
+  const [igual, setIgual] = useState(!v.arquivo);
+  const fimRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (igual && v.arquivo) fimRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [igual, v.arquivo]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onFechar(); };
     document.addEventListener('keydown', esc);
@@ -38,24 +68,26 @@ function Aberto({ v, aluno, onFechar }: { v: VideoBiblioteca; aluno: boolean; on
   return <div className="bib-modal" role="dialog" aria-modal="true" aria-label={v.titulo} onClick={onFechar}>
     <div className="bib-modal-caixa" onClick={e => e.stopPropagation()}>
       <button type="button" className="bib-fechar" onClick={onFechar} aria-label="Fechar"><X /></button>
-      <video src={aluno ? v.arquivo : v.previa} poster={capa(v.previa)} controls={aluno} muted={!aluno} autoPlay loop playsInline />
+      <video src={aluno && v.arquivo ? v.arquivo : v.previa} poster={capa(v.previa)} controls={aluno && !!v.arquivo} muted={!aluno || !v.arquivo} autoPlay loop playsInline />
       <div className="bib-modal-pe">
         <span className="bib-card-tag">{v.procedimento}</span>
         <h2>{v.titulo}</h2>
-        <p>{v.narrado ? 'Narrado. É só baixar e postar.' : 'Sem narração: poste assim ou grave a sua voz por cima.'}</p>
-        {aluno
+        <p>{!v.arquivo ? 'Este é o único que não vem pronto: ele é feito com as fotos do seu paciente.' : v.narrado ? 'Narrado. É só baixar e postar.' : 'Sem narração: poste assim ou grave a sua voz por cima.'}</p>
+        {v.arquivo && (aluno
           ? <a className="bib-baixar" href={v.arquivo} download={v.nome} onClick={() => eventoProprio('Biblioteca_Baixar', { video: v.id }, false)}><Download aria-hidden="true" /> Baixar o vídeo</a>
-          : <a className="bib-baixar" href="/dentista#oferta" onClick={() => eventoProprio('Biblioteca_Vitrine', { video: v.id }, false)}><Lock aria-hidden="true" /> Baixar o vídeo</a>}
-        <small>{aluno ? 'Em alta qualidade, no formato do Reels. Você pode usar no seu perfil e nos seus anúncios.' : 'Disponível para quem tem o Insta Odonto.'}</small>
+          : <a className="bib-baixar" href="/dentista#oferta" onClick={() => eventoProprio('Biblioteca_Vitrine', { video: v.id }, false)}><Lock aria-hidden="true" /> Baixar o vídeo</a>)}
+        {pedido && v.arquivo && !igual && <button type="button" className="bib-fazer" onClick={() => { setIgual(true); eventoProprio('Biblioteca_FazerIgual', { video: v.id }, false); }}><Sparkles aria-hidden="true" /> Fazer um igual</button>}
+        <div ref={fimRef}>{pedido && igual && <FazerIgual id={v.id} pedido={pedido} />}</div>
+        {v.arquivo && <small>{aluno ? 'Em alta qualidade, no formato do Reels. Você pode usar no seu perfil e nos seus anúncios.' : 'Disponível para quem tem o Insta Odonto.'}</small>}
       </div>
     </div>
   </div>;
 }
 
-export function Biblioteca({ chave }: { chave?: string | undefined }) {
+export function Biblioteca({ chave, abrir }: { chave?: string | undefined; /** id do vídeo que já abre na tela (link das aulas) */ abrir?: string | undefined }) {
   const aluno = chave === CHAVE_ALUNO;
   const [aba, setAba] = useState('Todos');
-  const [aberto, setAberto] = useState<VideoBiblioteca | null>(null);
+  const [aberto, setAberto] = useState<Item | null>(() => videos.find(v => v.id === abrir) ?? (aluno && abrir === comSuasFotos.id ? comSuasFotos : null));
   const lista = aba === 'Todos' ? videos : videos.filter(v => v.procedimento === aba);
   return <div className="bib">
     <header className="bib-topo">
@@ -72,6 +104,10 @@ export function Biblioteca({ chave }: { chave?: string | undefined }) {
       {['Todos', ...procedimentos].map(p => <button key={p} type="button" className={p === aba ? 'on' : ''} onClick={() => setAba(p)}>{p}{p !== 'Todos' && <small>{videos.filter(v => v.procedimento === p).length}</small>}</button>)}
     </nav>
     <section className="bib-grade" aria-label="Vídeos">{lista.map(v => <Card key={v.id} v={v} onAbrir={() => setAberto(v)} />)}</section>
+    {aluno && aba === 'Todos' && <section className="bib-fotos">
+      <h2>Com as fotos do seu paciente</h2>
+      <div className="bib-grade"><Card v={comSuasFotos} onAbrir={() => setAberto(comSuasFotos)} /></div>
+    </section>}
     {emBreve.length > 0 && <section className="bib-breve">
       <h2>Chegando <em>nas próximas semanas</em></h2>
       <div className="bib-breve-lista">{emBreve.map(p => <span key={p}>{p}</span>)}</div>

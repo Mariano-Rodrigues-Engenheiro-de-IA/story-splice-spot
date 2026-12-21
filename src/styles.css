@@ -3379,6 +3379,28 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .bib-modal-pe p { margin: 0 0 12px; color: rgba(255,255,255,.7); font-size: 14px; }
 .bib-baixar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-radius: 12px; background: #2cc39a; color: #04130e; font-weight: 800; font-size: 16px; text-decoration: none; }
 .bib-baixar svg { width: 18px; height: 18px; }
+/* 21/12: "Fazer um igual" (o prompt que o Catálogo de Estilos entregava) e a parte das fotos do paciente */
+.bib-fazer, .bib-copiar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+.bib-fazer svg, .bib-copiar svg { width: 18px; height: 18px; }
+.bib-igual { margin-top: 14px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.06); }
+.bib-igual h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.2; font-weight: 800; }
+.bib-igual ol { margin: 0; padding-left: 20px; list-style: decimal; display: grid; gap: 7px; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.85); }
+.bib-copiar { background: #fff; border-color: #fff; color: #0a0f0e; font-weight: 800; }
+.bib-copiar.ok { background: #2cc39a; border-color: #2cc39a; }
+.bib-abrir { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; padding: 6px; color: #fff; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bib-abrir svg { width: 15px; height: 15px; }
+.bib-igual details { margin-top: 8px; font-size: 14px; }
+.bib-igual summary { cursor: pointer; color: rgba(255,255,255,.7); }
+.bib-modal-pe .bib-prompt { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.75); white-space: pre-wrap; }
+/* no computador a janela fica em duas colunas: o vídeo à esquerda, os botões e o prompt à direita, sem rolar */
+@media (min-width: 860px) {
+  .bib-modal-caixa { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); width: min(100%, 900px); max-height: min(100%, 712px); overflow: hidden; }
+  .bib-modal-caixa video { height: 100%; max-height: 712px; aspect-ratio: 9 / 16; }
+  .bib-modal-pe { padding: 26px 26px 22px; overflow-y: auto; max-height: 712px; }
+  .bib-modal-pe h2 { font-size: 26px; padding-right: 40px; }
+}
+.bib-fotos { max-width: 980px; margin: 0 auto; }
+.bib-fotos h2 { margin: 14px 18px 0; font-size: 18px; font-weight: 700; }
 .bib-modal-pe > small { display: block; margin-top: 8px; color: rgba(255,255,255,.55); font-size: 12px; text-align: center; }
 
 /* ───── /dentista 19/12: a biblioteca na frente ───── */

@@ -4,6 +4,8 @@
    em `videos`. O contador, as abas e a página de vendas se atualizam sozinhos. Nada de nome de IA aqui: o dentista
    recebe o vídeo, não a ferramenta. */
 
+import { estilos, montarPrompt } from '@/lib/estilos';
+
 export type VideoBiblioteca = {
   id: string;
   titulo: string;
@@ -15,18 +17,47 @@ export type VideoBiblioteca = {
   /** o arquivo inteiro que a pessoa baixa */
   arquivo: string;
   nome: string;
+  /** 21/12 (ele): o Catálogo de Estilos saiu do curso ("ou é biblioteca ou é catálogo"). O prompt que ele entregava mora
+   *  aqui: id do estilo em src/lib/estilos.ts. Com ele, o vídeo ganha o botão "Fazer um igual". Só o aluno vê. */
+  pedido?: string;
 };
+
+export type Pedido = { onde: string; link: string; passos: string[]; prompt: string };
+
+/** O passo a passo e o prompt de um vídeo. No Muse, o prompt vai na conversa; nos outros, no Claude ou no ChatGPT. */
+export function pedidoDe(id: string | undefined): Pedido | null {
+  const e = id ? estilos.find(x => x.id === id) : undefined;
+  if (!e) return null;
+  if (e.fora) {
+    const comReferencia = e.fora.passos.some(p => /anexe o vídeo/.test(p));
+    const narrado = /narração/i.test(e.fora.prompt) && !/SEM narração/.test(e.fora.prompt);
+    return { onde: e.fora.onde, link: e.fora.link, prompt: e.fora.prompt, passos: [
+      ...(comReferencia ? ['Baixe este vídeo e anexe na conversa do Muse. Ele mostra o estilo.'] : []),
+      `Toque em Copiar prompt, cole ${comReferencia ? 'junto com o vídeo' : 'na conversa do Muse'} e envie.`,
+      `Para outro procedimento, escreva: "${comReferencia && !narrado ? 'faz o mesmo vídeo mostrando o clareamento' : 'muda o roteiro e as imagens para falar de clareamento'}".`,
+      narrado ? 'Antes de postar, leia a narração: ela tem que valer para a sua clínica.' : 'Se uma cena sair errada, peça para refazer só aquela cena.',
+    ] };
+  }
+  return { onde: 'Claude ou ChatGPT', link: '', prompt: montarPrompt(e, []).replace(' do Catálogo de Estilos do Modo Editor', ' do Modo Editor'), passos: [
+    'Separe duas fotos do caso, a de antes e a de depois, tiradas do mesmo jeito. Tenha a autorização do paciente por escrito.',
+    'Toque em Copiar prompt e cole no Claude ou no ChatGPT, na pasta que você criou na instalação.',
+    'Mande as duas fotos junto e responda às perguntas. A IA mostra uma prévia antes de fazer o vídeo inteiro.',
+  ] };
+}
+
+/** Feito com o material da pessoa (não tem vídeo para baixar): aparece numa parte separada, só para o aluno. */
+export const comSuasFotos = { id: 'antes-e-depois', titulo: 'Antes e depois do sorriso', procedimento: 'Com as suas fotos', previa: '/videos/catalogo/antes-e-depois-dentes.mp4', pedido: 'dent-antes-depois' };
 
 export const videos: VideoBiblioteca[] = [
   { id: 'implante-explicacao', titulo: 'Como funciona o implante', procedimento: 'Implante', narrado: true,
-    previa: '/videos/catalogo/dent-explicacao.mp4', arquivo: '/videos/catalogo/baixar/explicacao-implante-dentario.mp4', nome: 'implante-como-funciona.mp4' },
+    previa: '/videos/catalogo/dent-explicacao.mp4', arquivo: '/videos/catalogo/baixar/explicacao-implante-dentario.mp4', nome: 'implante-como-funciona.mp4', pedido: 'dent-explicacao' },
   { id: 'implante-comeco-ao-fim', titulo: 'O implante do começo ao fim', procedimento: 'Implante', narrado: true,
-    previa: '/videos/catalogo/dent-implante-real.mp4', arquivo: '/videos/catalogo/baixar/implante-do-comeco-ao-fim.mp4', nome: 'implante-do-comeco-ao-fim.mp4' },
+    previa: '/videos/catalogo/dent-implante-real.mp4', arquivo: '/videos/catalogo/baixar/implante-do-comeco-ao-fim.mp4', nome: 'implante-do-comeco-ao-fim.mp4', pedido: 'dent-implante-real' },
   { id: 'implante-zigomatico', titulo: 'Implante zigomático: quando falta osso', procedimento: 'Implante zigomático', narrado: true, previa: '/videos/catalogo/dent-zigomatico.mp4', arquivo: '/videos/catalogo/baixar/implante-zigomatico.mp4', nome: 'implante-zigomatico.mp4' },
   { id: 'lente-narrado', titulo: 'Lente de contato: como é colocada', procedimento: 'Lentes', narrado: true,
-    previa: '/videos/catalogo/dent-lente-narrado.mp4', arquivo: '/videos/catalogo/baixar/lente-de-contato-narrado.mp4', nome: 'lente-de-contato-narrado.mp4' },
+    previa: '/videos/catalogo/dent-lente-narrado.mp4', arquivo: '/videos/catalogo/baixar/lente-de-contato-narrado.mp4', nome: 'lente-de-contato-narrado.mp4', pedido: 'dent-lente-narrado' },
   { id: 'lente-trilha', titulo: 'Lente de contato do começo ao fim', procedimento: 'Lentes', narrado: false,
-    previa: '/videos/catalogo/dent-lente-trilha.mp4', arquivo: '/videos/catalogo/baixar/lente-de-contato-trilha.mp4', nome: 'lente-de-contato-sem-narracao.mp4' },
+    previa: '/videos/catalogo/dent-lente-trilha.mp4', arquivo: '/videos/catalogo/baixar/lente-de-contato-trilha.mp4', nome: 'lente-de-contato-sem-narracao.mp4', pedido: 'dent-lente-trilha' },
 ];
 
 /** Procedimentos que ainda não têm vídeo: aparecem como "em breve" (nunca como se já estivessem lá). Quando o vídeo

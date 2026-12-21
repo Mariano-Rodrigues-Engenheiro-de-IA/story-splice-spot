@@ -4,7 +4,11 @@ import { Biblioteca } from '@/components/biblioteca';
 /* /dentista/biblioteca (19/12/2026): a Biblioteca Insta Odonto. O aluno entra pelo link com a chave (?acesso=…, posto
    na área de membros da Wiven) e baixa; sem a chave é a vitrine que a página de vendas mostra. Fora do índice. */
 export const Route = createFileRoute('/dentista_/biblioteca')({
-  validateSearch: (s: Record<string, unknown>): { acesso?: string } => (typeof s['acesso'] === 'string' ? { acesso: s['acesso'] } : {}),
+  validateSearch: (s: Record<string, unknown>): { acesso?: string; video?: string } => ({
+    ...(typeof s['acesso'] === 'string' ? { acesso: s['acesso'] } : {}),
+    // ?video=implante-explicacao já abre aquele vídeo (é o link das aulas)
+    ...(typeof s['video'] === 'string' ? { video: s['video'] } : {}),
+  }),
   head: () => ({ meta: [
     { name: 'robots', content: 'noindex, nofollow' },
     { title: 'Biblioteca Insta Odonto' },
@@ -20,6 +24,6 @@ export const Route = createFileRoute('/dentista_/biblioteca')({
 });
 
 function Pagina() {
-  const { acesso } = Route.useSearch();
-  return <Biblioteca chave={acesso} />;
+  const { acesso, video } = Route.useSearch();
+  return <Biblioteca chave={acesso} abrir={video} />;
 }
