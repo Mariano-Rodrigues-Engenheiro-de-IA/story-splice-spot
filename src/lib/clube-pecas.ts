@@ -143,15 +143,15 @@ function inverterStories(pecas: Peca[]): Peca[] {
   return [...outras, ...stories];
 }
 
-/** As três primeiras foram as do teste com a IA (implante zigomático), na pasta de teste. */
+/** As três primeiras foram as do teste com a IA; só o Reels ainda está na pasta de teste (22/12). */
 export const PECAS: Peca[] = [
   { id: 'reel-implante-zigomatico', ambiente: 'implante', formato: 'reel', titulo: 'Como funciona o implante zigomático', procedimento: 'Implante zigomático',
     arquivos: ['reel-implante-zigomatico.mp4'], capa: 'reel-implante-zigomatico-capa.jpg',
     legenda: 'Você já ouviu falar em implante zigomático?\n\nNo vídeo, o passo a passo de como ele funciona.\n\nCada caso precisa de avaliação e exames com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.\n\n#odontologia #implantedentario #implantezigomatico' },
   { id: 'carrossel-implante', ambiente: 'implante', formato: 'carrossel', titulo: 'Como um implante substitui o dente?', procedimento: 'Implante',
-    arquivos: [1, 2, 3, 4, 5, 6].map((n) => `carrossel-implante-${n}.jpg`),
+    arquivos: [1, 2, 3, 4, 5, 6].map((n) => `${pasta('implante')}/carrossel-implante-${n}.jpg`),
     legenda: 'O espaço, o implante, o pilar e a coroa: arrasta para o lado e entenda cada parte.\n\nCada caso precisa de avaliação com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.\n\n#odontologia #implantedentario' },
   { id: 'story-implante', ambiente: 'implante', formato: 'story', titulo: 'Você sabia? O implante faz o papel da raiz', procedimento: 'Implante',
-    arquivos: ['story-implante.jpg'], legenda: '' },
+    arquivos: [`${pasta('implante')}/story-implante.jpg`], legenda: '' },
   ...inverterStories([...daBiblioteca, ...daPrevencao]),
 ];

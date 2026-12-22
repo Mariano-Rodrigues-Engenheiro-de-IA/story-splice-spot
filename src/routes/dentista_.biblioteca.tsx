@@ -1,13 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Biblioteca } from '@/components/biblioteca';
+import { ehFormato, type Formato } from '@/lib/biblioteca-bonus';
 
 /* /dentista/biblioteca (19/12/2026): a Biblioteca Insta Odonto. O aluno entra pelo link com a chave (?acesso=…, posto
    na área de membros da Wiven) e baixa; sem a chave é a vitrine que a página de vendas mostra. Fora do índice. */
 export const Route = createFileRoute('/dentista_/biblioteca')({
-  validateSearch: (s: Record<string, unknown>): { acesso?: string; video?: string } => ({
+  validateSearch: (s: Record<string, unknown>): { acesso?: string; video?: string; ver?: Formato } => ({
     ...(typeof s['acesso'] === 'string' ? { acesso: s['acesso'] } : {}),
     // ?video=implante-explicacao já abre aquele vídeo (é o link das aulas)
     ...(typeof s['video'] === 'string' ? { video: s['video'] } : {}),
+    // ?ver=stories ou ?ver=carrosseis já abre naquela aba (é o link dos módulos bônus)
+    ...(ehFormato(s['ver']) ? { ver: s['ver'] } : {}),
   }),
   head: () => ({ meta: [
     { name: 'robots', content: 'noindex, nofollow' },
@@ -24,6 +27,6 @@ export const Route = createFileRoute('/dentista_/biblioteca')({
 });
 
 function Pagina() {
-  const { acesso, video } = Route.useSearch();
-  return <Biblioteca chave={acesso} abrir={video} />;
+  const { acesso, video, ver } = Route.useSearch();
+  return <Biblioteca chave={acesso} abrir={video} ver={ver} />;
 }

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, ExternalLink, Images, Lock, Mic, Music, Play, Sparkles, X } from 'lucide-react';
 import { CHAVE_ALUNO, comSuasFotos, emBreve, pedidoDe, procedimentos, totalVideos, videos, type Pedido, type VideoBiblioteca } from '@/lib/biblioteca';
+import { PecasBonus } from '@/components/biblioteca-bonus';
+import { carrosseis, FORMATOS, stories, type Formato } from '@/lib/biblioteca-bonus';
 import { eventoProprio } from '@/lib/pixel';
 
 const capa = (src: string) => src.replace(/\.mp4$/, '.webp');
@@ -84,8 +86,9 @@ function Aberto({ v, aluno, onFechar }: { v: Item; aluno: boolean; onFechar: () 
   </div>;
 }
 
-export function Biblioteca({ chave, abrir }: { chave?: string | undefined; /** id do vídeo que já abre na tela (link das aulas) */ abrir?: string | undefined }) {
+export function Biblioteca({ chave, abrir, ver }: { chave?: string | undefined; /** id do vídeo que já abre na tela (link das aulas) */ abrir?: string | undefined; /** aba que já vem aberta (link dos módulos bônus) */ ver?: Formato | undefined }) {
   const aluno = chave === CHAVE_ALUNO;
+  const [formato, setFormato] = useState<Formato>(aluno && ver ? ver : 'videos');
   const [aba, setAba] = useState('Todos');
   const [aberto, setAberto] = useState<Item | null>(() => videos.find(v => v.id === abrir) ?? (aluno && abrir === comSuasFotos.id ? comSuasFotos : null));
   const lista = aba === 'Todos' ? videos : videos.filter(v => v.procedimento === aba);
@@ -97,9 +100,13 @@ export function Biblioteca({ chave, abrir }: { chave?: string | undefined; /** i
     <section className="bib-hero">
       <span className="bib-selo">{aluno ? 'Área do aluno' : 'Veja por dentro'}</span>
       <h1>Biblioteca <em>Insta Odonto</em></h1>
-      <p>Vídeos prontos dos procedimentos. Escolha, baixe e poste no Instagram da sua clínica.</p>
-      <div className="bib-numeros"><span><strong>{totalVideos}</strong> vídeos prontos</span><span><strong>{procedimentos.length}</strong> procedimentos</span><span>Novos toda semana</span></div>
+      <p>{aluno ? 'Vídeos, carrosséis e stories prontos. Escolha, baixe e poste no Instagram da sua clínica.' : 'Vídeos prontos dos procedimentos. Escolha, baixe e poste no Instagram da sua clínica.'}</p>
+      <div className="bib-numeros"><span><strong>{totalVideos}</strong> vídeos prontos</span>{aluno ? <><span><strong>{carrosseis.length}</strong> carrosséis</span><span><strong>{stories.length}</strong> stories</span></> : <span><strong>{procedimentos.length}</strong> procedimentos</span>}<span>Novos toda semana</span></div>
     </section>
+    {aluno && <div className="bib-formatos" role="tablist" aria-label="Tipo de conteúdo">
+      {FORMATOS.map(f => <button key={f.id} type="button" role="tab" aria-selected={f.id === formato} className={f.id === formato ? 'on' : ''} onClick={() => setFormato(f.id)}>{f.nome}</button>)}
+    </div>}
+    {formato !== 'videos' ? <PecasBonus key={formato} formato={formato} /> : <>
     <nav className="bib-abas" aria-label="Procedimentos">
       {['Todos', ...procedimentos].map(p => <button key={p} type="button" className={p === aba ? 'on' : ''} onClick={() => setAba(p)}>{p}{p !== 'Todos' && <small>{videos.filter(v => v.procedimento === p).length}</small>}</button>)}
     </nav>
@@ -112,6 +119,7 @@ export function Biblioteca({ chave, abrir }: { chave?: string | undefined; /** i
       <h2>Chegando <em>nas próximas semanas</em></h2>
       <div className="bib-breve-lista">{emBreve.map(p => <span key={p}>{p}</span>)}</div>
     </section>}
+    </>}
     {!aluno && <a className="bib-cta" href="/dentista#oferta"><Play aria-hidden="true" /> Quero acesso à biblioteca</a>}
     {aberto && <Aberto v={aberto} aluno={aluno} onFechar={() => setAberto(null)} />}
   </div>;

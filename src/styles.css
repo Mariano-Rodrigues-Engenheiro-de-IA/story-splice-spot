@@ -3341,7 +3341,7 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
 .bib-hero { padding: 26px 18px 10px; max-width: 980px; margin: 0 auto; }
 .bib-selo { display: inline-block; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(44,195,154,.45); color: var(--bib-verde); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
 .bib-hero h1 { margin: 12px 0 8px; font-size: clamp(30px, 8vw, 52px); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; }
-.bib-hero h1 em { font-style: normal; color: var(--bib-verde); }
+.bib .bib-hero h1 em { font-family: inherit; font-style: normal; font-weight: 800; letter-spacing: inherit; color: #5b93ff; }
 .bib-hero p { margin: 0; color: rgba(255,255,255,.72); font-size: 16px; line-height: 1.45; max-width: 520px; }
 .bib-numeros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .bib-numeros span { padding: 7px 12px; border-radius: 10px; background: var(--bib-card); font-size: 13px; color: rgba(255,255,255,.75); }
@@ -3398,6 +3398,40 @@ img.marca-icone { padding: 0; background: none; box-shadow: none; transform: non
   .bib-modal-caixa video { height: 100%; max-height: 712px; aspect-ratio: 9 / 16; }
   .bib-modal-pe { padding: 26px 26px 22px; overflow-y: auto; max-height: 712px; }
   .bib-modal-pe h2 { font-size: 26px; padding-right: 40px; }
+}
+/* 22/12: abas Vídeos | Carrosséis | Stories (só o aluno vê) */
+.bib-formatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 12px 18px 0; padding: 4px; border-radius: 14px; background: var(--bib-card); max-width: 460px; }
+.bib-formatos button { min-height: 46px; padding: 0 6px; border: 0; border-radius: 11px; background: transparent; color: rgba(255,255,255,.72); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.bib-formatos button.on { background: #fff; color: #0a0f0e; }
+@media (min-width: 980px) { .bib-formatos { margin-left: calc((100% - 944px) / 2); } }
+.bib-peca-card { position: relative; display: block; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--bib-card); cursor: pointer; }
+.bib-peca-card.carrosseis { aspect-ratio: 4 / 5; }
+.bib-peca-card.stories { aspect-ratio: 9 / 16; }
+.bib-peca-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+@media (hover: hover) { .bib-peca-card:hover img { transform: scale(1.03); } }
+.bib-peca-tag, .bib-peca-n { position: absolute; bottom: 8px; padding: 4px 9px; border-radius: 999px; background: rgba(10,15,14,.82); font-size: 11px; font-weight: 700; color: #fff; }
+.bib-peca-tag { left: 8px; max-width: calc(100% - 62px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bib-peca-n { right: 8px; display: inline-flex; align-items: center; gap: 4px; }
+.bib-peca-n svg { width: 12px; height: 12px; }
+.bib-peca .bib-modal-pe h2 { font-weight: 700; }
+.bib-visor { position: relative; background: #000; }
+.bib-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bib-trilho::-webkit-scrollbar { display: none; }
+.bib-trilho img { flex: 0 0 100%; width: 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; object-fit: contain; display: block; }
+.bib-peca.carrossel .bib-trilho img { aspect-ratio: 4 / 5; }
+.bib-peca.story .bib-trilho img { aspect-ratio: 9 / 16; max-height: 58svh; }
+.bib-seta { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.bib-seta.esq { left: 8px; } .bib-seta.dir { right: 8px; }
+.bib-conta { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.6); font-size: 12px; font-weight: 700; }
+button.bib-baixar { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+button.bib-baixar:disabled { opacity: .7; cursor: default; }
+.bib-legenda { margin-top: 12px; font-size: 14px; }
+.bib-legenda summary { cursor: pointer; color: rgba(255,255,255,.7); }
+.bib-modal-pe p.bib-dica { margin: 10px 0 0; color: #ffd27a; }
+@media (min-width: 760px) {
+  .bib-peca .bib-visor { display: flex; align-items: center; min-width: 0; }
+  .bib-peca .bib-trilho { width: 100%; }
+  .bib-peca.story .bib-trilho img { max-height: 712px; }
 }
 .bib-fotos { max-width: 980px; margin: 0 auto; }
 .bib-fotos h2 { margin: 14px 18px 0; font-size: 18px; font-weight: 700; }
