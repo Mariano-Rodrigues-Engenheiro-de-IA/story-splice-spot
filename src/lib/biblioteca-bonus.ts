@@ -17,5 +17,7 @@ const ordenar = (l: Peca[]) => [...l.filter(p => p.procedimento === 'Prevenção
 
 export const carrosseis = ordenar(publicas.filter(p => p.formato === 'carrossel'));
 export const stories = ordenar(publicas.filter(p => p.formato === 'story'));
+/** Versões leves para a tela (dentista/clube/pecas/leves.py); o .jpg só é buscado para baixar. */
 export const mini = (arquivo: string) => arquivo.replace(/\.jpg$/, '-mini.webp');
+export const ver = (arquivo: string) => arquivo.replace(/\.jpg$/, '-ver.webp');
 export type { Peca };

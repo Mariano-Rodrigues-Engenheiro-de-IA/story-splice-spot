@@ -104,6 +104,26 @@ export const procedimentos = [...new Set(videos.map(v => v.procedimento))];
 export const emBreve = proximos.filter(p => !procedimentos.includes(p));
 export const totalVideos = videos.length;
 
+/** As prateleiras da Biblioteca (22/12): cada procedimento mora numa. Procedimento novo que não estiver aqui cai em "Outros". */
+const PRATELEIRAS: [string, string[]][] = [
+  ['Implantes e próteses', ['Implante', 'Implante zigomático', 'Protocolo sobre implantes', 'Dente perdido', 'Coroa', 'Enxerto ósseo']],
+  ['Estética do sorriso', ['Lentes', 'Faceta em resina', 'Clareamento', 'Gengivoplastia', 'Restauração em resina']],
+  ['Tratamentos', ['Canal', 'Extração do siso', 'Alinhador invisível', 'Aparelho ortodôntico', 'Bruxismo', 'Cárie', 'Gengiva', 'Limpeza e tártaro']],
+  ['Prevenção e cuidados', ['Prevenção']],
+];
+export type Prateleira<T> = { nome: string; itens: T[]; procedimentos: { nome: string; total: number }[] };
+
+/** Separa as peças por prateleira, a mais cheia primeiro. */
+export function porPrateleira<T extends { procedimento: string }>(pecas: T[]): Prateleira<T>[] {
+  const conhecidos = new Set(PRATELEIRAS.flatMap(([, p]) => p));
+  const outros = [...new Set(pecas.map(p => p.procedimento))].filter(p => !conhecidos.has(p));
+  return [...PRATELEIRAS, ['Outros', outros] as [string, string[]]].map(([nome, procs]) => ({
+    nome,
+    itens: procs.flatMap(p => pecas.filter(x => x.procedimento === p)),
+    procedimentos: procs.map(p => ({ nome: p, total: pecas.filter(x => x.procedimento === p).length })).filter(p => p.total > 0),
+  })).filter(g => g.itens.length > 0).sort((x, y) => y.itens.length - x.itens.length);
+}
+
 /** Chave do link do aluno (vai na área de membros da Wiven): com ela o botão Baixar funciona; sem ela a biblioteca
  *  abre como vitrine (dá para ver tudo, o botão leva para a compra). Não é cofre: só não entrega de graça a quem
  *  chega pela página de vendas. */

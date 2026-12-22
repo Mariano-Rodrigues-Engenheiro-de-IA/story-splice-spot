@@ -1,10 +1,10 @@
-/* A tela da Biblioteca Insta Odonto (19/12/2026): abas por procedimento, um card por vídeo e, ao tocar, o vídeo grande
+/* A tela da Biblioteca Insta Odonto (19/12/2026): prateleiras e assuntos, busca, um card por peça e, ao tocar, o vídeo grande
    com o botão Baixar. Com a chave do aluno o Baixar entrega o arquivo; sem ela é vitrine e o botão leva à compra. */
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Download, ExternalLink, Images, Lock, Mic, Music, Play, Sparkles, X } from 'lucide-react';
-import { CHAVE_ALUNO, comSuasFotos, emBreve, pedidoDe, procedimentos, totalVideos, videos, type Pedido, type VideoBiblioteca } from '@/lib/biblioteca';
-import { PecasBonus } from '@/components/biblioteca-bonus';
-import { carrosseis, FORMATOS, stories, type Formato } from '@/lib/biblioteca-bonus';
+import { Check, Copy, Download, ExternalLink, Images, Lock, Mic, Music, Play, Search, Sparkles, X } from 'lucide-react';
+import { CHAVE_ALUNO, comSuasFotos, emBreve, pedidoDe, porPrateleira, totalVideos, videos, type Pedido, type VideoBiblioteca } from '@/lib/biblioteca';
+import { CardPeca, VisorPeca } from '@/components/biblioteca-bonus';
+import { carrosseis, FORMATOS, stories, type Formato, type Peca } from '@/lib/biblioteca-bonus';
 import { eventoProprio } from '@/lib/pixel';
 
 const capa = (src: string) => src.replace(/\.mp4$/, '.webp');
@@ -38,9 +38,11 @@ function FazerIgual({ id, pedido }: { id: string; pedido: Pedido }) {
 function Card({ v, onAbrir }: { v: Item; onAbrir: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [perto, setPerto] = useState(false);
+  const tocar = () => { setPerto(true); requestAnimationFrame(() => void ref.current?.play().catch(() => undefined)); };
+  // No celular a prévia toca quando o card aparece. No computador cabem muitos na tela: toca ao passar o mouse.
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (!el || typeof IntersectionObserver === 'undefined' || window.matchMedia('(hover: hover)').matches) return;
     const io = new IntersectionObserver(([e]) => {
       const na = !!e?.isIntersecting;
       setPerto(p => p || na);
@@ -49,9 +51,10 @@ function Card({ v, onAbrir }: { v: Item; onAbrir: () => void }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <button type="button" className="bib-card" onClick={onAbrir} aria-label={`Abrir: ${v.titulo}`}>
+  return <button type="button" className="bib-card" onClick={onAbrir} onPointerEnter={e => { if (e.pointerType === 'mouse') tocar(); }} onPointerLeave={e => { if (e.pointerType === 'mouse') ref.current?.pause(); }} aria-label={`Abrir: ${v.titulo}`}>
     <video ref={ref} src={perto ? v.previa : undefined} poster={capa(v.previa)} muted loop playsInline preload="none" aria-hidden="true" />
     <span className="bib-card-tag">{v.procedimento}</span>
+    <span className="bib-play" aria-hidden="true"><Play /></span>
     <span className="bib-card-pe"><strong>{v.titulo}</strong><small>{!v.arquivo ? <><Images aria-hidden="true" /> Você manda duas fotos</> : v.narrado ? <><Mic aria-hidden="true" /> Narrado</> : <><Music aria-hidden="true" /> Sem narração</>}</small></span>
   </button>;
 }
@@ -68,7 +71,7 @@ function Aberto({ v, aluno, onFechar }: { v: Item; aluno: boolean; onFechar: () 
     return () => { document.removeEventListener('keydown', esc); document.body.style.overflow = ''; };
   }, [onFechar]);
   return <div className="bib-modal" role="dialog" aria-modal="true" aria-label={v.titulo} onClick={onFechar}>
-    <div className="bib-modal-caixa" onClick={e => e.stopPropagation()}>
+    <div className="bib-modal-caixa bib-video" onClick={e => e.stopPropagation()}>
       <button type="button" className="bib-fechar" onClick={onFechar} aria-label="Fechar"><X /></button>
       <video src={aluno && v.arquivo ? v.arquivo : v.previa} poster={capa(v.previa)} controls={aluno && !!v.arquivo} muted={!aluno || !v.arquivo} autoPlay loop playsInline />
       <div className="bib-modal-pe">
@@ -86,41 +89,78 @@ function Aberto({ v, aluno, onFechar }: { v: Item; aluno: boolean; onFechar: () 
   </div>;
 }
 
+const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+type Qualquer = Item | Peca;
+const ehPeca = (x: Qualquer): x is Peca => 'formato' in x;
+const NOME: Record<Formato, string> = { videos: 'vídeos', carrosseis: 'carrosséis', stories: 'stories' };
+
+/** 22/12: tela inteira. No computador, a lista de assuntos fica fixa à esquerda, separada por prateleira, e a grade ocupa
+ *  todo o resto; no celular, os assuntos viram uma faixa que desliza. */
 export function Biblioteca({ chave, abrir, ver }: { chave?: string | undefined; /** id do vídeo que já abre na tela (link das aulas) */ abrir?: string | undefined; /** aba que já vem aberta (link dos módulos bônus) */ ver?: Formato | undefined }) {
   const aluno = chave === CHAVE_ALUNO;
   const [formato, setFormato] = useState<Formato>(aluno && ver ? ver : 'videos');
-  const [aba, setAba] = useState('Todos');
-  const [aberto, setAberto] = useState<Item | null>(() => videos.find(v => v.id === abrir) ?? (aluno && abrir === comSuasFotos.id ? comSuasFotos : null));
-  const lista = aba === 'Todos' ? videos : videos.filter(v => v.procedimento === aba);
+  /** '' = tudo; 'p:Nome' = uma prateleira; 'a:Nome' = um assunto */
+  const [filtro, setFiltro] = useState('');
+  const [busca, setBusca] = useState('');
+  const [aberto, setAberto] = useState<Qualquer | null>(() => videos.find(v => v.id === abrir) ?? (aluno && abrir === comSuasFotos.id ? comSuasFotos : null));
+  const acervo: Record<Formato, Qualquer[]> = { videos, carrosseis, stories };
+  const todas = acervo[formato];
+  const prateleiras = porPrateleira(todas);
+  const q = semAcento(busca.trim());
+  const bate = (x: Qualquer) => semAcento(`${x.titulo} ${x.procedimento}`).includes(q);
+  const achados = q ? todas.filter(bate) : [];
+  const visiveis = q ? (achados.length ? [{ nome: '', itens: achados }] : []) : prateleiras
+    .filter(g => !filtro.startsWith('p:') || filtro === `p:${g.nome}`)
+    .map(g => ({ nome: g.nome, itens: g.itens.filter(x => !filtro.startsWith('a:') || filtro === `a:${x.procedimento}`) }))
+    .filter(g => g.itens.length > 0);
+  const total = visiveis.reduce((s, g) => s + g.itens.length, 0);
+  const escolher = (f: string) => { setFiltro(f); setBusca(''); window.scrollTo({ top: 0 }); };
+  const trocar = (f: Formato) => { setFormato(f); setFiltro(''); window.scrollTo({ top: 0 }); };
+  const titulo = filtro ? filtro.slice(2) : q ? 'Busca: ' + busca.trim() : `Todos os ${NOME[formato]}`;
   return <div className="bib">
     <header className="bib-topo">
       <img src="/img/marca/insta-odonto-logo-branco.webp" alt="Insta Odonto" className="bib-logo" />
-      <span className="bib-topo-rotulo">Biblioteca</span>
+      {aluno ? <div className="bib-formatos" role="tablist" aria-label="Tipo de conteúdo">
+        {FORMATOS.map(f => <button key={f.id} type="button" role="tab" aria-selected={f.id === formato} className={f.id === formato ? 'on' : ''} onClick={() => trocar(f.id)}>{f.nome} <small>{q ? acervo[f.id].filter(bate).length : acervo[f.id].length}</small></button>)}
+      </div> : <span className="bib-topo-rotulo">Biblioteca</span>}
+      <label className="bib-busca"><Search aria-hidden="true" /><input type="search" value={busca} onChange={e => { setBusca(e.target.value); setFiltro(''); }} placeholder="Buscar: siso, implante, gengiva…" aria-label="Buscar na Biblioteca" /></label>
     </header>
-    <section className="bib-hero">
-      <span className="bib-selo">{aluno ? 'Área do aluno' : 'Veja por dentro'}</span>
-      <h1>Biblioteca <em>Insta Odonto</em></h1>
-      <p>{aluno ? 'Vídeos, carrosséis e stories prontos. Escolha, baixe e poste no Instagram da sua clínica.' : 'Vídeos prontos dos procedimentos. Escolha, baixe e poste no Instagram da sua clínica.'}</p>
-      <div className="bib-numeros"><span><strong>{totalVideos}</strong> vídeos prontos</span>{aluno ? <><span><strong>{carrosseis.length}</strong> carrosséis</span><span><strong>{stories.length}</strong> stories</span></> : <span><strong>{procedimentos.length}</strong> procedimentos</span>}<span>Novos toda semana</span></div>
-    </section>
-    {aluno && <div className="bib-formatos" role="tablist" aria-label="Tipo de conteúdo">
-      {FORMATOS.map(f => <button key={f.id} type="button" role="tab" aria-selected={f.id === formato} className={f.id === formato ? 'on' : ''} onClick={() => setFormato(f.id)}>{f.nome}</button>)}
-    </div>}
-    {formato !== 'videos' ? <PecasBonus key={formato} formato={formato} /> : <>
-    <nav className="bib-abas" aria-label="Procedimentos">
-      {['Todos', ...procedimentos].map(p => <button key={p} type="button" className={p === aba ? 'on' : ''} onClick={() => setAba(p)}>{p}{p !== 'Todos' && <small>{videos.filter(v => v.procedimento === p).length}</small>}</button>)}
-    </nav>
-    <section className="bib-grade" aria-label="Vídeos">{lista.map(v => <Card key={v.id} v={v} onAbrir={() => setAberto(v)} />)}</section>
-    {aluno && aba === 'Todos' && <section className="bib-fotos">
-      <h2>Com as fotos do seu paciente</h2>
-      <div className="bib-grade"><Card v={comSuasFotos} onAbrir={() => setAberto(comSuasFotos)} /></div>
-    </section>}
-    {emBreve.length > 0 && <section className="bib-breve">
-      <h2>Chegando <em>nas próximas semanas</em></h2>
-      <div className="bib-breve-lista">{emBreve.map(p => <span key={p}>{p}</span>)}</div>
-    </section>}
-    </>}
+    <div className="bib-corpo">
+      <nav className="bib-lado" aria-label="Assuntos">
+        <button type="button" className={`bib-lado-tudo ${filtro === '' ? 'on' : ''}`} onClick={() => escolher('')}>Tudo <small>{todas.length}</small></button>
+        {prateleiras.map(g => <div key={g.nome} className="bib-lado-grupo">
+          <button type="button" className={`bib-lado-nome ${filtro === `p:${g.nome}` ? 'on' : ''}`} onClick={() => escolher(`p:${g.nome}`)}>{g.nome} <small>{g.itens.length}</small></button>
+          {g.procedimentos.length > 1 && g.procedimentos.map(p => <button key={p.nome} type="button" className={filtro === `a:${p.nome}` ? 'on' : ''} onClick={() => escolher(`a:${p.nome}`)}>{p.nome} <small>{p.total}</small></button>)}
+        </div>)}
+      </nav>
+      <main className="bib-conteudo">
+        <section className="bib-hero">
+          <h1>Biblioteca <em>Insta Odonto</em></h1>
+          <p>{aluno ? <><strong>{totalVideos + carrosseis.length + stories.length} peças prontas.</strong> Escolha, baixe e poste no Instagram da sua clínica.</> : <><strong>{totalVideos} vídeos prontos.</strong> Escolha, baixe e poste no Instagram da sua clínica.</>}</p>
+        </section>
+        <nav className="bib-abas" aria-label="Assuntos">
+          <button type="button" className={filtro === '' ? 'on' : ''} onClick={() => escolher('')}>Tudo <small>{todas.length}</small></button>
+          {prateleiras.flatMap(g => g.procedimentos).map(p => <button key={p.nome} type="button" className={filtro === `a:${p.nome}` ? 'on' : ''} onClick={() => escolher(`a:${p.nome}`)}>{p.nome} <small>{p.total}</small></button>)}
+        </nav>
+        {(filtro || q) && <div className="bib-titulo"><h2>{titulo}</h2><span>{total} {total === 1 ? (formato === 'videos' ? 'vídeo' : formato === 'stories' ? 'story' : 'carrossel') : NOME[formato]}</span><button type="button" onClick={() => escolher('')}>Ver tudo</button></div>}
+        {total === 0 && <p className="bib-vazio">Nada com “{busca.trim()}” em {NOME[formato]}. Tente outra palavra ou olhe os outros formatos.</p>}
+        {visiveis.map(g => <section key={g.nome} className="bib-prateleira" aria-label={g.nome || 'Resultado da busca'}>
+          {!filtro && g.nome && <h2>{g.nome} <small>{g.itens.length}</small></h2>}
+          <div className={`bib-grade ${formato}`}>{g.itens.map(x => ehPeca(x) ? <CardPeca key={x.id} p={x} onAbrir={() => setAberto(x)} /> : <Card key={x.id} v={x} onAbrir={() => setAberto(x)} />)}</div>
+        </section>)}
+        {formato === 'videos' && !filtro && !q && <>
+          {aluno && <section className="bib-prateleira">
+            <h2>Com as fotos do seu paciente</h2>
+            <div className="bib-grade videos"><Card v={comSuasFotos} onAbrir={() => setAberto(comSuasFotos)} /></div>
+          </section>}
+          {emBreve.length > 0 && <section className="bib-breve">
+            <h2>Chegando <em>nas próximas semanas</em></h2>
+            <div className="bib-breve-lista">{emBreve.map(p => <span key={p}>{p}</span>)}</div>
+          </section>}
+        </>}
+      </main>
+    </div>
     {!aluno && <a className="bib-cta" href="/dentista#oferta"><Play aria-hidden="true" /> Quero acesso à biblioteca</a>}
-    {aberto && <Aberto v={aberto} aluno={aluno} onFechar={() => setAberto(null)} />}
+    {aberto && (ehPeca(aberto) ? <VisorPeca key={aberto.id} p={aberto} onFechar={() => setAberto(null)} /> : <Aberto v={aberto} aluno={aluno} onFechar={() => setAberto(null)} />)}
   </div>;
 }
