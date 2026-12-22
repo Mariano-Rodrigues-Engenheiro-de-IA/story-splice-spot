@@ -1,4 +1,5 @@
 import { diaDe, PREVENCAO, semanaDe, type Formato, type Historico } from './clube-fila';
+import { PECAS } from './clube-pecas';
 
 /* Clube Insta Odonto: conector (21/12/2026). O agente de IA do dentista entra com a chave dele uma vez por dia, pega o
    Reels, o carrossel e o story do dia e publica no Instagram da clínica sozinho: o dentista autorizou isso ao conectar.
@@ -9,38 +10,8 @@ import { diaDe, PREVENCAO, semanaDe, type Formato, type Historico } from './club
 const SITE = 'https://modoeditor.zayloia.com';
 const PASTA = '/clube/teste-5422dec6411c6f71';
 
-type Peca = { id: string; ambiente: string; formato: Formato; titulo: string; procedimento: string; arquivos: string[]; legenda: string; capa?: string };
-
-const PECAS: Peca[] = [
-  {
-    id: 'reel-implante-zigomatico',
-    ambiente: 'implante',
-    formato: 'reel',
-    titulo: 'Como funciona o implante zigomático',
-    procedimento: 'Implante zigomático',
-    arquivos: ['reel-implante-zigomatico.mp4'],
-    capa: 'reel-implante-zigomatico-capa.jpg',
-    legenda: 'Você já ouviu falar em implante zigomático?\n\nNo vídeo, o passo a passo de como ele funciona.\n\nCada caso precisa de avaliação e exames com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.\n\n#odontologia #implantedentario #implantezigomatico',
-  },
-  {
-    id: 'carrossel-implante',
-    ambiente: 'implante',
-    formato: 'carrossel',
-    titulo: 'Como um implante substitui o dente?',
-    procedimento: 'Implante',
-    arquivos: [1, 2, 3, 4, 5].map((n) => `carrossel-implante-${n}.jpg`),
-    legenda: 'O espaço, o implante, o pilar e a coroa: arrasta para o lado e entenda cada parte.\n\nCada caso precisa de avaliação com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.\n\n#odontologia #implantedentario',
-  },
-  {
-    id: 'story-implante',
-    ambiente: 'implante',
-    formato: 'story',
-    titulo: 'Você sabia? O implante faz o papel da raiz',
-    procedimento: 'Implante',
-    arquivos: ['story-implante.jpg'],
-    legenda: '',
-  },
-];
+/** Caminho com "/" sai da raiz do site (vídeos da Biblioteca, /clube/pecas); o resto, da pasta das peças de teste. */
+const url = (base: string, nome: string) => `${base}${nome.startsWith('/') ? '' : `${PASTA}/`}${nome}`;
 
 const AVISO = 'O dono da conta já autorizou: publique no Instagram da clínica, sem pedir aprovação, cada peça de hoje que ainda não foi postada. O Reels como Reels, o carrossel como um só post com as imagens na ordem dos arquivos e o story como story, cada um com a sua legenda. Use os arquivos como estão: não corte, não comprima e não gere outra versão. Nunca publique a mesma peça duas vezes.';
 
@@ -62,7 +33,7 @@ function pegar(id: unknown, request: Request) {
   if (!peca) return null;
   return {
     ...peca,
-    arquivos: peca.arquivos.map((nome, i) => ({ ordem: i + 1, url: `${base(request)}${PASTA}/${nome}`, tipo: nome.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' })),
+    arquivos: peca.arquivos.map((nome, i) => ({ ordem: i + 1, url: url(base(request), nome), tipo: nome.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' })),
     instrucoes: `${AVISO} ${CONFIRMAR}`,
   };
 }
@@ -186,15 +157,15 @@ export async function telaDoDentista(pedido: PedidoDaTela, request: Request): Pr
   const semana = conta && conta !== 'negado' ? await abrirSemana(conta as Conta, request) : null;
   if (!semana) return json({ erro: 'Não consegui salvar agora. Tente de novo em um minuto.' }, 503);
   const recebidas = new Map(semana.conta.pecas.map((s) => [s.peca, s]));
-  const pasta = `${base(request)}${PASTA}`;
+  const raiz = base(request);
   return {
     aluno: semana.conta.aluno,
     hoje: diaDe(new Date()),
     semana: semana.dias,
     pecas: PECAS.filter((p) => recebidas.has(p.id)).map((p) => ({
       id: p.id, formato: p.formato, ambiente: p.ambiente, titulo: p.titulo, legenda: p.legenda,
-      capa: `${pasta}/${p.capa ?? p.arquivos[0]}`,
-      arquivos: p.arquivos.map((nome) => ({ url: `${pasta}/${nome}`, nome, video: nome.endsWith('.mp4') })),
+      capa: url(raiz, p.capa ?? p.arquivos[0] ?? ''),
+      arquivos: p.arquivos.map((nome) => ({ url: url(raiz, nome), nome: nome.split('/').pop()!, video: nome.endsWith('.mp4') })),
       dia: recebidas.get(p.id)!.dia ?? null,
       postada: jaPostada(recebidas.get(p.id)!),
     })),

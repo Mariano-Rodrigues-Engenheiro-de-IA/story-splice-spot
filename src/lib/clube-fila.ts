@@ -32,7 +32,9 @@ export function diasDaSemana(agora: Date): string[] {
 function escolher<P extends NaFila>(catalogo: P[], ambientes: string[], usadas: Set<string>, formato: Formato): P | null {
   const recebidas = (a: string) => catalogo.filter((p) => usadas.has(p.id) && p.formato === formato && p.ambiente === a).length;
   const procedimentos = [...ambientes].sort((a, b) => recebidas(a) - recebidas(b));
-  const primeiroPrevencao = recebidas(PREVENCAO) < ambientes.reduce((s, a) => s + recebidas(a), 0);
+  const prev = recebidas(PREVENCAO), proc = ambientes.reduce((s, a) => s + recebidas(a), 0);
+  // O carrossel fica do lado oposto do Reels e do story: todo dia sai prevenção e procedimento juntos.
+  const primeiroPrevencao = formato === 'carrossel' ? prev <= proc : prev < proc;
   for (const a of primeiroPrevencao ? [PREVENCAO, ...procedimentos] : [...procedimentos, PREVENCAO]) {
     const peca = catalogo.find((p) => p.formato === formato && p.ambiente === a && !usadas.has(p.id));
     if (peca) return peca;
