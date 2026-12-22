@@ -49,6 +49,9 @@ export function pedidoDe(id: string | undefined): Pedido | null {
 export const comSuasFotos = { id: 'antes-e-depois', titulo: 'Antes e depois do sorriso', procedimento: 'Com as suas fotos', previa: '/videos/catalogo/antes-e-depois-dentes.mp4', pedido: 'dent-antes-depois' };
 
 export const videos: VideoBiblioteca[] = [
+  /* 22/12: seis vídeos novos (aprovados por ele), cada um num formato: passo a passo, história, linha do tempo, mito ou verdade. */
+  { id: 'coroa', titulo: 'Coroa: o passo a passo', procedimento: 'Coroa', narrado: false,
+    previa: '/videos/biblioteca/coroa.mp4', arquivo: '/videos/biblioteca/coroa-baixar.mp4', nome: 'coroa-passo-a-passo-sem-narracao.mp4' },
   /* 21/12: três procedimentos que estavam "em breve", explicados do começo ao fim, com narração e legenda. */
   { id: 'siso', titulo: 'Precisa mesmo tirar o siso?', procedimento: 'Extração do siso', narrado: true,
     previa: '/videos/biblioteca/siso.mp4', arquivo: '/videos/biblioteca/siso-baixar.mp4', nome: 'extracao-do-siso.mp4' },
@@ -56,6 +59,16 @@ export const videos: VideoBiblioteca[] = [
     previa: '/videos/biblioteca/alinhador.mp4', arquivo: '/videos/biblioteca/alinhador-baixar.mp4', nome: 'alinhador-invisivel.mp4' },
   { id: 'protocolo', titulo: 'Protocolo: dentes fixos sobre implantes', procedimento: 'Protocolo sobre implantes', narrado: true,
     previa: '/videos/biblioteca/protocolo.mp4', arquivo: '/videos/biblioteca/protocolo-baixar.mp4', nome: 'protocolo-sobre-implantes.mp4' },
+  { id: 'bruxismo', titulo: 'Bruxismo: o que acontece à noite', procedimento: 'Bruxismo', narrado: true,
+    previa: '/videos/biblioteca/bruxismo.mp4', arquivo: '/videos/biblioteca/bruxismo-baixar.mp4', nome: 'bruxismo.mp4' },
+  { id: 'dente-perdido', titulo: 'O que acontece quando falta um dente', procedimento: 'Dente perdido', narrado: true,
+    previa: '/videos/biblioteca/dente-perdido.mp4', arquivo: '/videos/biblioteca/dente-perdido-baixar.mp4', nome: 'dente-perdido.mp4' },
+  { id: 'gengiva-mito-ou-verdade', titulo: 'Gengiva: mito ou verdade', procedimento: 'Gengiva', narrado: true,
+    previa: '/videos/biblioteca/gengiva-mito-ou-verdade.mp4', arquivo: '/videos/biblioteca/gengiva-mito-ou-verdade-baixar.mp4', nome: 'gengiva-mito-ou-verdade.mp4' },
+  { id: 'carie-por-dentro', titulo: 'Cárie por dentro do dente', procedimento: 'Cárie', narrado: true,
+    previa: '/videos/biblioteca/carie-por-dentro.mp4', arquivo: '/videos/biblioteca/carie-por-dentro-baixar.mp4', nome: 'carie-por-dentro.mp4' },
+  { id: 'boca-aos-40', titulo: 'A sua boca aos 20 e aos 40', procedimento: 'Prevenção', narrado: true,
+    previa: '/videos/biblioteca/boca-aos-40.mp4', arquivo: '/videos/biblioteca/boca-aos-40-baixar.mp4', nome: 'a-sua-boca-aos-20-e-aos-40.mp4' },
   /* 21/12: varredura no computador e no Instagram dele. Canal e faceta foram remontados sem marca e sem nome de cliente. */
   { id: 'canal', titulo: 'O que acontece no tratamento de canal', procedimento: 'Canal', narrado: true,
     previa: '/videos/biblioteca/canal.mp4', arquivo: '/videos/biblioteca/canal-baixar.mp4', nome: 'tratamento-de-canal.mp4' },
@@ -85,7 +98,6 @@ export const videos: VideoBiblioteca[] = [
 const proximos = [
   'Canal', 'Clareamento', 'Implante zigomático', 'Protocolo sobre implantes', 'Alinhador invisível', 'Aparelho ortodôntico',
   'Extração do siso', 'Enxerto ósseo', 'Restauração em resina', 'Faceta em resina', 'Limpeza e tártaro', 'Gengivoplastia',
-  'Placa de bruxismo', 'Coroa em porcelana',
 ];
 
 export const procedimentos = [...new Set(videos.map(v => v.procedimento))];
