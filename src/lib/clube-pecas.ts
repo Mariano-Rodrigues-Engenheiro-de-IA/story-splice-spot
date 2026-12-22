@@ -6,6 +6,7 @@ import type { Formato } from './clube-fila';
    Caminho que começa com "/" sai da raiz do site; os outros, da pasta das peças de teste. A ordem conta: a fila pega a
    primeira peça ainda não usada de cada procedimento e formato. */
 
+// `laminas` = lâminas de conteúdo; todo carrossel ganha mais uma no fim, a chamada (salvar e seguir, ou agendar avaliação).
 export type Peca = { id: string; ambiente: string; formato: Formato; titulo: string; procedimento: string; arquivos: string[]; legenda: string; capa?: string };
 
 const FIM = 'Cada caso precisa de avaliação com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.';
@@ -28,7 +29,7 @@ const VIDEOS: Video[] = [
   { id: 'implante-explicacao', ambiente: 'implante', procedimento: 'Implante', tags: '#odontologia #implantedentario',
     reel: { titulo: 'Como funciona o implante', arquivo: '/videos/catalogo/baixar/explicacao-implante-dentario.mp4', capa: '/videos/catalogo/dent-explicacao.webp',
       legenda: 'Do planejamento ao dente novo: como funciona o implante dentário.\n\nPrimeiro planeja, depois coloca o pino, espera o osso fixar e, por fim, encaixa o dente novo.' },
-    carrossel: { titulo: 'Implante dentário: as 4 fases', laminas: 6, legenda: 'Planejar, colocar o pino, esperar o osso fixar e encaixar o dente novo.\n\nA fase em que o osso se une ao pino pode levar semanas ou meses, dependendo do caso.' },
+    carrossel: { titulo: 'Implante em 4 fases: você sabe quais são?', laminas: 6, legenda: 'Planejar, colocar o pino, esperar o osso fixar e encaixar o dente novo.\n\nA fase em que o osso se une ao pino pode levar semanas ou meses, dependendo do caso.' },
     story: 'Depois do implante, o osso se une ao pino' },
   { id: 'implante-zigomatico', ambiente: 'implante', procedimento: 'Implante zigomático', tags: '#odontologia #implantedentario #implantezigomatico',
     carrossel: { titulo: 'Ouviu que não tem osso para implante?', laminas: 6, legenda: 'Quando os dentes de cima se perdem, o osso da maxila vai diminuindo com os anos.\n\nO implante zigomático é bem mais longo e busca apoio num osso firme, o da maçã do rosto. Tudo começa na tomografia.' },
@@ -56,17 +57,17 @@ const VIDEOS: Video[] = [
   { id: 'lente-de-resina', ambiente: 'lentes', procedimento: 'Lentes', tags: '#odontologia #lentederesina',
     reel: { titulo: 'Lente de resina do começo ao fim', arquivo: '/videos/biblioteca/lente-de-resina-baixar.mp4', capa: '/videos/biblioteca/lente-de-resina.webp',
       legenda: 'Lente de resina do começo ao fim.\n\nFeita direto na boca, camada por camada.' },
-    carrossel: { titulo: 'Lente de resina do começo ao fim', laminas: 5, legenda: 'Feita direto na boca, em camadas.\n\nArrasta para o lado.' },
+    carrossel: { titulo: 'Dá para fazer lente direto na boca?', laminas: 5, legenda: 'Feita direto na boca, em camadas.\n\nArrasta para o lado.' },
     story: 'Lente de resina: feita direto na boca' },
   { id: 'lente-trilha', ambiente: 'lentes', procedimento: 'Lentes', tags: '#odontologia #lentesdecontato',
     reel: { titulo: 'Lente de contato do começo ao fim', arquivo: '/videos/catalogo/baixar/lente-de-contato-trilha.mp4', capa: '/videos/catalogo/dent-lente-trilha.webp',
       legenda: 'Lente de contato dental do começo ao fim.\n\nDo preparo ao acabamento.' },
-    carrossel: { titulo: 'Lente de contato dental do começo ao fim', laminas: 5, legenda: 'O preparo, a lente no lugar e o acabamento.\n\nArrasta para o lado.' },
+    carrossel: { titulo: 'Como a lente de contato é colada no dente?', laminas: 5, legenda: 'O preparo, a lente no lugar e o acabamento.\n\nArrasta para o lado.' },
     story: 'Lente de contato dental: do preparo ao acabamento' },
   { id: 'clareamento', ambiente: 'clareamento', procedimento: 'Clareamento', tags: '#odontologia #clareamentodental',
     reel: { titulo: 'Clareamento do começo ao fim', arquivo: '/videos/biblioteca/clareamento-baixar.mp4', capa: '/videos/biblioteca/clareamento.webp',
       legenda: 'Clareamento no consultório, do começo ao fim.\n\nO resultado depende de cada caso.' },
-    carrossel: { titulo: 'Clareamento no consultório: como é feito', laminas: 5, legenda: 'A gengiva protegida, o gel clareador e a luz.\n\nArrasta para o lado. O resultado depende de cada caso.' },
+    carrossel: { titulo: 'O que acontece numa sessão de clareamento?', laminas: 5, legenda: 'A gengiva protegida, o gel clareador e a luz.\n\nArrasta para o lado. O resultado depende de cada caso.' },
     story: 'Dentes amarelados? Pergunte ao seu dentista sobre o clareamento' },
   { id: 'alinhador', ambiente: 'aparelho', procedimento: 'Alinhador invisível', tags: '#odontologia #alinhadorinvisivel #ortodontia',
     reel: { titulo: 'Como o alinhador invisível alinha os dentes', arquivo: '/videos/biblioteca/alinhador-baixar.mp4', capa: '/videos/biblioteca/alinhador.webp',
@@ -91,7 +92,7 @@ const daBiblioteca: Peca[] = VIDEOS.flatMap((v) => [
   ...(v.reel ? [{ id: `reel-${v.id}`, ambiente: v.ambiente, formato: 'reel' as const, titulo: v.reel.titulo, procedimento: v.procedimento,
     arquivos: [v.reel.arquivo], capa: v.reel.capa, legenda: `${v.reel.legenda}\n\n${FIM}\n\n${v.tags}` }] : []),
   { id: `carrossel-${v.id}`, ambiente: v.ambiente, formato: 'carrossel', titulo: v.carrossel.titulo, procedimento: v.procedimento,
-    arquivos: Array.from({ length: v.carrossel.laminas }, (_, i) => `${pasta(v.id)}/carrossel-${v.id}-${i + 1}.jpg`), legenda: `${v.carrossel.legenda}\n\n${FIM}\n\n${v.tags}` },
+    arquivos: Array.from({ length: v.carrossel.laminas + 1 }, (_, i) => `${pasta(v.id)}/carrossel-${v.id}-${i + 1}.jpg`), legenda: `${v.carrossel.legenda}\n\n${FIM}\n\n${v.tags}` },
   { id: `story-${v.id}`, ambiente: v.ambiente, formato: 'story', titulo: v.story, procedimento: v.procedimento,
     arquivos: [`${pasta(v.id)}/story-${v.id}.jpg`], legenda: '' },
 ]);
@@ -114,7 +115,7 @@ const PREV: Prev[] = [
     legenda: 'Na maioria das vezes, o mau hálito começa na própria boca, e a língua tem um papel grande nisso.\n\nLimpe a língua todo dia. Se não melhorar, vale uma avaliação com o seu dentista.' },
   { id: 'sensibilidade', titulo: 'Dói quando toma algo gelado?', laminas: 5, story: 'Dente sensível ao gelado? Fale com o seu dentista', tags: '#saudebucal #sensibilidadedental #odontologia',
     legenda: 'Aquela pontada no dente com algo gelado pode ser sensibilidade.\n\nAcontece quando a parte de dentro do dente fica exposta. A causa precisa ser avaliada pelo seu dentista.' },
-  { id: 'acucar', titulo: 'O açúcar e o seu dente', laminas: 5, story: 'Com o açúcar, conta quantas vezes por dia', tags: '#saudebucal #carie #odontologia',
+  { id: 'acucar', titulo: 'Com o açúcar, não é quanto. É quantas vezes.', laminas: 5, story: 'Com o açúcar, conta quantas vezes por dia', tags: '#saudebucal #carie #odontologia',
     legenda: 'As bactérias da boca usam o açúcar e produzem ácido, que ataca o esmalte do dente.\n\nPor isso, quanto mais vezes por dia, mais ataques. Arrasta para o lado.' },
   { id: 'troca-da-escova', titulo: 'Quando foi a última vez que você trocou a sua escova?', laminas: 4, story: 'Cerdas abertas? Hora de trocar a escova', tags: '#saudebucal #escovadedentes #odontologia',
     legenda: 'O ideal é trocar a escova a cada 3 meses, mais ou menos, ou antes, se as cerdas estiverem abertas.\n\nCerda aberta limpa menos. Dá uma olhada na sua hoje.' },
@@ -128,7 +129,7 @@ const PREV: Prev[] = [
 
 const daPrevencao: Peca[] = PREV.flatMap((v) => [
   { id: `carrossel-${v.id}`, ambiente: 'prevencao', formato: 'carrossel' as const, titulo: v.titulo, procedimento: 'Prevenção',
-    arquivos: Array.from({ length: v.laminas }, (_, i) => `${pasta(v.id)}/carrossel-${v.id}-${i + 1}.jpg`), legenda: `${v.legenda}\n\n${FIM_PREV}\n\n${v.tags}` },
+    arquivos: Array.from({ length: v.laminas + 1 }, (_, i) => `${pasta(v.id)}/carrossel-${v.id}-${i + 1}.jpg`), legenda: `${v.legenda}\n\n${FIM_PREV}\n\n${v.tags}` },
   { id: `story-${v.id}`, ambiente: 'prevencao', formato: 'story' as const, titulo: v.story, procedimento: 'Prevenção',
     arquivos: [`${pasta(v.id)}/story-${v.id}.jpg`], legenda: '' },
 ]);
@@ -148,7 +149,7 @@ export const PECAS: Peca[] = [
     arquivos: ['reel-implante-zigomatico.mp4'], capa: 'reel-implante-zigomatico-capa.jpg',
     legenda: 'Você já ouviu falar em implante zigomático?\n\nNo vídeo, o passo a passo de como ele funciona.\n\nCada caso precisa de avaliação e exames com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.\n\n#odontologia #implantedentario #implantezigomatico' },
   { id: 'carrossel-implante', ambiente: 'implante', formato: 'carrossel', titulo: 'Como um implante substitui o dente?', procedimento: 'Implante',
-    arquivos: [1, 2, 3, 4, 5].map((n) => `carrossel-implante-${n}.jpg`),
+    arquivos: [1, 2, 3, 4, 5, 6].map((n) => `carrossel-implante-${n}.jpg`),
     legenda: 'O espaço, o implante, o pilar e a coroa: arrasta para o lado e entenda cada parte.\n\nCada caso precisa de avaliação com o cirurgião-dentista.\n\nImagens ilustrativas criadas com inteligência artificial.\n\n#odontologia #implantedentario' },
   { id: 'story-implante', ambiente: 'implante', formato: 'story', titulo: 'Você sabia? O implante faz o papel da raiz', procedimento: 'Implante',
     arquivos: ['story-implante.jpg'], legenda: '' },
