@@ -8,6 +8,8 @@ import { carrosseis, FORMATOS, stories, type Formato, type Peca } from '@/lib/bi
 import { eventoProprio } from '@/lib/pixel';
 
 const capa = (src: string) => src.replace(/\.mp4$/, '.webp');
+/** Versão leve só para assistir: o arquivo de baixar (até 25 MB) demorava até 15 s para começar. Gerada por dentista/bib6/ver_rapido.py. */
+const paraVer = (id: string) => `/videos/biblioteca/ver/${id}.mp4`;
 
 /** O que a tela mostra: um vídeo pronto (com arquivo) ou o que é feito com as fotos da pessoa (sem arquivo). */
 type Item = Pick<VideoBiblioteca, 'id' | 'titulo' | 'procedimento' | 'previa' | 'pedido'> & Partial<VideoBiblioteca>;
@@ -35,24 +37,32 @@ function FazerIgual({ id, pedido }: { id: string; pedido: Pedido }) {
   </div>;
 }
 
+/** Tirar o vídeo da tela não basta: o navegador segue baixando e atrasa o próximo. Isto encerra o download na hora. */
+const soltar = (el: HTMLVideoElement) => { el.pause(); el.removeAttribute('src'); el.load(); };
+
 function Card({ v, onAbrir }: { v: Item; onAbrir: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [perto, setPerto] = useState(false);
-  const tocar = () => { setPerto(true); requestAnimationFrame(() => void ref.current?.play().catch(() => undefined)); };
+  // o src é ligado à mão (e não pelo React) para poder ser solto quando a prévia para
+  const tocar = () => { const el = ref.current; if (!el) return; if (!el.getAttribute('src')) el.src = v.previa; void el.play().catch(() => undefined); };
+  const parar = () => {
+    const el = ref.current;
+    if (!el?.getAttribute('src')) return;
+    const inteiro = el.buffered.length > 0 && el.buffered.end(el.buffered.length - 1) >= el.duration - 0.5;
+    if (inteiro) el.pause(); else soltar(el);
+  };
   // No celular a prévia toca quando o card aparece. No computador cabem muitos na tela: toca ao passar o mouse.
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined' || window.matchMedia('(hover: hover)').matches) return;
     const io = new IntersectionObserver(([e]) => {
-      const na = !!e?.isIntersecting;
-      setPerto(p => p || na);
-      if (na) void el.play().catch(() => undefined); else el.pause();
+      if (e?.isIntersecting) tocar(); else parar();
     }, { threshold: 0.5 });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); soltar(el); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return <button type="button" className="bib-card" onClick={onAbrir} onPointerEnter={e => { if (e.pointerType === 'mouse') tocar(); }} onPointerLeave={e => { if (e.pointerType === 'mouse') ref.current?.pause(); }} aria-label={`Abrir: ${v.titulo}`}>
-    <video ref={ref} src={perto ? v.previa : undefined} poster={capa(v.previa)} muted loop playsInline preload="none" aria-hidden="true" />
+  return <button type="button" className="bib-card" onClick={() => { parar(); onAbrir(); }} onPointerEnter={e => { if (e.pointerType === 'mouse') tocar(); }} onPointerLeave={e => { if (e.pointerType === 'mouse') parar(); }} aria-label={`Abrir: ${v.titulo}`}>
+    <video ref={ref} poster={capa(v.previa)} muted loop playsInline preload="none" aria-hidden="true" />
     <span className="bib-card-tag">{v.procedimento}</span>
     <span className="bib-play" aria-hidden="true"><Play /></span>
     <span className="bib-card-pe"><strong>{v.titulo}</strong><small>{!v.arquivo ? <><Images aria-hidden="true" /> Você manda duas fotos</> : v.narrado ? <><Mic aria-hidden="true" /> Narrado</> : <><Music aria-hidden="true" /> Sem narração</>}</small></span>
@@ -63,6 +73,15 @@ function Aberto({ v, aluno, onFechar }: { v: Item; aluno: boolean; onFechar: () 
   const pedido = aluno ? pedidoDe(v.pedido) : null;
   const [igual, setIgual] = useState(!v.arquivo);
   const fimRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const fonte = aluno && v.arquivo ? paraVer(v.id) : v.previa;
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.src = fonte;
+    void el.play().catch(() => undefined);
+    return () => soltar(el);
+  }, [fonte]);
   useEffect(() => { if (igual && v.arquivo) fimRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [igual, v.arquivo]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onFechar(); };
@@ -73,7 +92,7 @@ function Aberto({ v, aluno, onFechar }: { v: Item; aluno: boolean; onFechar: () 
   return <div className="bib-modal" role="dialog" aria-modal="true" aria-label={v.titulo} onClick={onFechar}>
     <div className="bib-modal-caixa bib-video" onClick={e => e.stopPropagation()}>
       <button type="button" className="bib-fechar" onClick={onFechar} aria-label="Fechar"><X /></button>
-      <video src={aluno && v.arquivo ? v.arquivo : v.previa} poster={capa(v.previa)} controls={aluno && !!v.arquivo} muted={!aluno || !v.arquivo} autoPlay loop playsInline />
+      <video ref={videoRef} poster={capa(v.previa)} controls={aluno && !!v.arquivo} muted={!aluno || !v.arquivo} autoPlay loop playsInline />
       <div className="bib-modal-pe">
         <span className="bib-card-tag">{v.procedimento}</span>
         <h2>{v.titulo}</h2>
