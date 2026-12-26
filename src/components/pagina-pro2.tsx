@@ -145,7 +145,11 @@ function StickyBar() {
   return <div className={`sticky-bar ${show ? 'on' : ''}`} aria-hidden={!show}><div className="p2-barra-marca"><div><strong>{marca.nome}</strong><p>7 dias de garantia</p></div></div><PurchaseButton label="Quero" className="sticky-button" /></div>;
 }
 
-/** Botão flutuante do WhatsApp, igual ao do checkout: logo redondo no canto, para quem ficou com dúvida. */
+/** WhatsApp de quem veio da página (botão flutuante e "Suporte" do rodapé). O texto é diferente do que chega pelo checkout:
+ *  o painel reconhece a frase "Vim pela página do ..." e responde sozinho (modelo "Resposta automática: Vim pela página do ..."). */
+const zapDaPagina = (nome: string) => `https://api.whatsapp.com/send?phone=${siteConfig.whatsapp}&text=${encodeURIComponent(`Oi! Vim pela página do ${nome} e tenho uma dúvida.`)}`;
+
+/** Botão flutuante do WhatsApp: logo redondo no canto, para quem ficou com dúvida. */
 function WhatsAppButton() {
   // no topo ele ficaria em cima do botão de compra e da linha de garantia: só aparece depois que a pessoa rola um pouco
   const [on, setOn] = useState(false);
@@ -177,7 +181,7 @@ function WhatsAppButton() {
   }, []);
   const marca = useContext(Marca);
   if (!siteConfig.whatsapp) return null;
-  const href = `https://api.whatsapp.com/send?phone=${siteConfig.whatsapp}&text=${encodeURIComponent(`Oi! Tenho uma dúvida sobre o ${marca.nome}.`)}`;
+  const href = zapDaPagina(marca.nome);
   return <a className={`whats zap-link ${on ? 'on' : ''}`} aria-hidden={!on} tabIndex={on ? 0 : -1} href={href} target="_blank" rel="noopener noreferrer" aria-label="Tirar dúvidas no WhatsApp" onClick={() => evento('Contact', { content_name: marca.nome })}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="whats-verde" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#20b038" /><stop offset="1" stopColor="#60d66a" /></linearGradient></defs>
       <path fill="url(#whats-verde)" d="M12.051 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884Z" />
@@ -276,7 +280,7 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, grati
         <section className="lamp"><div className="lamp-light" aria-hidden="true"><span className="lamp-cone left" /><span className="lamp-cone right" /><span className="lamp-glow" /><span className="lamp-line" /></div><div className="lamp-content"><h2 className="p2-fim-titulo"><span>{nicho.fim?.[0] ?? 'Seu próximo vídeo pode sair hoje.'}</span><em>{nicho.fim?.[1] ?? 'A decisão é sua.'}</em></h2><PurchaseButton destino="checkout" /><p className="purchase-note">Pagamento único · 7 dias de garantia</p></div></section>
       </main>
     </div>
-    <footer className="footer"><div className="container"><Brand />{!nicho.iaGratis && <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>}<nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={siteConfig.legal.supportUrl.replace('Modo%20Editor', encodeURIComponent(marca.nome))}>Suporte</a></nav><p className="copyright">© 2026 {marca.nome}</p></div></footer>
+    <footer className="footer"><div className="container"><Brand />{!nicho.iaGratis && <p>ChatGPT é uma marca da OpenAI e Claude, da Anthropic. Este produto é independente e não tem vínculo com nenhuma das duas.</p>}<nav className="footer-links" aria-label="Links legais"><a href={siteConfig.legal.termsUrl}>Termos de uso</a>·<a href={siteConfig.legal.privacyUrl}>Política de privacidade</a>·<a className="zap-link" href={zapDaPagina(marca.nome)}>Suporte</a></nav><p className="copyright">© 2026 {marca.nome}</p></div></footer>
     <StickyBar />
     <WhatsAppButton />
   </div></Venda.Provider></Marca.Provider>;
