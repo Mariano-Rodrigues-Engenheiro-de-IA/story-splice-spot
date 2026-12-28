@@ -34,7 +34,6 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 
 let estado: Estado | null = null;
 let mapa = new Uint8Array(0); // 1 bit por segundo assistido com som (bit 0 = segundo 0)
-let mudou = false;
 let abriuEm = 0;
 let visivelMs = 0;
 let visivelDesde: number | null = null;
@@ -109,7 +108,6 @@ function codificarMapa(): string | null {
 function enviar() {
   const url = siteConfig.rastreio.url;
   if (!estado || !url) return;
-  mudou = false;
   const corpo = JSON.stringify({ ...estado, segundos_na_pagina: segundosNaPagina(), assistidos: codificarMapa() });
   try {
     // texto puro: o navegador manda direto, sem pedir licença antes (não atrasa a saída da página)
@@ -150,7 +148,6 @@ function novaVisita(pathname: string) {
   abriuEm = Date.now();
   visivelMs = 0;
   visivelDesde = document.visibilityState === 'visible' ? Date.now() : null;
-  mudou = true;
 }
 
 /** Ligar uma vez, no navegador (src/routes/__root.tsx). Chamar de novo com outro endereço = visita nova. */
@@ -185,7 +182,6 @@ export function iniciarRastreio(pathname = typeof window !== 'undefined' ? windo
       const r = altura ? Math.min(100, Math.round(((window.scrollY + window.innerHeight) / altura) * 100)) : 0;
       if (r >= estado.rolagem_max + 5 || (r === 100 && estado.rolagem_max < 100)) {
         estado.rolagem_max = r;
-        mudou = true;
       }
     }, 400);
   }, { passive: true });
@@ -204,9 +200,11 @@ export function iniciarRastreio(pathname = typeof window !== 'undefined' ? windo
     if (document.readyState === 'complete') window.setTimeout(carregarClarity, 1500);
     else window.addEventListener('load', () => window.setTimeout(carregarClarity, 1500), { once: true });
   }
+  // 28/12: aviso a cada 20 s enquanto a página está na tela, mesmo sem mudança: é o "estou aqui" da aba Ao vivo do
+  // painel (sem aviso há 50 s, a pessoa saiu). Aba escondida não manda nada.
   window.setInterval(() => {
-    if (mudou && document.visibilityState === 'visible') enviar();
-  }, 30000);
+    if (document.visibilityState === 'visible') enviar();
+  }, 20000);
 }
 
 type Clarity = ((...args: unknown[]) => void) & { q?: unknown[] };
@@ -253,7 +251,6 @@ export function marcarSegundo(src: string, t: number, duracao: number) {
   const depois = antes | (1 << (s & 7));
   if (depois !== antes) {
     mapa[s >> 3] = depois;
-    mudou = true;
   }
 }
 
@@ -264,7 +261,6 @@ export function marcarAcao(acao: Acao) {
   if (!estado || estado[acao]) return;
   estado[acao] = true;
   if (acao === 'ativou_som') estado.ativou_som_seg = Math.min(86400, Math.round((Date.now() - abriuEm) / 1000));
-  mudou = true;
   if (acao === 'clicou_comprar' || acao === 'clicou_whatsapp') enviar();
 }
 
@@ -275,7 +271,6 @@ export function marcarCheckout(url: URL): string | null {
   const id = url.pathname.match(/\/checkout\/([A-Za-z0-9_-]{1,60})/)?.[1] ?? null;
   if (id) estado.checkout_id = id;
   estado.clicou_comprar = true;
-  mudou = true;
   enviar();
   return estado.id;
 }
