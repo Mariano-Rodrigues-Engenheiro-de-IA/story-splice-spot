@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { PaginaPro2 } from '@/components/pagina-pro2';
 import { AnuncieMais, BibliotecaVitrine, BonusCriar, DorDentista, MudaNaClinica, RecebeBiblioteca } from '@/components/dentista-secoes';
+import { ClinicasQueUsam } from '@/components/clinicas-que-usam';
 import { TudoNaBiblioteca } from '@/components/tudo-na-biblioteca';
 import { procedimentos, totalVideos, videos } from '@/lib/biblioteca';
 import { siteConfig } from '@/lib/site-config';
@@ -146,5 +147,7 @@ export const Route = createFileRoute('/dentista')({
     extra={<><MudaNaClinica /><AnuncieMais /></>}
     como={null}
     gratis={<BonusCriar />}
+    ctaDepoisDoGratis
+    antesDaProva={<ClinicasQueUsam />}
     recebe={<RecebeBiblioteca capas={videos.map(v => v.previa.replace(/\.mp4$/, '.webp'))} />} /></>,
 });

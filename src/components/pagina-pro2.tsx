@@ -223,7 +223,7 @@ function useSempreNoTopo() {
 
 /** A página branca. Na /pro2 o nicho vem do ?p=; cada nicho testado ganha a própria rota (/estetica…) com a ficha dele
  *  em lib/nichos.ts: título, "o conteúdo mudou", estilos, quanto custa hoje, regras e dúvidas do nicho. */
-export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, gratis, recebe, exemplos }: { nicho: Nicho; /** 28/12: no lugar da esteira de exemplos (a seção precisa ter id="exemplos": a barra de compra usa) */ exemplos?: React.ReactNode; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode; /** seção do nicho antes da galeria */ antesGaleria?: React.ReactNode; /** seção do nicho depois do "Como funciona" */ depoisComo?: React.ReactNode; /** 19/12: no lugar do "Como funciona" (null = sem ele) */ como?: React.ReactNode; /** 19/12: no lugar do "Qual IA" / "IAs gratuitas" */ gratis?: React.ReactNode; /** 19/12: no lugar do "O que você vai receber" */ recebe?: React.ReactNode }) {
+export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, gratis, recebe, exemplos, antesDaProva, ctaDepoisDoGratis }: { nicho: Nicho; /** 28/12: seção logo acima dos depoimentos (as clínicas que já usam, no /dentista) */ antesDaProva?: React.ReactNode; /** 28/12: o botão de compra do meio vem DEPOIS da seção do `gratis` (no /dentista: frase, notebook e então o botão) */ ctaDepoisDoGratis?: boolean; /** 28/12: no lugar da esteira de exemplos (a seção precisa ter id="exemplos": a barra de compra usa) */ exemplos?: React.ReactNode; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode; /** seção do nicho antes da galeria */ antesGaleria?: React.ReactNode; /** seção do nicho depois do "Como funciona" */ depoisComo?: React.ReactNode; /** 19/12: no lugar do "Como funciona" (null = sem ele) */ como?: React.ReactNode; /** 19/12: no lugar do "Qual IA" / "IAs gratuitas" */ gratis?: React.ReactNode; /** 19/12: no lugar do "O que você vai receber" */ recebe?: React.ReactNode }) {
   useReveal();
   usePausaForaDaTela();
   useSempreNoTopo();
@@ -265,13 +265,15 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, grati
           ? <Saidas titulo={<>{nicho.estilos.titulo[0]} <em>{nicho.estilos.titulo[1]}</em></>} itens={nicho.estilos.itens} />
           : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />)}
         {extra}
+        {antesDaProva}
         <ProvaSocial prints={[...(nicho.printsAntes ?? []), ...siteConfig.pro.prints.filter(Boolean)]} neutro={!!nicho.depoimentosNeutros} texto={nicho.provaTexto} />
         {como === undefined ? <ComoFunciona feed={nicho.feed} semIAs={!!nicho.iaGratis} /> : como}
         {depoisComo}
         {!nicho.semSegure && <Segure />}
-        <div className="container"><CtaMeio /></div>
+        {!ctaDepoisDoGratis && <div className="container"><CtaMeio /></div>}
         {nicho.regraTitulo && nicho.regra && <RegraConselho titulo={nicho.regraTitulo} texto={nicho.regra} />}
         {gratis ?? (nicho.iaGratis ? <ComeceGratis /> : <QualIA2 />)}
+        {ctaDepoisDoGratis && <div className="container"><CtaMeio /></div>}
         <Creator name={siteConfig.creator.name} photo={siteConfig.creator.photo} cargo={nicho.criador?.cargo} textos={nicho.criador?.textos} />
         {recebe ?? <WhatYouGet suporte niveis={!!nicho.recebe?.niveis} catalogo={nicho.recebe?.catalogo} principal={nicho.recebe?.principal} />}
         {nicho.custo && <CustoHoje {...nicho.custo} preco={siteConfig.pro.price} />}

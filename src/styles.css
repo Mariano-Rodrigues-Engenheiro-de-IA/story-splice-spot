@@ -3621,6 +3621,8 @@ button.bib-baixar:disabled { opacity: .7; cursor: default; }
 @media (min-width: 760px) { .dx-bib-passos.dx-bib-passos-linha { flex-direction: row; gap: 24px; } .dx-bib-passos.dx-bib-passos-linha li { flex: 1; } }
 /* 18/12 /dentista: bônus com o banner da área de membros */
 .dx-bonus2-grade { display: grid; gap: 30px; align-items: center; }
+.dx-bonus2-topo { margin-bottom: 34px; }
+.dx-bonus2-topo h2 { margin-top: 4px; }
 @media (min-width: 900px) { .dx-bonus2-grade { grid-template-columns: 1.15fr 1fr; gap: 48px; } }
 .dx-bonus2-arte { position: relative; padding-bottom: 6px; }
 .dx-bonus2-note { position: relative; width: 100%; }
@@ -4135,3 +4137,24 @@ button.bib-baixar:disabled { opacity: .7; cursor: default; }
 .dx-tudo-pontos { display: flex; gap: 5px; margin: 4px 0 2px !important; }
 .dx-tudo-pontos i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.28); }
 .dx-tudo-pontos i.on { background: #fff; }
+/* 28/12: no /dentista a seção é um catálogo (cards são <div>, nada abre ao clicar). A estética ainda usa os <button> e o modal acima. */
+div.dx-tudo-card, div.dx-tudo-peca { cursor: default; }
+div.dx-tudo-card:hover { transform: none; box-shadow: 0 10px 28px rgba(0,0,0,.38); }
+div.dx-tudo-peca:hover img { transform: none; }
+/* 28/12: clínicas que já usam (em cima dos depoimentos do /dentista) */
+.section.dx-clin { padding-top: 72px; padding-bottom: 8px; overflow: hidden; }
+.dx-clin .section-heading { margin-bottom: 30px; }
+.dx-clin-faixa { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.dx-clin-esteira { list-style: none; margin: 0; padding: 10px 0 22px; display: flex; gap: 14px; width: max-content; animation: dx-clin-anda linear infinite; }
+.dx-clin-faixa:hover .dx-clin-esteira { animation-play-state: paused; }
+@keyframes dx-clin-anda { to { transform: translateX(calc(-50% - 7px)); } }
+.dx-clin-card { flex: none; display: flex; align-items: center; gap: 14px; width: max-content; max-width: 380px; padding: 14px 20px 14px 14px; border-radius: 18px; background: #fff; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 10px 26px -14px rgba(10,30,60,.28); }
+.dx-clin-foto { flex: none; width: 64px; height: 64px; padding: 3px; border-radius: 50%; background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.dx-clin-foto img { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; object-fit: cover; background: #fff; }
+.dx-clin-txt { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.dx-clin-txt strong { font-size: 16px; line-height: 1.2; color: #0d1b2a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dx-clin-txt small { font-size: 13px; line-height: 1.3; color: rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dx-clin-perfil { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: #c13584; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dx-clin-perfil svg { flex: none; width: 13px; height: 13px; }
+@media (max-width: 480px) { .section.dx-clin { padding-top: 56px; } .dx-clin-card { gap: 12px; padding: 12px 16px 12px 12px; } .dx-clin-foto { width: 56px; height: 56px; } .dx-clin-txt strong { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .dx-clin-esteira { animation: none; } .dx-clin-faixa { overflow-x: auto; } }

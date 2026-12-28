@@ -356,6 +356,12 @@ const APRENDE = [
 export function BonusCriar() {
   return (
     <section className="section container dx-bonus2" id="bonus">
+      {/* 28/12, pedido dele: a frase vem ACIMA do notebook (antes ela ficava ao lado/embaixo) e o botão de compra logo depois da seção (ctaDepoisDoGratis no /dentista) */}
+      <div className="section-heading reveal dx-bonus2-topo">
+        <span className="dx-bib-tag">Bônus</span>
+        <h2>Quer ir além? <em>Aprenda a criar os seus.</em></h2>
+        <p>Além da biblioteca, você leva as videoaulas do Insta Odonto. Curtas, tela por tela, pra quem nunca usou IA.</p>
+      </div>
       <div className="dx-bonus2-grade">
         <div className="dx-bonus2-arte reveal" aria-hidden="true">
           <div className="vb-note dx-bonus2-note">
@@ -373,9 +379,6 @@ export function BonusCriar() {
           <span className="dx-bonus2-selo">Bônus incluso</span>
         </div>
         <div className="dx-bonus2-texto reveal">
-          <span className="dx-bib-tag">Bônus</span>
-          <h2>Quer ir além? <em>Aprenda a criar os seus.</em></h2>
-          <p>Além da biblioteca, você leva as videoaulas do Insta Odonto. Curtas, tela por tela, pra quem nunca usou IA.</p>
           <ul>{APRENDE.map(([t, l]) => <li key={t}><Check size={17} strokeWidth={3} aria-hidden="true" /><div><strong>{t}</strong><span>{l}</span></div></li>)}</ul>
           <p className="dx-bonus2-nota">Tudo isso vem junto com a biblioteca, sem pagar nada a mais.</p>
         </div>
