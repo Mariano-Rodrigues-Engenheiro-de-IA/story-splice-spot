@@ -149,5 +149,6 @@ export const Route = createFileRoute('/dentista')({
     gratis={<BonusCriar />}
     ctaDepoisDoGratis
     antesDaProva={<ClinicasQueUsam />}
+    semProva
     recebe={<RecebeBiblioteca capas={videos.map(v => v.previa.replace(/\.mp4$/, '.webp'))} />} /></>,
 });
