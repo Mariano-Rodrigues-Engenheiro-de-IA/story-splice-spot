@@ -223,7 +223,7 @@ function useSempreNoTopo() {
 
 /** A página branca. Na /pro2 o nicho vem do ?p=; cada nicho testado ganha a própria rota (/estetica…) com a ficha dele
  *  em lib/nichos.ts: título, "o conteúdo mudou", estilos, quanto custa hoje, regras e dúvidas do nicho. */
-export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, gratis, recebe }: { nicho: Nicho; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode; /** seção do nicho antes da galeria */ antesGaleria?: React.ReactNode; /** seção do nicho depois do "Como funciona" */ depoisComo?: React.ReactNode; /** 19/12: no lugar do "Como funciona" (null = sem ele) */ como?: React.ReactNode; /** 19/12: no lugar do "Qual IA" / "IAs gratuitas" */ gratis?: React.ReactNode; /** 19/12: no lugar do "O que você vai receber" */ recebe?: React.ReactNode }) {
+export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, gratis, recebe, exemplos }: { nicho: Nicho; /** 28/12: no lugar da esteira de exemplos (a seção precisa ter id="exemplos": a barra de compra usa) */ exemplos?: React.ReactNode; /** seção só desse nicho, logo depois dos estilos */ extra?: React.ReactNode; /** seção do nicho antes da galeria */ antesGaleria?: React.ReactNode; /** seção do nicho depois do "Como funciona" */ depoisComo?: React.ReactNode; /** 19/12: no lugar do "Como funciona" (null = sem ele) */ como?: React.ReactNode; /** 19/12: no lugar do "Qual IA" / "IAs gratuitas" */ gratis?: React.ReactNode; /** 19/12: no lugar do "O que você vai receber" */ recebe?: React.ReactNode }) {
   useReveal();
   usePausaForaDaTela();
   useSempreNoTopo();
@@ -261,9 +261,9 @@ export function PaginaPro2({ nicho, extra, antesGaleria, depoisComo, como, grati
         <Faixas palavras={nicho.faixas} />
         {nicho.mudou && <Mudou {...nicho.mudou} />}
         {antesGaleria}
-        {nicho.estilos
+        {exemplos ?? (nicho.estilos
           ? <Saidas titulo={<>{nicho.estilos.titulo[0]} <em>{nicho.estilos.titulo[1]}</em></>} itens={nicho.estilos.itens} />
-          : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />}
+          : <Saidas titulo={tituloAlemDoBasico} sub={<SubAlemDoBasico />} />)}
         {extra}
         <ProvaSocial prints={[...(nicho.printsAntes ?? []), ...siteConfig.pro.prints.filter(Boolean)]} neutro={!!nicho.depoimentosNeutros} texto={nicho.provaTexto} />
         {como === undefined ? <ComoFunciona feed={nicho.feed} semIAs={!!nicho.iaGratis} /> : como}

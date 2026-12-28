@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { PaginaPro2 } from '@/components/pagina-pro2';
 import { AnuncieMais, BibliotecaVitrine, BonusCriar, DorDentista, MudaNaClinica, RecebeBiblioteca } from '@/components/dentista-secoes';
+import { TudoNaBiblioteca } from '@/components/tudo-na-biblioteca';
 import { procedimentos, totalVideos, videos } from '@/lib/biblioteca';
 import { siteConfig } from '@/lib/site-config';
 import type { Nicho } from '@/lib/nichos';
@@ -141,6 +142,7 @@ export const Route = createFileRoute('/dentista')({
     { rel: 'icon', href: '/img/marca/insta-odonto-icone.webp', type: 'image/webp' }] }),
   component: () => <><SoIconeInstaOdonto /><PaginaPro2 nicho={nicho}
     antesGaleria={<><DorDentista /><BibliotecaVitrine /></>}
+    exemplos={<TudoNaBiblioteca />}
     extra={<><MudaNaClinica /><AnuncieMais /></>}
     como={null}
     gratis={<BonusCriar />}

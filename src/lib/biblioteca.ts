@@ -49,6 +49,18 @@ export function pedidoDe(id: string | undefined): Pedido | null {
 export const comSuasFotos = { id: 'antes-e-depois', titulo: 'Antes e depois do sorriso', procedimento: 'Com as suas fotos', previa: '/videos/catalogo/antes-e-depois-dentes.mp4', pedido: 'dent-antes-depois' };
 
 export const videos: VideoBiblioteca[] = [
+  /* 28/12 (pedido dele): os Reels do perfil dele, sem a logo andando e sem o final que fala com o dentista
+     (dentista/biblioteca-perfil: cortar.py e entregar.py). Os do Dr. Denyson ficam de fora: são de cliente, na voz dele. */
+  { id: 'dente-que-falta', titulo: 'Perdeu um dente? O que acontece no espaço', procedimento: 'Dente perdido', narrado: true,
+    previa: '/videos/biblioteca/dente-que-falta.mp4', arquivo: '/videos/biblioteca/dente-que-falta-baixar.mp4', nome: 'perdeu-um-dente.mp4' },
+  { id: 'siso-quando-tirar', titulo: 'Siso: quando tirar e quando não', procedimento: 'Extração do siso', narrado: true,
+    previa: '/videos/biblioteca/siso-quando-tirar.mp4', arquivo: '/videos/biblioteca/siso-quando-tirar-baixar.mp4', nome: 'siso-quando-tirar.mp4' },
+  { id: 'sorriso-gengival', titulo: 'Sorriso gengival: o dente escondido', procedimento: 'Gengivoplastia', narrado: true,
+    previa: '/videos/biblioteca/sorriso-gengival.mp4', arquivo: '/videos/biblioteca/sorriso-gengival-baixar.mp4', nome: 'sorriso-gengival.mp4' },
+  { id: 'mau-halito', titulo: 'Mau hálito: de onde vem e como tratar', procedimento: 'Mau hálito', narrado: true,
+    previa: '/videos/biblioteca/mau-halito.mp4', arquivo: '/videos/biblioteca/mau-halito-baixar.mp4', nome: 'mau-halito.mp4' },
+  { id: 'fabrica-de-lentes', titulo: 'A fábrica de lentes (mini operários)', procedimento: 'Lentes', narrado: false,
+    previa: '/videos/biblioteca/fabrica-de-lentes.mp4', arquivo: '/videos/biblioteca/fabrica-de-lentes-baixar.mp4', nome: 'fabrica-de-lentes-sem-narracao.mp4' },
   /* 22/12: seis vídeos novos (aprovados por ele), cada um num formato: passo a passo, história, linha do tempo, mito ou verdade. */
   { id: 'coroa', titulo: 'Coroa: o passo a passo', procedimento: 'Coroa', narrado: false,
     previa: '/videos/biblioteca/coroa.mp4', arquivo: '/videos/biblioteca/coroa-baixar.mp4', nome: 'coroa-passo-a-passo-sem-narracao.mp4' },
@@ -109,7 +121,7 @@ const PRATELEIRAS: [string, string[]][] = [
   ['Implantes e próteses', ['Implante', 'Implante zigomático', 'Protocolo sobre implantes', 'Dente perdido', 'Coroa', 'Enxerto ósseo']],
   ['Estética do sorriso', ['Lentes', 'Faceta em resina', 'Clareamento', 'Gengivoplastia', 'Restauração em resina']],
   ['Tratamentos', ['Canal', 'Extração do siso', 'Alinhador invisível', 'Aparelho ortodôntico', 'Bruxismo', 'Cárie', 'Gengiva', 'Limpeza e tártaro']],
-  ['Prevenção e cuidados', ['Prevenção']],
+  ['Prevenção e cuidados', ['Prevenção', 'Mau hálito']],
 ];
 export type Prateleira<T> = { nome: string; itens: T[]; procedimentos: { nome: string; total: number }[] };
 
