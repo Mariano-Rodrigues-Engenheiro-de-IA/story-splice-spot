@@ -8,14 +8,15 @@ import { eventoProprio } from '@/lib/pixel';
 /* /dentista/automatico (27/12/2026): o upsell do Insta Odonto, "Insta Odonto no Automático" (R$ 67 no lançamento; o preço
    sobe conforme vender). Entrou no lugar do Acompanhamento, no MESMO produto da Wiven (cmxuwd3ms07kt01q28hizawjo, etapa 2
    do funil). A página continua sendo SÓ o vídeo (decisão dele, 19/12): faixa de atenção, vídeo e botões da Wiven.
-   O vídeo não fala o preço (ele vai subir) nem o nome da ferramenta. /dentista/acompanhamento redireciona para cá.
-   Fonte do vídeo: D:/aulas-novas/automatico (vsl.html, textos.py). */
+   O vídeo não fala o número do preço nem o nome da ferramenta (diz "a nova IA da Meta"), mas
+   diz que o preço de lançamento só vale nesta página: fora daqui (WhatsApp e área de membros) tem que ser mais caro. /dentista/acompanhamento redireciona para cá.
+   Fonte do vídeo: D:/aulas-novas/automatico (vsl2.html, textos_v2.py). */
 const OFERTA = {
   /** O vídeo de vendas. Vazio = os botões aparecem direto (para não travar o funil enquanto o vídeo não chega). */
-  vsl: '/videos/dentista/vsl-automatico.mp4' as string,
+  vsl: '/videos/dentista/vsl-automatico-2.mp4' as string,
   vslPoster: '/videos/dentista/vsl-automatico.webp' as string,
-  /** Segundo do vídeo em que ele começa a contar o que vem no produto ("São sete aulas curtas"): os botões aparecem aí. */
-  revelarEm: 60,
+  /** Segundo do vídeo em que ele começa a contar o que vem no produto ("O nome é Insta Odonto no Automático"): os botões aparecem aí. */
+  revelarEm: 122,
   /** Redes de segurança: vídeo que não carrega libera os botões depois deste tempo de página; quem nunca liga o som,
    *  depois de `revelarEm` + 30 s. */
   semVideoDepois: 45,
