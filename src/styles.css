@@ -4045,19 +4045,12 @@ button.bib-baixar:disabled { opacity: .7; cursor: default; }
 .dx-tudo h2 { margin: 0; font-size: clamp(30px, 5.4vw, 54px); line-height: 1.06; letter-spacing: -.02em; font-weight: 800; color: #fff; text-wrap: balance; }
 .dx-tudo h2 em, .dx-tudo h3 em { font-style: normal; font-weight: 800; color: #6ea0ff; }
 .dx-tudo-cabeca p { margin: 16px auto 0; max-width: 640px; color: rgba(242,245,248,.74); font-size: 17px; line-height: 1.5; }
-.dx-tudo-numeros { list-style: none; margin: 36px auto 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 880px; }
-@media (min-width: 720px) { .dx-tudo-numeros { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
-.dx-tudo-numeros li { display: flex; flex-direction: column; align-items: center; padding: 18px 10px 16px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
-.dx-tudo-num { font-size: clamp(32px, 4.6vw, 46px); font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-.dx-tudo-numeros li > span:last-child { margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(242,245,248,.6); }
 .dx-tudo-chips { display: flex; gap: 8px; margin: 36px -20px 0; padding: 2px 20px 8px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 36px), transparent); }
 .dx-tudo-chips::-webkit-scrollbar { display: none; }
 @media (min-width: 900px) { .dx-tudo-chips { flex-wrap: wrap; justify-content: center; margin: 36px 0 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; } }
 .dx-tudo-chips button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: rgba(242,245,248,.88); font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s; }
-.dx-tudo-chips button small { font-size: 12px; font-weight: 700; color: rgba(242,245,248,.5); }
 .dx-tudo-chips button:hover { border-color: rgba(110,160,255,.55); }
 .dx-tudo-chips button.on { background: #1d64ec; border-color: #1d64ec; color: #fff; }
-.dx-tudo-chips button.on small { color: rgba(255,255,255,.82); }
 .dx-tudo-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
 @media (min-width: 720px) { .dx-tudo-grade { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
 @media (min-width: 1000px) { .dx-tudo-grade { grid-template-columns: repeat(5, 1fr); } }

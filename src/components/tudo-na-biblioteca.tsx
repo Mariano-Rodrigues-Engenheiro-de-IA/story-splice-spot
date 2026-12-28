@@ -3,17 +3,19 @@
    com ele). Um pedaço da própria Biblioteca, escuro como ela: os números, TODOS os vídeos separados por procedimento
    (tocando sozinhos quando aparecem), os carrosséis e os stories passando, e o que chega nas próximas semanas.
    Tudo sai de src/lib/biblioteca.ts e biblioteca-bonus.ts: vídeo novo na Biblioteca aparece aqui sozinho.
-   Ao tocar num vídeo, ele toca COM som por até 20 s e para com o convite; o arquivo inteiro só lá dentro. */
+   Ao tocar num vídeo, ele toca COM som por até 20 s e para com o convite; o arquivo inteiro só lá dentro.
+   REGRA dele (28/12): a quantidade de peças é oculta. Nada de número (vídeos, carrosséis, stories, peças) nesta seção;
+   ela só mostra EXEMPLOS, e nunca a lista inteira. */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Images, Lock, Mic, Music, Play, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
-import { emBreve, porPrateleira, procedimentos, totalVideos, videos, type VideoBiblioteca } from '@/lib/biblioteca';
+import { emBreve, porPrateleira, videos, type VideoBiblioteca } from '@/lib/biblioteca';
 import { carrosseis, mini, stories, ver, type Peca } from '@/lib/biblioteca-bonus';
-import { NumberTicker } from '@/components/number-ticker';
 
 /** Os que entraram por último ganham a etiqueta "Novo". */
 const NOVOS = new Set(['dente-que-falta', 'siso-quando-tirar', 'sorriso-gengival', 'mau-halito', 'fabrica-de-lentes']);
-/** Quantos aparecem antes do "Ver todos" (só em "Todos"). */
+/** Quantos aparecem antes do "Ver mais exemplos", e o máximo depois dele: a lista inteira nunca aparece (a quantidade é oculta). */
 const PRIMEIROS = 10;
+const MAIS = 20;
 /** Até onde o vídeo toca aqui na página. */
 const AMOSTRA_S = 20;
 
@@ -149,7 +151,7 @@ function Fileira({ pecas, sentido, onAbrir }: { pecas: Peca[]; sentido: 'esq' | 
       {[...pecas, ...pecas].map((p, k) => <button key={`${p.id}-${k}`} type="button" className={`dx-tudo-peca ${p.formato}`} onClick={() => onAbrir(p)} aria-label={`Ver: ${p.titulo}`} tabIndex={k < pecas.length ? 0 : -1} aria-hidden={k >= pecas.length}>
         <img src={mini(p.arquivos[0] ?? '')} alt="" loading="lazy" decoding="async" />
         <span className="dx-tudo-proc">{p.procedimento}</span>
-        {p.arquivos.length > 1 && <span className="dx-tudo-n"><Images aria-hidden="true" /> {p.arquivos.length}</span>}
+        {p.arquivos.length > 1 && <span className="dx-tudo-n" aria-label="Carrossel"><Images aria-hidden="true" /></span>}
       </button>)}
     </div>
   </div>;
@@ -178,31 +180,26 @@ export function TudoNaBiblioteca() {
   const [aberto, setAberto] = useState<VideoBiblioteca | null>(null);
   const [peca, setPeca] = useState<Peca | null>(null);
   const lista = filtro ? videos.filter(v => v.procedimento === filtro) : videos;
-  const mostrar = filtro || todos ? lista : lista.slice(0, PRIMEIROS);
-  const pecas = carrosseis.length + stories.length;
-  const NUMEROS: [number, string][] = [[totalVideos, 'vídeos prontos'], [carrosseis.length, 'carrosséis'], [stories.length, 'stories'], [procedimentos.length, 'procedimentos']];
+  const mostrar = filtro ? lista : lista.slice(0, todos ? MAIS : PRIMEIROS);
   return <section className="dx-tudo" id="exemplos" aria-labelledby="dx-tudo-titulo">
     <div className="container">
       <div className="dx-tudo-cabeca">
         <span className="dx-tudo-tag">Por dentro da Biblioteca</span>
         <h2 id="dx-tudo-titulo">Tudo isso já está lá dentro, <em>pronto pra postar.</em></h2>
-        <p>São {totalVideos + pecas} peças. Cada vídeo abaixo é um arquivo da biblioteca: você baixa e posta no perfil da sua clínica. Toque em qualquer um para assistir.</p>
+        <p>Alguns exemplos do que você encontra lá dentro. Cada vídeo é um arquivo da biblioteca: você baixa e posta no perfil da sua clínica. Toque em qualquer um para assistir.</p>
       </div>
-      <ul className="dx-tudo-numeros">
-        {NUMEROS.map(([n, rotulo]) => <li key={rotulo}><NumberTicker value={n} className="dx-tudo-num" /><span>{rotulo}</span></li>)}
-      </ul>
       <div className="dx-tudo-chips" role="group" aria-label="Procedimentos">
-        <button type="button" className={filtro === '' ? 'on' : ''} onClick={() => setFiltro('')} aria-pressed={filtro === ''}>Todos <small>{totalVideos}</small></button>
-        {PROCS.map(p => <button key={p.nome} type="button" className={filtro === p.nome ? 'on' : ''} onClick={() => setFiltro(p.nome)} aria-pressed={filtro === p.nome}>{p.nome} <small>{p.total}</small></button>)}
+        <button type="button" className={filtro === '' ? 'on' : ''} onClick={() => setFiltro('')} aria-pressed={filtro === ''}>Todos</button>
+        {PROCS.map(p => <button key={p.nome} type="button" className={filtro === p.nome ? 'on' : ''} onClick={() => setFiltro(p.nome)} aria-pressed={filtro === p.nome}>{p.nome}</button>)}
       </div>
       <div className="dx-tudo-grade">{mostrar.map(v => <Card key={v.id} v={v} onAbrir={() => setAberto(v)} />)}</div>
-      {!filtro && !todos && lista.length > PRIMEIROS && <button type="button" className="dx-tudo-mais" onClick={() => setTodos(true)}>Ver todos os {lista.length} vídeos <ChevronRight aria-hidden="true" /></button>}
+      {!filtro && !todos && lista.length > PRIMEIROS && <button type="button" className="dx-tudo-mais" onClick={() => setTodos(true)}>Ver mais exemplos <ChevronRight aria-hidden="true" /></button>}
     </div>
 
     <div className="dx-tudo-bonus">
       <div className="container dx-tudo-cabeca menor">
         <h3>E não é só vídeo: <em>carrosséis e stories</em> prontos também.</h3>
-        <p>{carrosseis.length} carrosséis e {stories.length} stories dos mesmos procedimentos. Toque para ver as lâminas.</p>
+        <p>Dos mesmos procedimentos, prontos para postar. Toque para ver as lâminas.</p>
       </div>
       <Fileira pecas={variado(carrosseis)} sentido="esq" onAbrir={setPeca} />
       <Fileira pecas={meio(variado(stories))} sentido="dir" onAbrir={setPeca} />
