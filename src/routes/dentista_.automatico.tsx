@@ -9,7 +9,7 @@ import { eventoProprio } from '@/lib/pixel';
    sobe conforme vender). Entrou no lugar do Acompanhamento, no MESMO produto da Wiven (cmxuwd3ms07kt01q28hizawjo, etapa 2
    do funil). A página continua sendo SÓ o vídeo (decisão dele, 19/12): faixa de atenção, vídeo e botões da Wiven.
    O vídeo não fala o número do preço nem o nome da ferramenta (diz "a nova IA da Meta"), mas
-   diz que o preço de lançamento só vale nesta página: fora daqui (WhatsApp e área de membros) tem que ser mais caro. /dentista/acompanhamento redireciona para cá.
+   diz que o preço de lançamento só vale nesta página: na área de membros é R$ 97 (o WhatsApp logo após a compra também é R$ 67, decisão dele). /dentista/acompanhamento redireciona para cá.
    Fonte do vídeo: D:/aulas-novas/automatico (vsl2.html, textos_v2.py). */
 const OFERTA = {
   /** O vídeo de vendas. Vazio = os botões aparecem direto (para não travar o funil enquanto o vídeo não chega). */
