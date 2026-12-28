@@ -24,6 +24,7 @@ import { Route as TermosRouteImport } from './routes/termos'
 import { Route as UltimaChanceRouteImport } from './routes/ultima-chance'
 import { Route as CatalogoIndexRouteImport } from './routes/catalogo.index'
 import { Route as DentistaAcompanhamentoRouteImport } from './routes/dentista_.acompanhamento'
+import { Route as DentistaAutomaticoRouteImport } from './routes/dentista_.automatico'
 import { Route as DentistaBibliotecaRouteImport } from './routes/dentista_.biblioteca'
 import { Route as DentistaClubeRouteImport } from './routes/dentista_.clube'
 import { Route as DentistaEstilosRouteImport } from './routes/dentista_.estilos'
@@ -108,6 +109,11 @@ const DentistaAcompanhamentoRoute = DentistaAcompanhamentoRouteImport.update({
   path: '/dentista/acompanhamento',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DentistaAutomaticoRoute = DentistaAutomaticoRouteImport.update({
+  id: '/dentista_/automatico',
+  path: '/dentista/automatico',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DentistaBibliotecaRoute = DentistaBibliotecaRouteImport.update({
   id: '/dentista_/biblioteca',
   path: '/dentista/biblioteca',
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
   '/dentista/acompanhamento': typeof DentistaAcompanhamentoRoute
+  '/dentista/automatico': typeof DentistaAutomaticoRoute
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/clube': typeof DentistaClubeRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
   '/dentista/acompanhamento': typeof DentistaAcompanhamentoRoute
+  '/dentista/automatico': typeof DentistaAutomaticoRoute
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/clube': typeof DentistaClubeRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/termos': typeof TermosRoute
   '/ultima-chance': typeof UltimaChanceRoute
   '/dentista_/acompanhamento': typeof DentistaAcompanhamentoRoute
+  '/dentista_/automatico': typeof DentistaAutomaticoRoute
   '/dentista_/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista_/clube': typeof DentistaClubeRoute
   '/dentista_/estilos': typeof DentistaEstilosRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/ultima-chance'
     | '/dentista/acompanhamento'
+    | '/dentista/automatico'
     | '/dentista/biblioteca'
     | '/dentista/clube'
     | '/dentista/estilos'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/ultima-chance'
     | '/dentista/acompanhamento'
+    | '/dentista/automatico'
     | '/dentista/biblioteca'
     | '/dentista/clube'
     | '/dentista/estilos'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/ultima-chance'
     | '/dentista_/acompanhamento'
+    | '/dentista_/automatico'
     | '/dentista_/biblioteca'
     | '/dentista_/clube'
     | '/dentista_/estilos'
@@ -318,6 +330,7 @@ export interface RootRouteChildren {
   TermosRoute: typeof TermosRoute
   UltimaChanceRoute: typeof UltimaChanceRoute
   DentistaAcompanhamentoRoute: typeof DentistaAcompanhamentoRoute
+  DentistaAutomaticoRoute: typeof DentistaAutomaticoRoute
   DentistaBibliotecaRoute: typeof DentistaBibliotecaRoute
   DentistaClubeRoute: typeof DentistaClubeRoute
   DentistaEstilosRoute: typeof DentistaEstilosRoute
@@ -436,6 +449,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DentistaAcompanhamentoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dentista_/automatico': {
+      id: '/dentista_/automatico'
+      path: '/dentista/automatico'
+      fullPath: '/dentista/automatico'
+      preLoaderRoute: typeof DentistaAutomaticoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dentista_/biblioteca': {
       id: '/dentista_/biblioteca'
       path: '/dentista/biblioteca'
@@ -510,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermosRoute: TermosRoute,
   UltimaChanceRoute: UltimaChanceRoute,
   DentistaAcompanhamentoRoute: DentistaAcompanhamentoRoute,
+  DentistaAutomaticoRoute: DentistaAutomaticoRoute,
   DentistaBibliotecaRoute: DentistaBibliotecaRoute,
   DentistaClubeRoute: DentistaClubeRoute,
   DentistaEstilosRoute: DentistaEstilosRoute,
