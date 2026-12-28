@@ -17,6 +17,7 @@ const FONTES =
   "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { iniciarPixel } from "../lib/pixel";
+import { estetica } from "../lib/estetica-config";
 import { iniciarRastreio } from "../lib/rastreio";
 import { siteConfig } from "../lib/site-config";
 
@@ -80,12 +81,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-/** Código-base do pixel da Meta (o oficial), com o id da página: a /muse tem pixel próprio. */
+/** Código-base do pixel da Meta (o oficial), com o id da página: a /muse e a /harmonizacao têm pixel próprio. */
 function codigoPixelMeta() {
   const me = siteConfig.pixel.id, muse = siteConfig.muse.pixelId || me;
+  // 28/12: o Insta Estética (/harmonizacao…) tem pixel e conta de anúncio próprios
+  const est = estetica.pixelId || me;
   if (!me) return "";
   // a tela do assinante do Clube é área de cliente: sem pixel
-  return `location.pathname.indexOf('/dentista/clube')===0||function(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',location.pathname.indexOf('/muse')===0?${JSON.stringify(muse)}:${JSON.stringify(me)});fbq('track','PageView');window.__pixelMeta=1;}();`;
+  return `location.pathname.indexOf('/dentista/clube')===0||function(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',location.pathname.indexOf(${JSON.stringify(estetica.prefixo)})===0?${JSON.stringify(est)}:location.pathname.indexOf('/muse')===0?${JSON.stringify(muse)}:${JSON.stringify(me)});fbq('track','PageView');window.__pixelMeta=1;}();`;
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({

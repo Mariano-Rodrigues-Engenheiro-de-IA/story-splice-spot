@@ -14,6 +14,7 @@ import { Route as CloneRouteImport } from './routes/clone'
 import { Route as ClubeRouteImport } from './routes/clube'
 import { Route as DentistaRouteImport } from './routes/dentista'
 import { Route as EsteticaRouteImport } from './routes/estetica'
+import { Route as HarmonizacaoRouteImport } from './routes/harmonizacao'
 import { Route as LinksRouteImport } from './routes/links'
 import { Route as MuseRouteImport } from './routes/muse'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
@@ -28,6 +29,7 @@ import { Route as DentistaAutomaticoRouteImport } from './routes/dentista_.autom
 import { Route as DentistaBibliotecaRouteImport } from './routes/dentista_.biblioteca'
 import { Route as DentistaClubeRouteImport } from './routes/dentista_.clube'
 import { Route as DentistaEstilosRouteImport } from './routes/dentista_.estilos'
+import { Route as HarmonizacaoBibliotecaRouteImport } from './routes/harmonizacao_.biblioteca'
 import { Route as ApiClubeCatalogoRouteImport } from './routes/api.clube.catalogo'
 import { Route as ApiClubeConteudoRouteImport } from './routes/api.clube.conteudo'
 import { Route as ApiClubeMcpRouteImport } from './routes/api.clube.mcp'
@@ -57,6 +59,11 @@ const DentistaRoute = DentistaRouteImport.update({
 const EsteticaRoute = EsteticaRouteImport.update({
   id: '/estetica',
   path: '/estetica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HarmonizacaoRoute = HarmonizacaoRouteImport.update({
+  id: '/harmonizacao',
+  path: '/harmonizacao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LinksRoute = LinksRouteImport.update({
@@ -129,6 +136,11 @@ const DentistaEstilosRoute = DentistaEstilosRouteImport.update({
   path: '/dentista/estilos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HarmonizacaoBibliotecaRoute = HarmonizacaoBibliotecaRouteImport.update({
+  id: '/harmonizacao_/biblioteca',
+  path: '/harmonizacao/biblioteca',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiClubeCatalogoRoute = ApiClubeCatalogoRouteImport.update({
   id: '/api/clube/catalogo',
   path: '/api/clube/catalogo',
@@ -161,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/clube': typeof ClubeRoute
   '/dentista': typeof DentistaRoute
   '/estetica': typeof EsteticaRoute
+  '/harmonizacao': typeof HarmonizacaoRoute
   '/links': typeof LinksRoute
   '/muse': typeof MuseRoute
   '/obrigado': typeof ObrigadoRoute
@@ -174,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/clube': typeof DentistaClubeRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
+  '/harmonizacao/biblioteca': typeof HarmonizacaoBibliotecaRoute
   '/catalogo/': typeof CatalogoIndexRoute
   '/api/clube/catalogo': typeof ApiClubeCatalogoRoute
   '/api/clube/conteudo': typeof ApiClubeConteudoRoute
@@ -187,6 +201,7 @@ export interface FileRoutesByTo {
   '/clube': typeof ClubeRoute
   '/dentista': typeof DentistaRoute
   '/estetica': typeof EsteticaRoute
+  '/harmonizacao': typeof HarmonizacaoRoute
   '/links': typeof LinksRoute
   '/muse': typeof MuseRoute
   '/obrigado': typeof ObrigadoRoute
@@ -200,6 +215,7 @@ export interface FileRoutesByTo {
   '/dentista/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista/clube': typeof DentistaClubeRoute
   '/dentista/estilos': typeof DentistaEstilosRoute
+  '/harmonizacao/biblioteca': typeof HarmonizacaoBibliotecaRoute
   '/catalogo': typeof CatalogoIndexRoute
   '/api/clube/catalogo': typeof ApiClubeCatalogoRoute
   '/api/clube/conteudo': typeof ApiClubeConteudoRoute
@@ -214,6 +230,7 @@ export interface FileRoutesById {
   '/clube': typeof ClubeRoute
   '/dentista': typeof DentistaRoute
   '/estetica': typeof EsteticaRoute
+  '/harmonizacao': typeof HarmonizacaoRoute
   '/links': typeof LinksRoute
   '/muse': typeof MuseRoute
   '/obrigado': typeof ObrigadoRoute
@@ -227,6 +244,7 @@ export interface FileRoutesById {
   '/dentista_/biblioteca': typeof DentistaBibliotecaRoute
   '/dentista_/clube': typeof DentistaClubeRoute
   '/dentista_/estilos': typeof DentistaEstilosRoute
+  '/harmonizacao_/biblioteca': typeof HarmonizacaoBibliotecaRoute
   '/catalogo/': typeof CatalogoIndexRoute
   '/api/clube/catalogo': typeof ApiClubeCatalogoRoute
   '/api/clube/conteudo': typeof ApiClubeConteudoRoute
@@ -242,6 +260,7 @@ export interface FileRouteTypes {
     | '/clube'
     | '/dentista'
     | '/estetica'
+    | '/harmonizacao'
     | '/links'
     | '/muse'
     | '/obrigado'
@@ -255,6 +274,7 @@ export interface FileRouteTypes {
     | '/dentista/biblioteca'
     | '/dentista/clube'
     | '/dentista/estilos'
+    | '/harmonizacao/biblioteca'
     | '/catalogo/'
     | '/api/clube/catalogo'
     | '/api/clube/conteudo'
@@ -268,6 +288,7 @@ export interface FileRouteTypes {
     | '/clube'
     | '/dentista'
     | '/estetica'
+    | '/harmonizacao'
     | '/links'
     | '/muse'
     | '/obrigado'
@@ -281,6 +302,7 @@ export interface FileRouteTypes {
     | '/dentista/biblioteca'
     | '/dentista/clube'
     | '/dentista/estilos'
+    | '/harmonizacao/biblioteca'
     | '/catalogo'
     | '/api/clube/catalogo'
     | '/api/clube/conteudo'
@@ -294,6 +316,7 @@ export interface FileRouteTypes {
     | '/clube'
     | '/dentista'
     | '/estetica'
+    | '/harmonizacao'
     | '/links'
     | '/muse'
     | '/obrigado'
@@ -307,6 +330,7 @@ export interface FileRouteTypes {
     | '/dentista_/biblioteca'
     | '/dentista_/clube'
     | '/dentista_/estilos'
+    | '/harmonizacao_/biblioteca'
     | '/catalogo/'
     | '/api/clube/catalogo'
     | '/api/clube/conteudo'
@@ -321,6 +345,7 @@ export interface RootRouteChildren {
   ClubeRoute: typeof ClubeRoute
   DentistaRoute: typeof DentistaRoute
   EsteticaRoute: typeof EsteticaRoute
+  HarmonizacaoRoute: typeof HarmonizacaoRoute
   LinksRoute: typeof LinksRoute
   MuseRoute: typeof MuseRoute
   ObrigadoRoute: typeof ObrigadoRoute
@@ -334,6 +359,7 @@ export interface RootRouteChildren {
   DentistaBibliotecaRoute: typeof DentistaBibliotecaRoute
   DentistaClubeRoute: typeof DentistaClubeRoute
   DentistaEstilosRoute: typeof DentistaEstilosRoute
+  HarmonizacaoBibliotecaRoute: typeof HarmonizacaoBibliotecaRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
   ApiClubeCatalogoRoute: typeof ApiClubeCatalogoRoute
   ApiClubeConteudoRoute: typeof ApiClubeConteudoRoute
@@ -377,6 +403,13 @@ declare module '@tanstack/react-router' {
       path: '/estetica'
       fullPath: '/estetica'
       preLoaderRoute: typeof EsteticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/harmonizacao': {
+      id: '/harmonizacao'
+      path: '/harmonizacao'
+      fullPath: '/harmonizacao'
+      preLoaderRoute: typeof HarmonizacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/links': {
@@ -477,6 +510,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DentistaEstilosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/harmonizacao_/biblioteca': {
+      id: '/harmonizacao_/biblioteca'
+      path: '/harmonizacao/biblioteca'
+      fullPath: '/harmonizacao/biblioteca'
+      preLoaderRoute: typeof HarmonizacaoBibliotecaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/clube/catalogo': {
       id: '/api/clube/catalogo'
       path: '/api/clube/catalogo'
@@ -521,6 +561,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubeRoute: ClubeRoute,
   DentistaRoute: DentistaRoute,
   EsteticaRoute: EsteticaRoute,
+  HarmonizacaoRoute: HarmonizacaoRoute,
   LinksRoute: LinksRoute,
   MuseRoute: MuseRoute,
   ObrigadoRoute: ObrigadoRoute,
@@ -534,6 +575,7 @@ const rootRouteChildren: RootRouteChildren = {
   DentistaBibliotecaRoute: DentistaBibliotecaRoute,
   DentistaClubeRoute: DentistaClubeRoute,
   DentistaEstilosRoute: DentistaEstilosRoute,
+  HarmonizacaoBibliotecaRoute: HarmonizacaoBibliotecaRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,
   ApiClubeCatalogoRoute: ApiClubeCatalogoRoute,
   ApiClubeConteudoRoute: ApiClubeConteudoRoute,

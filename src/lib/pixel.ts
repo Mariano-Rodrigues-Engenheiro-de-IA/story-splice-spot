@@ -15,6 +15,7 @@
 //                                    Se preferir o InitiateCheckout no clique do botão, ligue
 //                                    siteConfig.pixel.initiateCheckoutNoBotao (e desligue na Kiwify para não duplicar).
 import { siteConfig } from './site-config';
+import { estetica, naEstetica } from './estetica-config';
 import { marcarAcao, marcarCheckout } from './rastreio';
 
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...args: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown };
@@ -34,7 +35,9 @@ const naPro = () => typeof window !== 'undefined' && window.location.pathname.st
 const naClone = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/clone');
 const naMuse = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/muse');
 const naClube = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/clube');
-const PRODUTO = () => naClube()
+const PRODUTO = () => naEstetica()
+  ? ({ content_name: 'Insta Estética', content_type: 'product', content_ids: ['insta-estetica'], value: estetica.preco, currency: 'BRL' })
+  : naClube()
   ? ({ content_name: 'Clube Insta Odonto', content_type: 'product', content_ids: ['clube-insta-odonto'], value: siteConfig.clube.price, currency: 'BRL' })
   : naMuse()
   ? ({ content_name: 'Conteúdo Automático com Muse', content_type: 'product', content_ids: ['conteudo-automatico-muse'], value: siteConfig.muse.price, currency: 'BRL' })
@@ -52,8 +55,8 @@ let ttIniciado = false;
 /** Pixel do TikTok (código-base oficial, reescrito em TS). Baixa assim que a página abre. */
 function iniciarTikTok() {
   const id = siteConfig.pixel.tiktokId;
-  // o pixel do TikTok é o do Modo Editor: na /muse ele não carrega
-  if (!id || ttIniciado || typeof window === 'undefined' || naMuse()) return;
+  // o pixel do TikTok é o do Modo Editor: na /muse e na /harmonizacao ele não carrega
+  if (!id || ttIniciado || typeof window === 'undefined' || naMuse() || naEstetica()) return;
   ttIniciado = true;
   const metodos = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
   const adiar = (alvo: unknown[], m: string) => { (alvo as unknown as Record<string, unknown>)[m] = (...args: unknown[]) => { alvo.push([m, ...args]); }; };
@@ -97,7 +100,8 @@ export function iniciarPixel() {
   if (typeof window !== 'undefined' && window.location.pathname.startsWith('/dentista/clube')) return; // área de cliente
   iniciarTikTok();
   // a /muse usa o pixel do Conteúdo Automático com Muse (siteConfig.muse.pixelId); sem ele, o do Modo Editor
-  const id = naMuse() ? (siteConfig.muse.pixelId || siteConfig.pixel.id) : siteConfig.pixel.id;
+  // a /harmonizacao (Insta Estética, 28/12) usa o pixel dele (estetica.pixelId), nunca o do Modo Editor
+  const id = naEstetica() ? (estetica.pixelId || siteConfig.pixel.id) : naMuse() ? (siteConfig.muse.pixelId || siteConfig.pixel.id) : siteConfig.pixel.id;
   if (!id || iniciado || typeof window === 'undefined') return;
   iniciado = true;
   // o código-base no HTML (src/routes/__root.tsx) já carregou o pixel e mandou o PageView: aqui só o ViewContent
