@@ -191,7 +191,15 @@ export function iniciarRastreio(pathname = typeof window !== 'undefined' ? windo
       if (visivelDesde !== null) visivelMs += Date.now() - visivelDesde;
       visivelDesde = null;
       enviar();
-    } else visivelDesde = Date.now();
+    } else {
+      visivelDesde = Date.now();
+      // voltou para a página (trocou de app, ou apertou "voltar" no checkout): avisa logo, já com tempo visível > 0
+      window.setTimeout(() => { if (document.visibilityState === 'visible') enviar(); }, 1500);
+    }
+  });
+  // "voltar" do checkout pode devolver a página guardada na memória do navegador, sem recarregar: avisa também
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) window.setTimeout(() => { if (document.visibilityState === 'visible') enviar(); }, 1500);
   });
   window.addEventListener('pagehide', () => enviar());
   window.setTimeout(enviar, 4000);
